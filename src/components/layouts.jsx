@@ -3,9 +3,9 @@
 //  To add a new type: write a component here, then register it
 //  in the `layouts` map at the bottom of this file.
 // ─────────────────────────────────────────────────────────────
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { motion, animate } from 'motion/react';
-import { SlideContext, Appear, CodePane } from 'spectacle';
+import { SlideContext, Appear, CodePane, useSteps } from 'spectacle';
 
 /** True while this slide is on screen — used to (re)start animations. */
 export function useIsActive() {
@@ -69,9 +69,12 @@ function TitleSlide({ kicker, title, subtitle }) {
 
 function BulletsSlide({ title, items = [], reveal = 'auto' }) {
   if (reveal === 'click') {
+    // Plain heading on purpose: next to Spectacle's <Appear> steps the motion
+    // fade-in never ran (opacity stayed 0 although the slide was active),
+    // so the title was invisible. The bullets still appear one click at a time.
     return (
       <Stage>
-        <Title>{title}</Title>
+        <h2 className="slide-title">{title}</h2>
         <ul className="bullets">
           {items.map((item, i) => (
             <Appear key={i}>
@@ -317,8 +320,32 @@ function OriginSlide({ title, letters = [], expansion = [], arrow, result, resul
   );
 }
 
-/** Two overlapping circles; click a region to see its examples. */
-function VennSlide({ title, left, right, overlap, caption }) {
+/** Shows its children only from the next click (one Spectacle step) and then plays their motion
+ *  variants. Uses useSteps instead of <Appear>: next to <Appear>, motion fade-ins stayed invisible. */
+function StepReveal({ children, className = '' }) {
+  const { isActive, placeholder } = useSteps(1);
+  const slideActive = useIsActive();
+  const shown = isActive && slideActive;
+  return (
+    <>
+      {placeholder}
+      <motion.div
+        className={`step-reveal ${className}`}
+        variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.3, when: 'beforeChildren' } } }}
+        initial="hidden"
+        animate={shown ? 'show' : 'hidden'}
+        style={{ pointerEvents: shown ? 'auto' : 'none' }}
+      >
+        {children}
+      </motion.div>
+    </>
+  );
+}
+
+/** Venn of three kinds of German: two overlapping circles; click a region to see its examples.
+ *  Optional `origin` {letters, expansion, result, note} adds a compact "CH = Confoederatio Helvetica →
+ *  Helvetism" strip above it and shrinks the circles to fit. reveal: 'click' shows the Venn on the next click. */
+function VennSlide({ title, left, right, overlap, caption, origin, reveal = 'auto' }) {
   const [focus, setFocus] = useState('overlap');
   const active = useIsActive();
   useEffect(() => { if (!active) setFocus('overlap'); }, [active]);
@@ -339,10 +366,9 @@ function VennSlide({ title, left, right, overlap, caption }) {
       </div>
     </motion.div>
   );
-  return (
-    <Stage>
-      <Title>{title}</Title>
-      <div className="venn-wrap">
+  const body = (
+    <>
+      <div className={`venn-wrap ${origin ? 'compact' : ''}`}>
         <div className="venn">
           {circle('left', -160)}
           {circle('right', 160)}
@@ -364,6 +390,25 @@ function VennSlide({ title, left, right, overlap, caption }) {
         </motion.div>
       </div>
       {caption && <motion.p className="caption" variants={fadeUp}>{caption}</motion.p>}
+    </>
+  );
+  return (
+    <Stage>
+      <Title>{title}</Title>
+      {origin && (
+        <motion.div className="origin-strip" variants={stagger(0.25, 0)}>
+          <motion.span className="origin-badge-sm" variants={pop}>
+            {origin.letters.map((l, i) => <span key={i}>{l}</span>)}
+          </motion.span>
+          <motion.span className="origin-strip-expansion" variants={fadeUp}>
+            {origin.expansion.map((w, i) => <span key={i}><b>{w.slice(0, 1)}</b>{w.slice(1)}</span>)}
+          </motion.span>
+          <motion.span className="origin-strip-arrow" variants={fadeUp}>→</motion.span>
+          <motion.span className="origin-strip-result" variants={pop}>{origin.result}</motion.span>
+          {origin.note && <motion.span className="origin-strip-note" variants={fadeUp}>{origin.note}</motion.span>}
+        </motion.div>
+      )}
+      {reveal === 'click' ? <StepReveal className="grow">{body}</StepReveal> : body}
     </Stage>
   );
 }
@@ -665,6 +710,46 @@ function StepBox({ step }) {
   );
 }
 
+/** Research questions (or phases) as cards: tag, short label, full text, a list under `howLabel`, status pills.
+ *  size: 'small' fits three cards in a row. `principle` {label, text} adds a callout under the cards. */
+function QuestionsSlide({ title, question, items = [], note, size = 'normal', principle }) {
+  return (
+    <Stage variants={stagger(0.2, 0.2)}>
+      <Title>{title}</Title>
+      <Question>{question}</Question>
+      <div className={`rq-cards ${size}`}>
+        {items.map((q, i) => (
+          <motion.div key={i} className="rq-card" variants={fadeUp}>
+            <div className="rq-head">
+              <span className="rq-tag">{q.tag}</span>
+              <h3 className="rq-label">{q.label}</h3>
+            </div>
+            <p className="rq-text">{q.text}</p>
+            {q.how?.length > 0 && (
+              <>
+                <p className="rq-how">{q.howLabel || 'How we answer it'}</p>
+                <ul>{q.how.map((h, n) => <li key={n}>{h}</li>)}</ul>
+              </>
+            )}
+            <motion.div className="rq-status-row" variants={stagger(0.15, 0.5)}>
+              {(q.status || []).map((s, n) => (
+                <motion.span key={n} className={`rq-status ${s.tone || ''}`} variants={pop}>{s.text}</motion.span>
+              ))}
+            </motion.div>
+          </motion.div>
+        ))}
+      </div>
+      {principle && (
+        <motion.div className="rq-principle" variants={fadeUp}>
+          <span className="rq-principle-label">{principle.label}</span>
+          <span>{principle.text}</span>
+        </motion.div>
+      )}
+      {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+    </Stage>
+  );
+}
+
 /** Horizontal flow of steps, optionally framed (group), with input/output ends and a loop-back line. */
 function StepsSlide({ title, question, input, group, steps = [], output, loop, note, facts = [] }) {
   const row = (
@@ -719,7 +804,7 @@ function StepsSlide({ title, question, input, group, steps = [], output, loop, n
 }
 
 /** Bar chart on the left, numbers table on the right. */
-function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], columns = [], rows = [], note }) {
+function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], columns = [], rows = [], note, facts = [] }) {
   const max = Math.max(...data.map((d) => d.value), 1);
   return (
     <Stage>
@@ -762,6 +847,11 @@ function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], col
         </motion.div>
       </div>
       {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+      {facts.length > 0 && (
+        <motion.ul className="facts" variants={stagger(0.2, 0)}>
+          {facts.map((f, n) => <motion.li key={n} variants={fadeUp}>{f}</motion.li>)}
+        </motion.ul>
+      )}
     </Stage>
   );
 }
@@ -811,6 +901,148 @@ function FeaturesSlide({ title, question, items = [], note }) {
         ))}
       </div>
       {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+    </Stage>
+  );
+}
+
+/* Iteration slides (24 Nov 2026) ---------------------------------------- */
+
+/** One horizontal bar split into parts (where the seconds of one run went); the parts fill in order. */
+function TimeBarSlide({ title, question, unit = 's', total, segments = [], callouts = [], note }) {
+  const sum = total ?? segments.reduce((s, x) => s + x.value, 0);
+  return (
+    <Stage variants={stagger(0.15, 0.2)}>
+      <Title>{title}</Title>
+      <Question>{question}</Question>
+      <motion.div className="tb-total" variants={fadeUp}>
+        <strong>{sum} {unit}</strong> from click to dialogue
+      </motion.div>
+      <div className="tb-bar">
+        {segments.map((s, i) => {
+          const width = (s.value / sum) * 100;
+          return (
+            <motion.div
+              key={i}
+              className={`tb-seg ${s.tone || ''}`}
+              style={{ width: `${width}%`, originX: 0 }}
+              variants={{
+                hidden: { scaleX: 0, opacity: 0 },
+                show: { scaleX: 1, opacity: 1, transition: { duration: 0.7, delay: 0.5 + i * 0.45, ease: 'easeOut' } },
+              }}
+            >
+              {width > 9 && <span>{s.label.split(' (')[0]} · {s.value} {unit}</span>}
+            </motion.div>
+          );
+        })}
+      </div>
+      <motion.div className="tb-legend" variants={stagger(0.12, 2.3)}>
+        {segments.map((s, i) => (
+          <motion.div key={i} className="tb-item" variants={fadeUp}>
+            <i className={`tb-swatch ${s.tone || ''}`} />
+            <div>
+              <strong>{s.label}: {s.value} {unit} ({Math.round((s.value / sum) * 100)}%)</strong>
+              {s.sub && <span>{s.sub}</span>}
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
+      {callouts.length > 0 && (
+        <motion.ul className="facts" variants={stagger(0.2, 2.9)}>
+          {callouts.map((c, n) => <motion.li key={n} variants={fadeUp}>{c}</motion.li>)}
+        </motion.ul>
+      )}
+      {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+    </Stage>
+  );
+}
+
+/** The route of a request (app → router → many providers) and a tile per provider; `bad` tiles turn red. */
+function ProvidersSlide({ title, question, route = [], providers = [], result, note }) {
+  return (
+    <Stage variants={stagger(0.12, 0.2)}>
+      <Title>{title}</Title>
+      <Question>{question}</Question>
+      <motion.div className="pv-route" variants={stagger(0.25, 0)}>
+        {route.map((r, i) => (
+          <motion.div key={i} className="pv-route-item" variants={pop}>
+            {i > 0 && <span className="steps-arrow">→</span>}
+            <div className={`pv-node ${i === route.length - 1 ? 'many' : ''}`}>{r}</div>
+          </motion.div>
+        ))}
+      </motion.div>
+      <motion.div className="pv-grid" variants={stagger(0.06, 0.4)}>
+        {providers.map((p, i) => (
+          <motion.div
+            key={i}
+            className={`pv-tile ${p.bad ? 'bad' : ''} ${p.more ? 'more' : ''}`}
+            variants={p.bad
+              ? { hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: [0.6, 1.12, 1], transition: { duration: 0.7, delay: 1.6 } } }
+              : pop}
+          >
+            <strong>{p.name}</strong>
+            <span>{p.stat}</span>
+          </motion.div>
+        ))}
+      </motion.div>
+      {result && <motion.div className="pv-result" variants={fadeUp}>{result}</motion.div>}
+      {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+    </Stage>
+  );
+}
+
+/** One row per item on a shared scale: a shaded accepted band, a target tick, a "before" dot, a line
+ *  to the "after" dot, and the after dot popping in at its value. */
+function RangeDotsSlide({ title, question, min = 0, max = 100, unit = '', ticks = [], legend = {}, rows = [], note, facts = [] }) {
+  const pct = (v) => `${((v - min) / (max - min)) * 100}%`;
+  return (
+    <Stage variants={stagger(0.18, 0.2)}>
+      <Title>{title}</Title>
+      <Question>{question}</Question>
+      <motion.div className="rd-legend" variants={fadeUp}>
+        {legend.before && <span><i className="rd-key before" />{legend.before}</span>}
+        {legend.after && <span><i className="rd-key after" />{legend.after}</span>}
+        {legend.target && <span><i className="rd-key target" />{legend.target}</span>}
+        {legend.band && <span><i className="rd-key band" />{legend.band}</span>}
+      </motion.div>
+      <div className="rd">
+        {rows.map((r, i) => (
+          <motion.div key={i} className="rd-row" variants={fadeUp}>
+            <div className="rd-label">{r.label}</div>
+            <div className="rd-track">
+              <div className="rd-band" style={{ width: pct(r.band) }} />
+              <div className="rd-target" style={{ left: pct(r.target) }}><span>{r.target}</span></div>
+              <div className="rd-dot before" style={{ left: pct(r.before) }}><b>{r.before}</b></div>
+              <motion.div
+                className="rd-link"
+                style={{ left: pct(Math.min(r.before, r.after)), width: `calc(${pct(Math.max(r.before, r.after))} - ${pct(Math.min(r.before, r.after))})`, originX: r.after < r.before ? 1 : 0 }}
+                variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { delay: 0.8 + i * 0.3, duration: 0.6 } } }}
+              />
+              <motion.div
+                className="rd-dot after"
+                style={{ left: pct(r.after) }}
+                variants={{
+                  hidden: { opacity: 0, scale: 0.3 },
+                  show: { opacity: 1, scale: 1, transition: { delay: 1.3 + i * 0.3, type: 'spring', stiffness: 180, damping: 12 } },
+                }}
+              >
+                <b>{r.after}</b>
+              </motion.div>
+            </div>
+          </motion.div>
+        ))}
+        <div className="rd-row rd-axis">
+          <div className="rd-label" />
+          <div className="rd-track">
+            {ticks.map((t) => <span key={t} style={{ left: pct(t) }}>{t}{unit}</span>)}
+          </div>
+        </div>
+      </div>
+      {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+      {facts.length > 0 && (
+        <motion.ul className="facts" variants={stagger(0.2, 1.8)}>
+          {facts.map((f, n) => <motion.li key={n} variants={fadeUp}>{f}</motion.li>)}
+        </motion.ul>
+      )}
     </Stage>
   );
 }
@@ -924,6 +1156,67 @@ function DsrSlide({ title, activities = [], cycles = [], hint, citation }) {
   );
 }
 
+/** Demo video. Plays (muted) while the slide is on screen; shows a placeholder
+ *  until the file exists in public/ (e.g. src: '/demo.mp4'). */
+function VideoSlide({ title, src, poster, caption, placeholder }) {
+  const active = useIsActive();
+  const ref = useRef(null);
+  const [missing, setMissing] = useState(!src);
+  const url = src ? `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}` : null;
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || missing) return;
+    if (active) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); }
+  }, [active, missing]);
+  return (
+    <Stage>
+      <Title>{title}</Title>
+      <motion.div className="video-frame" variants={fadeUp}>
+        {missing ? (
+          <div className="video-placeholder">
+            <span className="video-icon">▶</span>
+            <span>{placeholder || 'Demo video goes here'}</span>
+          </div>
+        ) : (
+          <video ref={ref} src={url} poster={poster} controls muted playsInline onError={() => setMissing(true)} />
+        )}
+      </motion.div>
+      {caption && <motion.p className="caption" variants={fadeUp}>{caption}</motion.p>}
+    </Stage>
+  );
+}
+
+/** 2 × 2 matrix (e.g. Gregor & Hevner's knowledge-contribution framework);
+ *  the cell with `on: true` is highlighted. */
+function QuadrantSlide({ title, xLabel, yLabel, columns = [], rows = [], cells = [], statement, insight, citation }) {
+  return (
+    <Stage variants={stagger(0.15, 0.2)}>
+      <Title>{title}</Title>
+      <div className="quad-wrap">
+        <div className="quad">
+          <span className="quad-y">{yLabel}</span>
+          <span className="quad-x">{xLabel}</span>
+          {columns.map((c, i) => <span key={`c${i}`} className="quad-col" style={{ gridColumn: i + 2 }}>{c}</span>)}
+          {rows.map((r, i) => <span key={`r${i}`} className="quad-row" style={{ gridRow: i + 2 }}>{r}</span>)}
+          {cells.map((c, i) => (
+            <motion.div key={i} className={`quad-cell ${c.on ? 'on' : ''}`}
+              style={{ gridColumn: (i % 2) + 2, gridRow: Math.floor(i / 2) + 2 }}
+              variants={c.on ? { hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 140, damping: 12, delay: 0.8 } } } : fadeUp}>
+              <strong>{c.label}</strong>
+              <span>{c.text}</span>
+            </motion.div>
+          ))}
+        </div>
+        <motion.div className="quad-side" variants={fadeUp}>
+          {statement && <p className="quad-statement">{statement}</p>}
+          {insight && <p className="quad-insight">{insight}</p>}
+        </motion.div>
+      </div>
+      {citation && <motion.p className="citation" variants={fadeUp}>{citation}</motion.p>}
+    </Stage>
+  );
+}
+
 /** Small 1–5 phase tracker shown in the corner of process slides. */
 export function PhaseTracker({ phase, labels = [] }) {
   return (
@@ -956,8 +1249,14 @@ export const layouts = {
   architecture: ArchitectureSlide,
   phases: PhasesSlide,
   steps: StepsSlide,
+  questions: QuestionsSlide,
   benchmark: BenchmarkSlide,
   beforeafter: BeforeAfterSlide,
   features: FeaturesSlide,
   dsr: DsrSlide,
+  timebar: TimeBarSlide,
+  providers: ProvidersSlide,
+  rangedots: RangeDotsSlide,
+  video: VideoSlide,
+  quadrant: QuadrantSlide,
 };

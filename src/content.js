@@ -24,10 +24,22 @@
 //    beforeafter  rows of Before → After numbers
 //    features     cards with an emoji icon
 //    dsr          Peffers DSR activities + relevance/rigor/design cycles
+//  Iteration types (24 Nov):
+//    timebar      one bar split into parts that fill in order (where the seconds went);
+//                 segment tone: 'llm' | 'check' | 'repair'
+//    providers    request route + one tile per provider; `bad: true` turns a tile red
+//    rangedots    rows on one scale: accepted band, target tick, before dot → after dot
+//  Research-question type:
+//    questions    one card per RQ (or phase): tag, label, text, how[] under howLabel
+//                 (default "How we answer it") and status[{text, tone}]; size: 'small' for 3 cards;
+//                 principle: {label, text} adds a callout under the cards
+//  venn takes an optional origin: {letters, expansion, result, note} (the CH → Helvetism strip)
+//  and reveal: 'click' (the Venn diagram appears on the next click).
 //  `question:` adds the green guiding question under a title.
 //  `phase: 1…5` shows the phase tracker in the top-right corner.
 //
 //  Optional on every slide:
+//    hidden: true   // keep the slide here but do not show it
 //    notes: 'Speaker notes (press Alt/Option+P for presenter view)'
 //    background: '#1e1b4b'   // override the slide background colour
 // ─────────────────────────────────────────────────────────────
@@ -38,6 +50,8 @@ export const deckTitle = 'Grüezi Deutsch — How the app works';
 export const phaseLabels = ['Understand', 'Engineer', 'Evaluate', 'Refine', 'Deploy'];
 
 export const slides = [
+  // ═══ MAIN DECK: 16 slides (restructured 9 Dec 2026) ═══════════════
+
   {
     type: 'title',
     kicker: 'DPE project · Grüezi Deutsch',
@@ -46,22 +60,17 @@ export const slides = [
     notes: 'Our goal: help newcomers integrate in Switzerland better and faster.',
   },
 
-  {
-    type: 'origin',
-    title: 'Why is Switzerland “CH”?',
-    letters: ['C', 'H'],
-    expansion: ['Confoederatio', 'Helvetica'],
-    arrow: '↓',
-    result: 'Helvetica → Helvetism',
-    resultNote: 'A Helvetism is a word or usage typical of Switzerland. The Latin name of the country lives on in it.',
-    notes:
-      'CH stands for Confoederatio Helvetica, the Latin name of the Swiss Confederation. ' +
-      'From Helvetica comes “Helvetism”: a word or usage that is typically Swiss, like Velo or Perron.',
-  },
-
+  // Slides "Why is Switzerland CH?" and "Three kinds of German" merged into one (25 Nov 2026)
   {
     type: 'venn',
-    title: 'Three kinds of German',
+    title: 'From “CH” to Swiss High German',
+    reveal: 'click', // first the CH → Helvetism strip; the next click shows the Venn diagram
+    origin: {
+      letters: ['C', 'H'],
+      expansion: ['Confoederatio', 'Helvetica'],
+      result: 'Helvetism',
+      note: 'A Helvetism is a word or usage typical of Switzerland: the Latin name of the country lives on in it.',
+    },
     left: {
       heading: 'Hochdeutsch',
       sub: 'Standard German',
@@ -82,6 +91,8 @@ export const slides = [
     },
     caption: 'Click a circle or the overlap to see examples. Grüezi Deutsch works in the overlap.',
     notes:
+      'CH stands for Confoederatio Helvetica, the Latin name of the Swiss Confederation. ' +
+      'From Helvetica comes “Helvetism”: a word or usage that is typically Swiss, like Velo or Perron. ' +
       'Left: Hochdeutsch, the standard language. Right: Helvetisms, Swiss-specific features, many from French. ' +
       'The overlap is Swiss High German: standard German with Swiss vocabulary and conventions. That is what newcomers actually meet.',
   },
@@ -104,10 +115,33 @@ export const slides = [
         text: 'Make integration easier and faster by practising real Swiss everyday situations.',
       },
     ],
-    footnote: 'The recorded interviews are attached in the appendix.',
+    footnote: 'Recorded interviews: see appendix. Why A1–B1: the Swiss fide tests cover A1–B1, and naturalisation usually asks for about B1 spoken and A2 written (cantons differ).',
     notes:
       'We talked to more than 50 people informally, ran more than 10 group discussions and did 6 detailed recorded interviews; ' +
-      'I conducted one of them. From this we defined our user group and the purpose of the app.',
+      'I conducted one of them. From this we defined our user group and the purpose of the app. ' +
+      'Why A1 to B1: the Swiss fide language tests for migrants cover A1 to B1, and naturalisation usually requires about B1 spoken and A2 written, although cantons and communes differ.',
+  },
+
+  {
+    type: 'table',
+    size: 'small',
+    title: 'What exists, and what is missing for Lena',
+    columns: ['Existing approach', 'What it does well', 'What is missing'],
+    rows: [
+      ['ChatGPT and other general AI', 'Fluent answers on any topic', 'No reliable level control; German-German words; nothing checks the output'],
+      ['Courses and textbooks (DaF)', 'Structured CEFR progression', 'The Swiss variety is rarely taught: German is treated as one standard'],
+      ['fide (Swiss framework for migrants)', 'Official everyday scenarios, A1–B1', 'A framework and a test, not a practice tool'],
+      ['EduBot (Li et al., 2024)', 'Chat partner built from a curriculum', 'English only; no automatic checks; measured opinions, not learning'],
+      ['Pedagogical AI agent (Lin & Lin, 2026)', 'Graduated hints beat plain ChatGPT', 'English speaking practice; no Swiss variety'],
+      ['Grüezi Deutsch', 'Level-checked dialogues in Swiss Standard German', '→ the gap we fill'],
+    ],
+    note: 'To our knowledge, from a first literature search, not yet a systematic review. CEFR prompting alone does not hold the level (Malik et al., 2024).',
+    notes: `Before building, we asked what already exists.
+ChatGPT is fluent but gives German-German words and does not keep a level reliably; research shows that just asking for a CEFR level is not enough.
+Courses teach a structured progression, but the Swiss variety is rarely in the textbooks.
+fide is the official Swiss framework for migrants, with everyday scenarios from A1 to B1, but it is a framework and a test, not a practice tool.
+EduBot (SIGDIAL 2024) builds a chat partner from a textbook, for English, without automatic checks. Lin and Lin (2026) showed that a designed tutor beats plain ChatGPT, also for English.
+Nobody we found generates level-checked practice dialogues in Swiss Standard German. That is our gap.`,
   },
 
   {
@@ -140,47 +174,49 @@ export const slides = [
       'The app covers the CEFR levels A1, A2 and B1.',
   },
 
-    {
-    type: 'agentflow',
-    title: 'Grüezi Deutsch: a task - specific agent system',
-    systemLabel: 'Orchestration Engine · pipeline.py',
-    learner: 'Learner',
-    goal: 'Goal: practise an everyday situation in Swiss Standard German',
-    chain: ['Planner Agent', 'Writer Agent', 'Deterministic Checker', 'Repair Agent'],
-    loop: 'Issues found → back to Repair · passed or 3 loops reached → Output Controller',
-    controller: 'Output Controller',
-    outputs: ['Exercise Generator', 'Comprehension Questions'],
-    resources: [
-      'Language resources: CEFR · word lists · Helvetisms · situations · examples',
-      'Memory: SQLite progress & reviews',
-      'Observability & evaluation',
-    ],
-    output: 'Dialogue + Swiss vocabulary explanations',
-    note: 'Conceptual view: some functions are grouped into layers. Not every box is a separate agent in the code.',
-    notes:
-      'The orchestrator, pipeline.py, runs Planner, Writer, the deterministic checker and the Repairer. ' +
-      'If the checker finds issues, the Repairer fixes only the flagged lines, at most 3 times. Then the output goes to the learner with exercises.',
-  },
-
- 
   {
-    type: 'architecture',
-    title: 'The simplified architecture',
-    top: { heading: 'Learner', sub: 'Situation · Level · Target words' },
-    system: 'Grüezi Deutsch Agent System',
-    blocks: [
-      { heading: 'Orchestration Engine', sub: 'Controls execution and decision-making' },
-      { heading: 'Reasoning Layer', sub: 'Planner → Writer → Checker → Repairer' },
-      { heading: 'Tools & Language Resources', sub: 'CEFR · Helvetisms · spaCy · LanguageTool · Python checks' },
+    type: 'questions',
+    title: 'Our research question',
+    items: [
+      {
+        tag: 'RQ1',
+        label: 'How much better, and when?',
+        text: 'To what extent, and under which conditions, can a CEFR-level-adaptive generative AI practice tool improve newcomers’ ability to practise everyday communication situations in Swiss Standard German compared to general-purpose AI tools such as ChatGPT?',
+        how: [
+          'Phase 1 · Interview newcomers',
+          'Phase 2 · Build: the LLM writes, spaCy measures, Python decides',
+          'Phase 3 · Our tool vs ChatGPT on the same inputs, with learners',
+        ],
+        status: [
+          { text: 'Phases 1–2: done', tone: 'green' },
+          { text: 'Phase 3: not started', tone: 'orange' },
+        ],
+      },
     ],
-    pair: [
-      { heading: 'Memory', sub: 'SQLite · SRS' },
-      { heading: 'Observability', sub: 'Checks · metrics' },
-    ],
-    bottom: { heading: 'Personalized learning output', sub: 'Dialogue · Vocabulary explanations · Exercises' },
+    note: 'Our first question, which steps the LLM, spaCy or Python should do, is now the design part of RQ1 (Phase 2). A possible new user group came up later as an emergent finding (end of the deck).',
+    notes: `RQ1 is the main claim: our tool helps newcomers practise better than simply asking ChatGPT. We ask how much better, and for which levels and situations, and we want to show it with data, not opinion.
+Phase 1, the interviews, is done. Phase 2, the tool, is built: 114 to 115 of 120 dialogues pass every check. Phase 3, the comparison with ChatGPT, has not run yet.
+The new user group, children moving from French- to German-speaking Switzerland, is not a research question: it is an emergent finding from the evaluation interviews, shown at the end.`,
   },
 
-  // ─── How we built it: the 5-phase development process ───────────
+  {
+    type: 'table',
+    size: 'small',
+    title: 'From RQ1 to testable hypotheses',
+    columns: ['', 'Hypothesis', 'How we test it', 'Status'],
+    rows: [
+      ['H1', 'Newcomers struggle with Swiss Standard German in everyday situations', 'Interviews (Phase 1)', 'Supported (qualitative)'],
+      ['H2', 'General AI tools do not give level-appropriate Swiss practice', 'Same inputs and checks: ChatGPT vs our tool', 'Not yet tested'],
+      ['H3', 'Learners and teachers rate our dialogues as more natural and useful', 'Blind A/B rating, 1–5 scale', 'Not yet tested'],
+      ['H4', 'The app is usable and learners intend to use it', 'SUS (≥ 68) and TAM questionnaire', 'Not yet tested'],
+      ['H5', 'Practice improves recall of Swiss everyday words and confidence', 'Word test before, after, +1 week; confidence scale', 'Not yet tested'],
+      ['H6', 'Children moving between language regions are a further user group', 'More interviews with parents and teachers', 'Emerging (1 interview)'],
+    ],
+    note: 'H2–H5 are the measurable parts of RQ1. H6 came up as an emergent finding.',
+    notes: `RQ1 is broad, so we split it into hypotheses we can test one by one.
+H1, the problem, is supported by our interviews. H2 to H5 are tested in Phase 3: first with the same checks for both tools, then with blind ratings by teachers and learners, then usability with SUS and acceptance with TAM, and a word test.
+H6 is new: it came from an evaluation interview and needs more interviews before we can call it validated.`,
+  },
 
   {
     type: 'dsr',
@@ -215,69 +251,38 @@ Around them are three cycles. The relevance cycle connects us to real users and 
 Click a cycle to highlight the activities it feeds.`,
   },
 
-/* ── HIDDEN SLIDE: five-phases overview (replaced by the DSR slide) ──
-   To show it again, delete this line and the closing line below.
-
   {
-    type: 'phases',
-    title: 'How we built it: five phases',
-    phases: [
-      { heading: 'Solution Understanding', question: 'What does a good expert do?', verb: 'Understand',
-        logic: 'define what good language-learning support looks like.' },
-      { heading: 'Prompt Engineering', question: 'How do we teach AI to do it?', verb: 'Engineer',
-        logic: 'turn that knowledge into prompts, instructions and a workflow.' },
-      { heading: 'Prompt Evaluation', question: 'How well does AI perform?', verb: 'Evaluate',
-        logic: "measure the AI's performance against evidence and criteria." },
-      { heading: 'Iteration & Refinement', question: 'How do we improve it?', verb: 'Refine',
-        logic: 'identify failure patterns and improve prompts, code and models.' },
-      { heading: 'Prototype Deployment', question: 'Can learners use it?', verb: 'Deploy',
-        logic: 'make the improved system accessible as an app.' },
-    ],
-    loopLabel: 'Future improvements',
-    hint: 'Understand what a good expert does → teach AI to imitate it → test → improve → put it into a working app. Click a phase.',
-    notes: `Grüezi Deutsch follows a cycle: understand what a good human expert does, teach AI to imitate that process, test how well it performs, improve it, and put it into a working app.
-Each phase has evidence behind it, and some things still await validation. Click each box to show its one-line logic.`,
-  },
-── END HIDDEN SLIDE ─────────────────────────────────────────────── */
-
-
-
-  {
-    type: 'table',
-    phase: 1,
-    title: 'Phase 1 · From expert knowledge to a system',
-    columns: ['Human expert', 'Grüezi Deutsch equivalent'],
-    rows: [
-      ["Teacher's vocabulary knowledge", 'CEFR vocabulary lists'],
-      ['Knowledge of Swiss expressions', 'Helvetism database'],
-      ["Teacher's level assessment", 'Python level-checking functions'],
-      ["Teacher's correction", 'Automated checker + repair loop'],
-      ["Teacher's learning materials", 'Dialogue and exercises'],
-    ],
-    note: "This is the expert-inspired design hypothesis.",
-    notes: `Each part of the teacher's knowledge becomes a part of the system.
-Be clear: this is our design hypothesis. Teachers have not yet validated how the app behaves.`,
-  },
-
-  {
-    type: 'bullets',
-    phase: 1,
-    title: 'Ideal outcome: a measurable good dialogue',
-    reveal: 'click',
-    items: [
-      "≤ 5% of words above the learner's level",
-      'No ß in the displayed text',
-      'Every target word used at least twice',
-      'Natural, relevant Swiss dialogue',
-      'Words that can be practised and remembered',
-    ],
-    notes: `Instead of "it sounds good", we defined what a good dialogue is in numbers the code can check.
-The first three are fully measurable; the last two still need people to judge them.`,
+    type: 'split',
+    size: 'small',
+    title: 'Phase 2 · Design: teacher know-how, measured',
+    left: {
+      heading: 'Teacher → our system',
+      items: [
+        'Knows the words per level → CEFR word lists',
+        'Knows Swiss expressions → Helvetism list',
+        'Judges the level → Python level checks (spaCy)',
+        'Corrects → checker + targeted repair',
+        'Prepares material → dialogue, exercises, spaced review',
+      ],
+    },
+    right: {
+      heading: 'A good dialogue, in numbers',
+      items: [
+        '≤ 3% (A1) / ≤ 5% (A2, B1) words above the level',
+        'No ß · every target word at least twice',
+        'About 7 s; a length that fits the level',
+        'Natural, relevant Swiss dialogue (teachers judge)',
+        'Words that are practised and remembered (learners judge)',
+      ],
+    },
+    note: 'Why 5%: learners need about 95% known words to understand a text (Laufer, 1989; Hu & Nation, 2000). This mapping is our design hypothesis, not yet validated by teachers.',
+    notes: `We started from what a good teacher does and turned each part into part of the system: word lists for vocabulary knowledge, a Helvetism list for Swiss expressions, Python checks for judging the level, and a checker with targeted repair for correction.
+On the right is what "a good dialogue" means in numbers the code can check. The 5% limit is not arbitrary: reading research shows learners need about 95% known words to understand a text, so at most 5% may be above their level; at A1 we are stricter with 3%.
+The last two criteria cannot be measured by code: teachers and learners have to judge them, which is Phase 3.`,
   },
 
   {
     type: 'steps',
-    phase: 2,
     title: 'Phase 2 · Prompt engineering',
     question: "How do we instruct an AI to imitate the expert's process?",
     input: { heading: 'Input', sub: 'Situation + A1/A2/B1 + target words' },
@@ -300,40 +305,21 @@ Two settings matter: repairs run at temperature 0.3 so fixes are repeatable, and
   },
 
   {
-    type: 'table',
-    phase: 2,
-    title: 'Phase 2 · Prompt techniques we use',
-    size: 'small',
-    columns: ['Technique', 'Purpose'],
-    rows: [
-      ['Role prompting', 'Tells the model what role it plays'],
-      ['CEFR descriptions', 'Gives the model clear language-level requirements'],
-      ['Few-shot prompting', 'Provides an example dialogue to guide output'],
-      ['Prompt chaining', 'Splits planning, writing and repairing into separate tasks'],
-      ['Structured JSON', 'Makes output easier for Python to process'],
-      ['Target word placement', 'Tells the planner where the words should occur'],
-      ['Automated feedback', 'Sends failures back to the model for correction'],
-    ],
-    notes: 'Seven techniques. The most important ones for quality were prompt chaining, target word placement and automated feedback.',
-  },
-
-  {
-    type: 'stats',
-    phase: 2,
-    title: 'Initial results (21 November)',
-    items: [
-      { value: 0, suffix: ' / 15', label: 'first drafts used every target word at least twice' },
-      { value: 139, label: 'words at most per dialogue (range 41–139): too short' },
-    ],
-    note: 'B1 dialogues also often had very short, A1-like sentences.',
-    notes: `Our first drafts were not good enough. Not one of fifteen used every target word twice, the dialogues were short, and B1 sounded like A1.
-This is why the next phases matter.`,
+    type: 'video',
+    title: 'Demo: at the post office, level A1',
+    src: '/demo.mp4',
+    placeholder: 'Demo video (60–90 s) goes here. Save it as react-deck/public/demo.mp4: choose situation and level → dialogue with Swiss words → one exercise → vocabulary review.',
+    caption: 'Screen recording of the prototype; the waiting time is cut.',
+    notes: `Talk over the video live; it plays muted.
+1. The learner picks a situation, the post office, and the level A1.
+2. The dialogue appears; Swiss words such as Billett or Natel are explained.
+3. One exercise: a gap fill with the target words.
+4. The vocabulary review with spaced repetition.`,
   },
 
   {
     type: 'benchmark',
-    phase: 2,
-    title: 'Model comparison',
+    title: 'Phase 2 · Which model? 36 dialogues each',
     question: 'Results for 36 dialogues per model using the full loop',
     chartLabel: 'Passed after the loop',
     unit: '%',
@@ -355,12 +341,313 @@ This is why the next phases matter.`,
       ['Cost per dialogue (USD)', '0.0095', { text: '0.0003', best: true }, '0.0010', '0.0012'],
     ],
     note: "DeepSeek's planner placed all target words correctly in 36/36 dialogues (GPT-4o-mini: 4/36). Reported experimental results, not independently validated benchmarks.",
+    facts: [
+      'Since then (24 Nov): reasoning switched off → median 63.5 s → 8.7 s, USD 0.0095 → 0.0010 per dialogue; 114–115 of 120 still pass.',
+    ],
     notes: `DeepSeek V4.1 Flash passed every dialogue after the loop, stayed closest to the 80-word aim and had the fewest words above the level, but it is the slowest. Llama 8B is fastest and cheapest but passes 78%; taking the best of 3 Llama drafts did not raise the pass rate. GPT-4o-mini had the weakest first drafts.
 This is evidence from our experiment, not proof that DeepSeek is better in general.`,
   },
 
   {
     type: 'steps',
+    title: 'Phase 3 · Evaluation path (FEDS)',
+    question: 'How we prove RQ1: from lab tests to real use, each step more realistic',
+    input: { heading: 'Same inputs', sub: '20 situations × A1 / A2 / B1 · our tool and ChatGPT' },
+    steps: [
+      { heading: '1 · Lab metrics', sub: 'Same automatic checks for both. Done for our tool', tone: 'green' },
+      { heading: '2 · Expert review', sub: '2 teachers rate 20 dialogue pairs blind, 1–5 scale, agreement (ICC)' },
+      { heading: '3 · User study', sub: '12–24 learners · blind A/B · SUS + TAM · word test' },
+      { heading: '4 · Field study', sub: 'Weeks of real use. Future work', tone: 'orange' },
+    ],
+    note: 'Evaluation strategy after FEDS (Venable, Pries-Heje & Baskerville, 2016). Our tool is tuned to the checks, so steps 2–4 are the independent evidence.',
+    facts: [
+      'Still to decide: the ChatGPT app (copy and paste) or the API?',
+      'Still to decide: does “better” mean meeting the criteria, beating ChatGPT, or both?',
+    ],
+    notes: `This is how we will answer RQ1 with evidence, not opinion. We follow the FEDS framework: start with cheap, artificial lab tests and move step by step to realistic use.
+Both tools get exactly the same inputs: situation, level and target words. Our tool runs its normal pipeline; ChatGPT gets the prompt a learner would type.
+Step 1, lab metrics: both are scored with the same automatic checks. This is done for our tool. Because our tool is tuned to these checks, a win here is partly built in.
+Step 2, expert review: two German teachers rate about 20 dialogue pairs without knowing which tool wrote them, on a 1 to 5 scale for naturalness, level fit, Swissness and usefulness. We report how well they agree, with the intraclass correlation.
+Step 3, user study: 12 to 24 learners practise with both tools in random order. We measure usability with SUS, acceptance with TAM, and the words they remember.
+Step 4, field study: weeks of real use. That is future work.
+A paired test per input, such as the Wilcoxon test, shows whether the difference is real; the effect size shows how large it is, separately for A1, A2 and B1.`,
+  },
+
+  {
+    type: 'title',
+    kicker: 'Emergent finding · evaluation interviews',
+    title: 'A new user group',
+    subtitle: 'Children of families moving within Switzerland, not only adult newcomers from abroad',
+    notes: `Found in our evaluation interviews:
+- A mother told us the family moved from the French-speaking part to the German-speaking part of Switzerland.
+- Her son is in grade 3 and is learning German at school.
+- Speaking Schweizerdeutsch with friends does not give him the practice he needs.
+Why Grüezi Deutsch helps:
+- He can practise everyday situations with the right words and grammar.`,
+  },
+
+  {
+    type: 'quadrant',
+    title: 'Our contribution: known solution, new problem',
+    xLabel: 'Problem (application domain)',
+    yLabel: 'Solution',
+    columns: ['Known problem', 'New problem'],
+    rows: ['New solution', 'Known solution'],
+    cells: [
+      { label: 'Improvement', text: 'new solution for a known problem' },
+      { label: 'Invention', text: 'new solution for a new problem' },
+      { label: 'Routine design', text: 'not a research contribution' },
+      { label: 'Exaptation', text: 'known techniques, new problem: Grüezi Deutsch', on: true },
+    ],
+    statement: 'Prompt chains, CEFR word lists and spaced repetition already exist. We apply them, with deterministic checks and targeted repair, to a problem no tool served yet: level-checked practice in Swiss Standard German for newcomers.',
+    insight: 'The strength is not just multiple agents: it is LLM generation, deterministic checks, targeted repair and Swiss language resources working together.',
+    citation: 'Gregor, S., & Hevner, A. R. (2013). Positioning and presenting design science research for maximum impact. MIS Quarterly, 37(2), 337–355.',
+    notes: `How new is this? Gregor and Hevner sort design research into four boxes, by whether the problem and the solution are known or new.
+Our techniques are known: prompt chains, CEFR word lists, spaced repetition. The problem is new: nobody we found offers level-checked practice in Swiss Standard German for newcomers. That box is called exaptation: extending known solutions to a new problem.
+And our key insight: it is not the number of agents that makes it work, but the combination of LLM generation, deterministic checks, targeted repair and Swiss language resources.`,
+  },
+
+  {
+    type: 'end',
+    title: 'Danke · Merci · Grazie',
+    subtitle: 'Questions?',
+    contact: 'Grüezi Deutsch · DPE project, BFH',
+  },
+
+  // ═══ BACKUP: shown after the end slide, numbered "Backup n" (for Q&A) ═══
+  // Remove `backup: true` from a slide and move it up to put it back in the main deck.
+
+  {
+    type: 'split',
+    backup: true,
+    size: 'small',
+    title: 'Where we stand: shown and not yet shown',
+    left: {
+      heading: 'Technical achievements',
+      items: [
+        'Dialogues for different situations and CEFR levels',
+        'Swiss-specific vocabulary',
+        'Automated quality checks and repair',
+        'Exercises and vocabulary repetition',
+        '95–100% pass rate in the DeepSeek experiments (36 and 120 dialogues)',
+        'About 8 s per dialogue (was about 64 s), USD 0.001',
+      ],
+    },
+    right: {
+      heading: 'Still to validate',
+      items: [
+        'Better than ChatGPT on the same inputs? (RQ1)',
+        'Natural and culturally appropriate, according to teachers?',
+        'Useful and intuitive, according to learners?',
+        'Do learners retain more words than with other methods?',
+        'Is a wait of about 8 seconds acceptable to learners?',
+      ],
+    },
+    notes: 'Technically the prototype works. Whether it helps learners is the open question for our next study.',
+  },
+
+  {
+    type: 'questions',
+    backup: true,
+    size: 'small',
+    title: 'How we answer RQ1: three phases',
+    items: [
+      {
+        tag: 'Phase 1',
+        label: 'Explore',
+        text: 'Qualitative: understand the problem, the needs and the expectations.',
+        howLabel: 'What we do',
+        how: [
+          'Interview newcomers',
+          'Their challenges in everyday Swiss situations',
+          'What they expect from an AI practice tool',
+          'Derive design requirements',
+        ],
+        status: [
+          { text: 'Done: 50+ talks · 10+ groups · 6 interviews', tone: 'green' },
+          { text: 'Bounded: 6 interviews, not a survey' },
+        ],
+      },
+      {
+        tag: 'Phase 2',
+        label: 'Design & build',
+        text: 'Turn the findings into a tool.',
+        howLabel: 'What we do',
+        how: [
+          'Develop the AI practice tool',
+          'Build in the user needs',
+          'Adapt situations and language to the CEFR level',
+          'Exercises with feedback · spaced repetition',
+        ],
+        status: [
+          { text: 'Built: 114–115 of 120 pass', tone: 'green' },
+          { text: 'Bounded: good enough = 6 set criteria' },
+        ],
+      },
+      {
+        tag: 'Phase 3',
+        label: 'Measure',
+        text: 'Quantitative: test the tool empirically.',
+        howLabel: 'What we do',
+        how: [
+          'Compare with ChatGPT on the same inputs',
+          'Task performance, usefulness, confidence',
+          'Differences across levels and situations',
+          'How large each effect is',
+        ],
+        status: [
+          { text: 'Not started', tone: 'orange' },
+          { text: 'Bounded: 20 situations · small study' },
+        ],
+      },
+    ],
+    principle: {
+      label: '⚖ Bounded rationality (Herbert Simon)',
+      text: 'One semester, four people, limited information: we satisfice. Each phase stops at “good enough” against stated criteria, not at the optimum.',
+    },
+    note: 'An exploratory sequential mixed-methods design (Creswell & Plano Clark, 2018).',
+    notes: `We answer RQ1 in three phases.
+Phase 1 is qualitative: we listened to newcomers in more than 50 conversations, more than 10 group discussions and 6 recorded interviews, to learn what they struggle with and what they expect from an AI tool.
+Phase 2 turns that into the tool. The five build steps later in the deck, from understand to deploy, all belong to this phase.
+Phase 3 is quantitative: the same inputs go to our tool and to ChatGPT, and we measure task performance, perceived usefulness and confidence, per level and situation, with effect sizes.
+Qualitative first, then build, then a quantitative test: that order is called an exploratory sequential mixed-methods design.
+Herbert Simon's bounded rationality shapes every phase. With one semester, four people and limited information we cannot optimise, so we satisfice: we set criteria for "good enough" and stop when they are met. That is why Phase 1 has six recorded interviews rather than a survey, why the tool must meet six stated criteria rather than be perfect, and why Phase 3 uses 20 situations at three levels and a small learner study.`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    title: 'RQ1, part by part',
+    columns: ['Part of RQ1', 'What it lets us measure'],
+    rows: [
+      ['To what extent', 'How large the difference is: task performance, perceived usefulness, confidence and task completion, as an effect size'],
+      ['Under which conditions', 'Whether the difference changes with the CEFR level, the type of situation, feedback quality, task design or the learner’s needs'],
+      ['Improve newcomers’ ability to practise', 'The outcome for the learner, not only whether the tool runs'],
+      ['Compared to general-purpose AI tools', 'A measurable baseline: ChatGPT, given the same inputs'],
+    ],
+    notes: `Each part of the question tells us what to measure.
+"To what extent" means we report how big the difference is, not just yes or no.
+"Under which conditions" means we check whether it holds at A1, A2 and B1 and across situations.
+"Improve the ability to practise" puts the learner's outcome first, not the tool.
+"Compared to ChatGPT" gives us a baseline we can measure against.`,
+  },
+
+  {
+    type: 'agentflow',
+    backup: true,
+    title: 'Grüezi Deutsch: a task - specific agent system',
+    systemLabel: 'Orchestration Engine · pipeline.py',
+    learner: 'Learner',
+    goal: 'Goal: practise an everyday situation in Swiss Standard German',
+    chain: ['Planner Agent', 'Writer Agent', 'Deterministic Checker', 'Repair Agent'],
+    loop: 'Issues found → back to Repair · passed or 3 loops reached → Output Controller',
+    controller: 'Output Controller',
+    outputs: ['Exercise Generator', 'Comprehension Questions'],
+    resources: [
+      'Language resources: CEFR · word lists · Helvetisms · situations · examples',
+      'Memory: SQLite progress & reviews',
+      'Observability & evaluation',
+    ],
+    output: 'Dialogue + Swiss vocabulary explanations',
+    note: 'Conceptual view: some functions are grouped into layers. Not every box is a separate agent in the code.',
+    notes:
+      'The orchestrator, pipeline.py, runs Planner, Writer, the deterministic checker and the Repairer. ' +
+      'If the checker finds issues, the Repairer fixes only the flagged lines, at most 3 times. Then the output goes to the learner with exercises.',
+  },
+
+  {
+    type: 'architecture',
+    backup: true,
+    title: 'The simplified architecture',
+    top: { heading: 'Learner', sub: 'Situation · Level · Target words' },
+    system: 'Grüezi Deutsch Agent System',
+    blocks: [
+      { heading: 'Orchestration Engine', sub: 'Controls execution and decision-making' },
+      { heading: 'Reasoning Layer', sub: 'Planner → Writer → Checker → Repairer' },
+      { heading: 'Tools & Language Resources', sub: 'CEFR · Helvetisms · spaCy · LanguageTool · Python checks' },
+    ],
+    pair: [
+      { heading: 'Memory', sub: 'SQLite · SRS' },
+      { heading: 'Observability', sub: 'Checks · metrics' },
+    ],
+    bottom: { heading: 'Personalized learning output', sub: 'Dialogue · Vocabulary explanations · Exercises' },
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    phase: 1,
+    title: 'Phase 1 · From expert knowledge to a system',
+    columns: ['Human expert', 'Grüezi Deutsch equivalent'],
+    rows: [
+      ["Teacher's vocabulary knowledge", 'CEFR vocabulary lists'],
+      ['Knowledge of Swiss expressions', 'Helvetism database'],
+      ["Teacher's level assessment", 'Python level-checking functions'],
+      ["Teacher's correction", 'Automated checker + repair loop'],
+      ["Teacher's learning materials", 'Dialogue and exercises'],
+    ],
+    note: "This is the expert-inspired design hypothesis.",
+    notes: `Each part of the teacher's knowledge becomes a part of the system.
+Be clear: this is our design hypothesis. Teachers have not yet validated how the app behaves.`,
+  },
+
+  {
+    type: 'bullets',
+    backup: true,
+    phase: 1,
+    title: 'Ideal outcome: a measurable good dialogue',
+    reveal: 'click',
+    items: [
+      "≤ 3% (A1) / ≤ 5% (A2, B1) of words above the learner's level",
+      'No ß in the displayed text',
+      'Every target word used at least twice',
+      'Natural, relevant Swiss dialogue',
+      'Words that can be practised and remembered',
+      'Fast and reliable enough to use: about 7 s, a length that fits the level',
+    ],
+    notes: `Instead of "it sounds good", we defined what a good dialogue is in numbers the code can check.
+Points 1, 2, 3 and 6 are measured by the code; 4 and 5 still need teachers and learners to judge them.
+Point 1 now shows the limits the code uses: 3% at A1, 5% at A2 and B1.
+Point 6 came out of the iterations: a median of 7.2 s per dialogue, and a target length of 80, 85 and 100 words per level.
+RQ1 compares our tool with ChatGPT on exactly these six criteria.`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    phase: 2,
+    title: 'Phase 2 · Prompt techniques we use',
+    size: 'small',
+    columns: ['Technique', 'Purpose'],
+    rows: [
+      ['Role prompting', 'Tells the model what role it plays'],
+      ['CEFR descriptions', 'Gives the model clear language-level requirements'],
+      ['Few-shot prompting', 'Provides an example dialogue to guide output'],
+      ['Prompt chaining', 'Splits planning, writing and repairing into separate tasks'],
+      ['Structured JSON', 'Makes output easier for Python to process'],
+      ['Target word placement', 'Tells the planner where the words should occur'],
+      ['Automated feedback', 'Sends failures back to the model for correction'],
+    ],
+    notes: 'Seven techniques. The most important ones for quality were prompt chaining, target word placement and automated feedback.',
+  },
+
+  {
+    type: 'stats',
+    backup: true,
+    phase: 2,
+    title: 'Initial results (21 November)',
+    items: [
+      { value: 0, suffix: ' / 15', label: 'first drafts used every target word at least twice' },
+      { value: 139, label: 'words at most per dialogue (range 41–139): too short' },
+    ],
+    note: 'B1 dialogues also often had very short, A1-like sentences.',
+    notes: `Our first drafts were not good enough. Not one of fifteen used every target word twice, the dialogues were short, and B1 sounded like A1.
+This is why the next phases matter.`,
+  },
+
+  {
+    type: 'steps',
+    backup: true,
     phase: 3,
     title: 'Phase 3 · Prompt evaluation',
     question: 'How do we know whether the prompts and generated dialogues are actually good?',
@@ -384,6 +671,7 @@ Our best setup is planning with word placement plus the two repairs, using DeepS
 
   {
     type: 'split',
+    backup: true,
     phase: 3,
     size: 'small',
     title: 'What evidence exists?',
@@ -410,6 +698,7 @@ Our best setup is planning with word placement plus the two repairs, using DeepS
 
   {
     type: 'split',
+    backup: true,
     phase: 3,
     size: 'small',
     title: 'The evaluation gap',
@@ -427,6 +716,7 @@ Our best setup is planning with word placement plus the two repairs, using DeepS
 
   {
     type: 'steps',
+    backup: true,
     phase: 4,
     title: 'Phase 4 · Iteration and refinement',
     question: 'How do we use evaluation results to make the system better?',
@@ -443,6 +733,7 @@ Our best setup is planning with word placement plus the two repairs, using DeepS
 
   {
     type: 'table',
+    backup: true,
     phase: 4,
     title: 'What we changed',
     size: 'small',
@@ -464,6 +755,7 @@ The last two rows: planning and writing run at temperature 0.7 for natural varie
 
   {
     type: 'beforeafter',
+    backup: true,
     phase: 4,
     title: 'Measured improvement',
     pairs: [
@@ -483,7 +775,225 @@ It is a technical improvement; learning outcomes still need to be tested.`,
   },
 
   {
+    type: 'timebar',
+    backup: true,
+    phase: 4,
+    title: 'Why did one dialogue take 88 seconds?',
+    question: 'A post-office dialogue (A1) on 24 November: where did the time go?',
+    unit: 's',
+    total: 88.1,
+    segments: [
+      { label: 'Plan (LLM)', value: 22.4, sub: '5,457 tokens of hidden “thinking”', tone: 'llm' },
+      { label: 'Write (LLM)', value: 60.2, sub: '10,765 tokens of hidden “thinking” for a 340-token dialogue', tone: 'llm' },
+      { label: 'Checks (Python)', value: 4.0, sub: 'LanguageTool about 2 s per check, spaCy 0.2 s', tone: 'check' },
+      { label: 'Repair (LLM)', value: 1.5, sub: 'one line rewritten', tone: 'repair' },
+    ],
+    callouts: [
+      '94% of what the model produced was hidden “thinking”, not dialogue.',
+      'The Python checks were not the problem: about 4 of the 88 seconds.',
+    ],
+    notes: `This is the run that started the iterations: one dialogue took 88 seconds.
+Almost all of it, 82.6 seconds, was the model "thinking" before writing: 22 seconds while planning and 60 seconds while writing. The dialogue itself is only about 340 tokens.
+Our own Python checks took about 4 seconds, so the fix had to be in how we call the model.`,
+  },
+
+  {
+    type: 'benchmark',
+    backup: true,
+    phase: 4,
+    title: 'Iteration 1 · Switch the model’s “thinking” off',
+    question: 'The same 36 dialogues with five reasoning settings',
+    chartLabel: 'Median seconds per dialogue (lower is faster)',
+    unit: ' s',
+    data: [
+      { label: 'On (before)', value: 63.5 },
+      { label: 'Effort “low”', value: 64.8 },
+      { label: 'Off: plan only', value: 68.7 },
+      { label: 'Off: plan + write', value: 12.3 },
+      { label: 'Off everywhere', value: 8.7, highlight: true },
+    ],
+    columns: ['', 'On (before)', 'Off everywhere'],
+    rows: [
+      ['Passed after the loop', '36 / 36', '35 / 36'],
+      ['First draft passed', '47%', { text: '50%', best: true }],
+      ['Seconds: median / p90', '63.5 / 117', { text: '8.7 / 11', best: true }],
+      ['Cost per dialogue (USD)', '0.0095', { text: '0.0010', best: true }],
+      ['Words (aim: about 80)', { text: '87', best: true }, '102'],
+      ['Target words used 5+ times', { text: '0.28', best: true }, '0.64'],
+    ],
+    note: 'A token cap and effort “low” did not help: only switching the thinking off did. 35/36 vs 36/36 is not a significant difference (p = 1.0).',
+    notes: `We tried every reasoning setting OpenRouter offers. A token cap was accepted but ignored, and effort "low" saved no time. Switching only the planner off even made the writer think more.
+Switching the thinking off in every step brought the median from 63.5 to 8.7 seconds and the cost from about one cent to a tenth of a cent, with the same pass rate within what 36 dialogues can show.
+The price: dialogues got longer, and target words were repeated more often.`,
+  },
+
+  {
+    type: 'beforeafter',
+    backup: true,
+    phase: 4,
+    title: 'Iteration 2 · Three small fixes',
+    pairs: [
+      { label: 'Plural at the start: „Ausweise sind …“',
+        before: { value: 'Above A1', sub: 'cost an extra repair loop' },
+        after: { value: 'On level', sub: 'read as the plural of Ausweis' } },
+      { label: 'While the learner waits',
+        before: { value: '1 spinner', sub: '88 s without feedback' },
+        after: { value: 'Step list', sub: 'each step with its time' } },
+      { label: 'Smoke test A1 / A2 / B1',
+        before: { value: '88 s', sub: 'post office, A1' },
+        after: { value: '6–16 s', sub: 'all passed, no repair loop' } },
+    ],
+    note: 'We also gave each planned turn a word budget. Without thinking, the writer ignored it in 60% of turns, so length needed a real check (iterations 4 and 6).',
+    notes: `Three smaller fixes. spaCy took "Ausweise" at the start of a sentence for an adverb, so a correct A1 word cost a repair loop. The learner now sees each step and how long it took instead of one spinner. And after the change, three new situations at A1, A2 and B1 each finished in 6 to 16 seconds without a repair loop.`,
+  },
+
+  {
     type: 'steps',
+    backup: true,
+    phase: 4,
+    title: 'Iteration 3 · A safety net for repair loops',
+    question: 'What if the repair keeps swapping one hard word for another?',
+    input: { heading: 'Turn 12', sub: '„Wir reparieren sie morgen. Versprochen.“' },
+    steps: [
+      { heading: 'Repair 1', sub: 'Versprochen → sicher: still above A1', tone: 'red' },
+      { heading: 'Repair 2', sub: 'sicher → bestimmt: still above A1', tone: 'red' },
+      { heading: 'Python fallback', sub: 'deletes ONE sentence: „Ganz bestimmt.“', tone: 'orange' },
+      { heading: 'Check again', sub: 'every check passes', tone: 'green' },
+    ],
+    output: { heading: 'Turn 12', sub: '„Wir reparieren sie morgen.“' },
+    note: 'Python may delete a sentence only if it holds the hard word, has no target word, is not the answer to a question, leaves the turn non-empty, and every check then passes.',
+    facts: [
+      '36 dialogues: it triggered once and correctly deleted nothing, because the sentence held the target word Preis.',
+      '120 dialogues: it once deleted „Bahnhofstrasse 5.“, the answer to „Wo sind Sie genau?“. Since then, answers to questions are never deleted.',
+    ],
+    notes: `Without reasoning, the repair sometimes went in circles: sicher, bestimmt, sicher again, all above A1. So after two failed repairs on the same problem, Python may delete one sentence, under strict rules.
+It is a safety net, not a fix for everything: in 36 dialogues it triggered once and correctly refused. In 120 dialogues it once deleted an important answer, an address in an emergency call. All checks passed, but the checks cannot see whether a dialogue still makes sense. So we added the rule that an answer to a question is never deleted.`,
+  },
+
+  {
+    type: 'steps',
+    backup: true,
+    phase: 4,
+    title: 'Iteration 4 · One length limit for every level',
+    question: 'Length bands with 80 words for A1, A2 and B1: what happened at B1?',
+    input: { heading: 'B1 draft', sub: '146 words' },
+    steps: [
+      { heading: 'Repair 1', sub: '103 words', tone: 'orange' },
+      { heading: 'Repair 2', sub: '96 words: under the 100-word limit', tone: 'green' },
+      { heading: 'Repair 3', sub: '112 words: longer again', tone: 'red' },
+    ],
+    output: { heading: 'Result', sub: 'failed: above 100 words' },
+    note: 'A1 (83 words) and A2 (88) fitted. B1 did not: first drafts averaged 119 words, and 3 of 12 B1 dialogues stayed above 100.',
+    facts: [
+      'Lesson 1: B1 needs more words than A1. Its sentences may be almost twice as long.',
+      'Lesson 2: a repair must never replace a better version with a worse one.',
+    ],
+    notes: `Our first length rule used 80 words for every level. That worked for A1 and A2, but not for B1. B1 drafts were much longer, and repairs sometimes made a dialogue longer again, like this one: 146, 103, 96 and then 112 words.
+Two lessons went into iteration 6.`,
+  },
+
+  {
+    type: 'providers',
+    backup: true,
+    phase: 4,
+    title: 'Iteration 5 · Which provider kept “thinking”?',
+    question: '6 of 296 calls still “thought” for 32–83 seconds, although we had switched it off',
+    route: ['Grüezi Deutsch', 'OpenRouter', 'one of 38 providers'],
+    providers: [
+      { name: 'Novita', stat: '5 of 5 calls thought', bad: true },
+      { name: 'Wafer', stat: '222 calls · 0' },
+      { name: 'InferenceNet', stat: '179 calls · 0' },
+      { name: 'River', stat: '105 calls · 0' },
+      { name: 'Relace', stat: '98 calls · 0' },
+      { name: 'Cohere', stat: '90 calls · 0' },
+      { name: 'Ionstream', stat: '88 calls · 0' },
+      { name: 'OpenInference', stat: '59 calls · 0' },
+      { name: 'Reka', stat: '53 calls · 0' },
+      { name: 'Alibaba', stat: '52 calls · 0' },
+      { name: 'DigitalOcean', stat: '44 calls · 0' },
+      { name: 'Fireworks', stat: '44 calls · 0' },
+      { name: 'Together', stat: '18 calls · 0' },
+      { name: '+ 6 more', stat: '35 calls · 0', more: true },
+    ],
+    result: 'Fix: our requests skip Novita. Since then, 0 of 844 calls have “thought”.',
+    note: '1,092 logged calls on 24 Nov; “· 0” = no call thought. Every call now logs which provider served it.',
+    notes: `OpenRouter does not run the model itself: it forwards each request to one of 38 companies that host it. We started logging which one answered each call.
+The pattern was clear: all 5 calls served by Novita "thought" anyway, and none of the 1,087 calls from the other providers did. If this were chance, both strays in our first sample landing on Novita would have about a 1 in 7,000 chance.
+So we tell OpenRouter to skip Novita, and since then no call has thought.`,
+  },
+
+  {
+    type: 'rangedots',
+    backup: true,
+    phase: 4,
+    title: 'Iteration 6 · A length target for each level',
+    question: 'The same 120 dialogue inputs: release (80 words for every level) vs. experiment (80 / 85 / 100)',
+    min: 60,
+    max: 130,
+    unit: ' words',
+    ticks: [60, 80, 100, 120],
+    legend: { before: 'Release', after: 'Experiment', target: 'Target', band: 'Accepted length' },
+    rows: [
+      { label: 'A1', before: 83, after: 79, target: 80, band: 90 },
+      { label: 'A2', before: 96, after: 93, target: 85, band: 95 },
+      { label: 'B1', before: 122, after: 110, target: 100, band: 110 },
+    ],
+    facts: [
+      'Above the accepted length: 36 of 120 → 1 of 120. Passed: 114 → 115 of 120.',
+      'Guard: a longer repair never replaces a better version. It undid 6 such repairs, e.g. 79 → 115 words.',
+      'Price: +0.4 repair loops, +2.6 s at p90, +6% cost per dialogue. Not merged yet: the team decides.',
+    ],
+    notes: `Each level now has its own target: 80 words for A1, 85 for A2 and 100 for B1, with a band that is still accepted.
+Watch the green dots: on the same 120 inputs, every level moves to its target, and B1 drops from 122 to 110 words. Only 1 of 120 dialogues is now too long, against 36 before.
+A guard makes sure a repair can never replace a better version with a worse one. It costs a little time and money, and the team still has to decide whether to merge it.`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    phase: 4,
+    title: 'Summary of iterations, evidence and decisions',
+    size: 'small',
+    columns: ['Iteration', 'Change', 'Evidence', 'Decision'],
+    rows: [
+      ['1 · Thinking off', 'Hidden reasoning off in every step', 'Median 63.5 → 8.7 s; USD 0.0095 → 0.0010; 35 / 36 passed', 'Released'],
+      ['2 · Small fixes', 'Plural rule, step-by-step progress, turn budgets', 'Smoke test A1 / A2 / B1: 6–16 s, no repair loop', 'Released'],
+      ['3 · Safety net', 'Delete one sentence after 2 failed repairs, strict rules', 'Replayed failure fixed; one harmful deletion → answer rule', 'Merged'],
+      ['4 · 80 words for all', 'Length bands with one limit for every level', 'B1: 3 of 12 failed above 100 words', 'Replaced by 6'],
+      ['5 · Provider', 'Log the provider of every call; skip Novita', 'Novita 5 / 5 thought, others 0 / 1,087; now 0 / 844', 'Merged'],
+      ['6 · Length per level', 'Targets 80 / 85 / 100 and a guard', '115 vs. 114 of 120 passed; 1 vs. 36 too long', 'Team decides'],
+    ],
+    note: '“Merged” = in the main code, deployed with the next release. Each change was tested separately against the release on the same inputs.',
+    notes: 'Six iterations in one day, each tested on its own so we know which change caused which effect.',
+  },
+
+  {
+    type: 'beforeafter',
+    backup: true,
+    phase: 4,
+    title: 'How much closer to the ideal?',
+    pairs: [
+      { label: 'Waiting time (median)',
+        before: { value: '63.5 s', sub: 'thinking on' },
+        after: { value: '8.7 s', sub: 'thinking off' } },
+      { label: 'Cost per dialogue',
+        before: { value: '$0.0095', sub: 'thinking on' },
+        after: { value: '$0.0010', sub: 'about 90% lower' } },
+      { label: 'Calls that thought anyway',
+        before: { value: '6 / 296', sub: 'all providers' },
+        after: { value: '0 / 844', sub: 'Novita skipped' } },
+      { label: 'B1 length (target 100)',
+        before: { value: '122 words', sub: 'release' },
+        after: { value: '110 words', sub: 'experiment' } },
+    ],
+    note: 'Pass rate (95–100%) and target-word coverage (120 / 120) stayed the same. Not yet measured: naturalness and learning effect.',
+    notes: `In one sentence: much faster, much cheaper, no more surprise waits, and closer to the length target, with the same pass rate.
+What we still cannot say from these numbers is whether the dialogues read naturally and help learners remember words. That needs teachers and learners.`,
+  },
+
+  {
+    type: 'steps',
+    backup: true,
     phase: 5,
     title: 'Phase 5 · Prototype deployment',
     question: 'Can we turn the improved system into something a learner can actually use?',
@@ -499,6 +1009,7 @@ It is a technical improvement; learning outcomes still need to be tested.`,
 
   {
     type: 'table',
+    backup: true,
     phase: 5,
     title: 'Technology',
     size: 'small',
@@ -517,6 +1028,7 @@ It is a technical improvement; learning outcomes still need to be tested.`,
 
   {
     type: 'features',
+    backup: true,
     phase: 5,
     title: 'What the prototype offers',
     items: [
@@ -529,34 +1041,36 @@ It is a technical improvement; learning outcomes still need to be tested.`,
   },
 
   {
-    type: 'split',
-    phase: 5,
-    size: 'small',
-    title: 'How well does it meet the needs?',
-    left: {
-      heading: 'Technical achievements',
-      items: [
-        'Dialogues for different situations and CEFR levels',
-        'Swiss-specific vocabulary',
-        'Automated quality checks and repair',
-        'Exercises and vocabulary repetition',
-        '100% pass rate in the 36-dialogue DeepSeek experiment',
-      ],
-    },
-    right: {
-      heading: 'Still to validate',
-      items: [
-        'Natural and culturally appropriate, according to teachers?',
-        'Useful and intuitive, according to learners?',
-        'Do learners retain more words than with other methods?',
-        'Is a 1–3 minute generation wait acceptable?',
-      ],
-    },
-    notes: 'Technically the prototype works. Whether it helps learners is the open question for our next study.',
+    type: 'steps',
+    backup: true,
+    title: 'Phase 3: proving RQ1 against ChatGPT',
+    question: 'How much better, and under which conditions?',
+    input: { heading: 'Same inputs', sub: '20 situations × A1 / A2 / B1 × target words' },
+    steps: [
+      { split: [
+        { heading: 'Grüezi Deutsch', sub: 'plan · write · check · repair', tone: 'green' },
+        { heading: 'ChatGPT', sub: 'the prompt a learner would type', tone: 'orange' },
+      ] },
+      { heading: '1 · Same checks', sub: 'level · ß · target words · Swiss words · length' },
+      { heading: '2 · Blind teacher rating', sub: 'naturalness, level and Swissness; source hidden' },
+      { heading: '3 · Learner study', sub: 'task performance · usefulness · confidence · completion' },
+    ],
+    output: { heading: 'Verdict', sub: 'effect size per level and situation' },
+    note: 'Our tool is tuned to the checks, so a win on them is partly built in. The teacher rating and the learner study are the independent evidence.',
+    facts: [
+      'Still to decide: the ChatGPT app (copy and paste) or the API?',
+      'Still to decide: does “better” mean meeting the criteria, beating ChatGPT, or both?',
+    ],
+    notes: `This is how we will answer RQ1 with evidence, not opinion.
+Both tools get exactly the same inputs: situation, level and target words. Our tool runs its normal pipeline; ChatGPT gets the prompt a learner would type.
+Step 1 scores both with the same checks. Because our tool is tuned to these checks, a win there is partly built in.
+So steps 2 and 3 matter most: teachers rate the dialogues without knowing which tool wrote them, and learners practise with both tools. We measure task performance, perceived usefulness, confidence and task completion, plus words remembered after a week and usability (SUS).
+A paired test per input, such as the Wilcoxon test, shows whether the difference is real; the effect size shows how large it is. We report it separately for A1, A2 and B1 and for the types of situation: that is the "under which conditions" part of RQ1.`,
   },
 
   {
     type: 'timeline',
+    backup: true,
     title: 'From expert knowledge to a prototype',
     items: [
       { when: '1 · Understand', what: 'Teacher process + criteria' },
@@ -571,28 +1085,63 @@ The technical results are promising, while the pedagogical effectiveness still n
 
   {
     type: 'quote',
+    backup: true,
     text: 'The technical results are promising. The pedagogical effectiveness still needs to be validated with teachers and learners.',
     author: 'Where we stand',
   },
 
   {
     type: 'quote',
+    backup: true,
     text: 'The strength is not just multiple agents. It is LLM generation, deterministic checks, targeted repair and Swiss language resources working together.',
     author: 'Our key insight',
   },
 
   {
-    type: 'title',
-    kicker: 'Emergent finding · evaluation interviews',
-    title: 'A new user group',
-    subtitle: 'Children of families moving within Switzerland, not only adult newcomers from abroad',
-    notes: `Found in our evaluation interviews:
-- A mother told us the family moved from the French-speaking part to the German-speaking part of Switzerland.
-- Her son is in grade 3 and is learning German at school.
-- Speaking Schweizerdeutsch with friends does not give him the practice he needs.
-Why Grüezi Deutsch helps:
-- He can practise everyday situations with the right words and grammar.`,
+    type: 'table',
+    backup: true,
+    size: 'small',
+    title: 'Emergent finding · What could a new user group reuse?',
+    columns: ['Design knowledge', 'Reused as is', 'Swapped for children'],
+    rows: [
+      ['Measure, don’t trust (DP1)', 'Check layer: spaCy measures, Python decides', 'School word lists, thresholds, length targets'],
+      ['Targeted repair (DP2)', 'Repair loop, loop limit, deletion fallback', '—'],
+      ['Swiss variety explicit (DP3)', 'Swiss word list, ss instead of ß', '—'],
+      ['Situated target words (DP4)', 'Each word twice, exercises, spaced review', 'Situations: school, playground, after-school care'],
+      ['Operations', 'Reasoning off, provider exclusion, call logging', '—'],
+      ['Evaluation', 'Same inputs, criteria, ChatGPT comparison', 'Primary-school teachers as judges'],
+    ],
+    note: 'Designed to be reusable, not yet tested. Next: swap the data for this group, rerun the same benchmark, and count which files had to change.',
+    notes: `The method stays the same; mostly the language data changes.
+Only the word lists, thresholds, situations and the judges change for children. The repair loop, the Swiss rules and the operations stay as they are.
+If only data files change and the pass rate holds, the reuse claim is supported. Until then we say "designed to be reusable".`,
   },
+
+/* ── HIDDEN SLIDE: five-phases overview (replaced by the DSR slide) ──
+   To show it again, delete this line and the closing line below.
+
+  {
+    type: 'phases',
+    title: 'How we built it: five phases',
+    phases: [
+      { heading: 'Solution Understanding', question: 'What does a good expert do?', verb: 'Understand',
+        logic: 'define what good language-learning support looks like.' },
+      { heading: 'Prompt Engineering', question: 'How do we teach AI to do it?', verb: 'Engineer',
+        logic: 'turn that knowledge into prompts, instructions and a workflow.' },
+      { heading: 'Prompt Evaluation', question: 'How well does AI perform?', verb: 'Evaluate',
+        logic: "measure the AI's performance against evidence and criteria." },
+      { heading: 'Iteration & Refinement', question: 'How do we improve it?', verb: 'Refine',
+        logic: 'identify failure patterns and improve prompts, code and models.' },
+      { heading: 'Prototype Deployment', question: 'Can learners use it?', verb: 'Deploy',
+        logic: 'make the improved system accessible as an app.' },
+    ],
+    loopLabel: 'Future improvements',
+    hint: 'Understand what a good expert does → teach AI to imitate it → test → improve → put it into a working app. Click a phase.',
+    notes: `Grüezi Deutsch follows a cycle: understand what a good human expert does, teach AI to imitate that process, test how well it performs, improve it, and put it into a working app.
+Each phase has evidence behind it, and some things still await validation. Click each box to show its one-line logic.`,
+  },
+── END HIDDEN SLIDE ─────────────────────────────────────────────── */
+
 /* ── HIDDEN SLIDES: Agentic AI reference-architecture mapping ──────────
    Kept here but not shown. To show them again, delete this line
    and the closing line below.
@@ -717,12 +1266,4 @@ Why Grüezi Deutsch helps:
   },
 
 ── END HIDDEN SLIDES ─────────────────────────────────────────────── */
-
-
-  {
-    type: 'end',
-    title: 'Danke · Merci · Grazie',
-    subtitle: 'Questions?',
-    contact: 'Grüezi Deutsch · DPE project, BFH',
-  },
 ];
