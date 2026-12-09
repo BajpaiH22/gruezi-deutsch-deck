@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-23 slides · about 2545 words · about 20 minutes at a calm pace.
+19 slides · about 2319 words · about 18 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -103,7 +103,7 @@ That brings us to Part 2: what already exists.
 
 ### 7 · What exists, and what is missing
 
-PART 2 · LITERATURE & RESEARCH DESIGN (≈ 5 min)
+PART 2 · LITERATURE & RESEARCH DESIGN (≈ 4 min)
 
 [≈ 50 s] Before building, we looked at what exists.
 
@@ -143,39 +143,21 @@ Today we stand between demonstration and evaluation.
 
 **▶ NEXT**
 
-### 10 · Research questions
+### 10 · Research questions, model and hypotheses
 
-[≈ 50 s] Our research question asks: to what extent does our tool help newcomers more than ChatGPT? We split it into three, and this prototype answers the first.
+[≈ 70 s] Our research question asks: to what extent does our tool help newcomers more than ChatGPT? This slide puts the questions, the model and the hypotheses together.
 
-RQ1, acceptance: compared with ChatGPT, do newcomers find our tool more useful, and is it easy to use? That is what we test now.
+On the left, the independent variable: the tool, ours or ChatGPT. Every learner uses both.
 
-RQ2, learning and conditions: does practising improve self-efficacy and vocabulary, and does that depend on the level or on anxiety?
+RQ1, acceptance, is what this prototype tests: compared with ChatGPT, do newcomers find our tool more useful, and is it easy to use?
 
-RQ3, the mechanism: do people intend to use the tool because they find it useful?
+**▶ CLICK** H1: newcomers rate it as more useful than ChatGPT, measured with the usefulness items of the Technology Acceptance Model.
 
-RQ2 and RQ3 need longer studies and more learners, so they are future work, shown in the roadmap at the end.
+**▶ CLICK** H2: its usability is above the SUS average of 68.
 
-**▶ NEXT**
+RQ2, the mechanism, is future work: do people intend to use the tool because they find it useful? **▶ CLICK** H3: the faded path from usefulness to intention. It is a mediation and needs about 70 learners, so it comes later, together with learning effects, level and anxiety.
 
-### 11 · Conceptual model
-
-[≈ 45 s] Here are the variables. On the left, the independent variable: the tool, ours or ChatGPT; every learner uses both.
-
-The bright part is what this prototype tests, RQ1: **▶ CLICK** H1, the tool should feel more useful, measured with the Technology Acceptance Model; **▶ CLICK** H2, its usability should be above the SUS average.
-
-The faded boxes stay in the model on purpose: intention to use, self-efficacy, vocabulary recall, level fit and the moderators. They belong to RQ2 and RQ3 and are added in later studies.
-
-**▶ NEXT**
-
-### 12 · Hypotheses for this prototype version (RQ1)
-
-[≈ 35 s] For this prototype version we test two hypotheses, both with published scales.
-
-H1: newcomers rate our tool as more useful than ChatGPT, measured with the usefulness items of the Technology Acceptance Model.
-
-H2: its usability is above the SUS average of 68.
-
-Everything else, learning effects, the moderators and the mechanism, is future work. Now, Part 3: the tool.
+Now, Part 3: the tool.
 
 **▶ NEXT**
 
@@ -184,43 +166,23 @@ Everything else, learning effects, the moderators and the mechanism, is future w
 
 ## Part 3 · The tool
 
-### 13 · Design: teacher know-how, measured
+### 11 · Architecture: one job, four steps
 
-PART 3 · THE TOOL (≈ 7 min)
+PART 3 · THE TOOL (≈ 6 min)
 
-[≈ 45 s] We started from what a good teacher does. A teacher knows the words for each level, knows Swiss expressions, judges the level, corrects mistakes and prepares material.
+[≈ 70 s] This is the architecture. The learner chooses a situation, a level and target words.
 
-Each of these became part of the system: word lists, a Helvetism list, Python level checks, a checker with targeted repair, and dialogues with exercises.
+Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control. So the orchestrator, pipeline.py, runs four roles: the planner decides the turns and where each target word goes; the writer writes from that plan; a deterministic checker, in Python, measures the dialogue; and the repairer fixes only the lines the checker flagged, at most three times.
 
-On the right is what "a good dialogue" means in numbers the code can check. The last two points, naturalness and learning, cannot be measured by code: teachers and learners have to judge them. That is Part 4.
-
-**▶ NEXT**
-
-### 14 · Architecture: a task-specific agent system
-
-[≈ 50 s] This is the architecture.
-
-The learner chooses a situation, a level and target words. The orchestrator, pipeline.py, runs four roles: a planner, a writer, a deterministic checker and a repairer.
-
-If the checker finds a problem, the repairer fixes only the lines it flagged, at most three times. Then the output controller adds exercises and comprehension questions.
-
-Underneath: the language resources, SQLite memory for each learner's progress, and logging for evaluation.
-
-To be honest: this is a conceptual view. Not every box is a separate agent in the code.
-
-**▶ NEXT**
-
-### 15 · Prompt engineering: one job, four steps
-
-[≈ 45 s] Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control.
-
-The planner decides the turns and where each target word goes. The writer writes from that plan. Python checks. The repairer fixes only what was flagged.
+Then the output controller adds exercises and comprehension questions. Underneath: the language resources, SQLite memory for each learner's progress, and logging for evaluation.
 
 Two settings matter: repairs run at temperature 0.3, so fixes are repeatable, and every call has a token limit. Without one, a single call once took nine minutes.
 
+This is a conceptual view: not every box is a separate agent in the code.
+
 **▶ NEXT**
 
-### 16 · Prompting techniques we use
+### 12 · Prompting techniques we use
 
 [≈ 40 s] These are the prompting techniques we use: role prompting; CEFR descriptions spelled out in the prompt; one checked example dialogue per level as a few-shot example; prompt chaining; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback that sends failures back to the model.
 
@@ -228,7 +190,7 @@ The three that mattered most for quality were chaining, placement and feedback.
 
 **▶ NEXT**
 
-### 17 · How we measure a dialogue
+### 13 · How we measure a dialogue
 
 [≈ 60 s] How do we know a dialogue is good? Seven checks can block it and send it to repair.
 
@@ -240,7 +202,7 @@ For every run we also log the pass rate, the repair loops, the time and the cost
 
 **▶ NEXT**
 
-### 18 · What we can tune, and why it is set this way
+### 14 · What we can tune, and why it is set this way
 
 [≈ 60 s] Everything we tuned is one line in config.py, and every setting was tested on the same inputs before we kept it.
 
@@ -252,7 +214,7 @@ The evidence for each change is in the backup slides.
 
 **▶ NEXT**
 
-### 19 · Demo: registering at the Gemeinde, A1 and A2
+### 15 · Demo: registering at the Gemeinde, A1 and A2
 
 [≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
 
@@ -268,7 +230,7 @@ The evidence for each change is in the backup slides.
 
 **▶ NEXT**
 
-### 20 · Which model? 36 dialogues each
+### 16 · Which model? 36 dialogues each
 
 [≈ 45 s] Which model should write the dialogues? We ran 36 dialogues per model through the same loop.
 
@@ -285,7 +247,7 @@ These are our own experiments, not independent benchmarks. So the tool works tec
 
 ## Part 4 · Next steps
 
-### 21 · Future work: how the study grows
+### 17 · Future work: how the study grows
 
 PART 4 · NEXT STEPS (≈ 3 min)
 
@@ -293,7 +255,7 @@ PART 4 · NEXT STEPS (≈ 3 min)
 
 The next study tests this prototype, RQ1: newcomers use our tool and ChatGPT, and we measure H1 and H2, usefulness and usability.
 
-Then each study adds hypotheses. Study 3: teachers rate the dialogues blind, which tests H5, whether our advantage in level fit is largest at A1. Study 4 runs over weeks with 70 to 100 learners: self-efficacy and vocabulary recall, whether anxious learners gain most, and whether usefulness explains the intention to use. That answers RQ2 and RQ3.
+Then each study adds hypotheses. Study 3: teachers rate the dialogues blind, which tests H4, whether our advantage in level fit is largest at A1. Study 4 runs over weeks with 70 to 100 learners: RQ2, whether usefulness explains the intention to use, and the learning effects, self-efficacy, vocabulary recall, and whether anxious learners gain most.
 
 Study 5 brings in the new user group, children, with their own word lists and school situations.
 
@@ -301,7 +263,7 @@ The order follows the FEDS framework: from cheap, artificial tests towards real 
 
 **▶ NEXT**
 
-### 22 · Five studies, and how to run them
+### 18 · Five studies, and how to run them
 
 [≈ 60 s] And this is how to run each study.
 
@@ -311,13 +273,13 @@ Study 2 tests this prototype, RQ1: newcomers use both tools in counterbalanced o
 
 Study 3: two German teachers rate twenty dialogue pairs without knowing which tool wrote them, on a 1-to-5 rubric, and we report how well they agree.
 
-Study 4, over several weeks with 70 to 100 learners: self-efficacy, speaking anxiety as Lin and Lin measured it, word knowledge before, after and one week later, and the intention to use the tool.
+Study 4, over several weeks with 70 to 100 learners: the intention to use the tool for RQ2, plus self-efficacy, speaking anxiety as Lin and Lin measured it, and word knowledge before, after and one week later.
 
 Study 5: interviews with parents and teachers for the children's group, then children's word lists and the same benchmark.
 
 **▶ NEXT**
 
-### 23 · Danke · Merci · Grazie
+### 19 · Danke · Merci · Grazie
 
 CLOSING (≈ 20 s)
 

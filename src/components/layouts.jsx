@@ -557,7 +557,7 @@ function TableSlide({ title, columns = [], rows = [], note, size = 'normal' }) {
 }
 
 /** Conceptual agent-system diagram with a repair loop. */
-function AgentFlowSlide({ title, systemLabel, learner, goal, chain = [], loop, controller, outputs = [], resources = [], output, note }) {
+function AgentFlowSlide({ title, systemLabel, learner, goal, chain = [], loop, controller, outputs = [], resources = [], output, note, facts = [] }) {
   const node = (text, cls = '') => (
     <motion.div className={`flow-node ${cls}`} variants={pop}>{text}</motion.div>
   );
@@ -595,6 +595,11 @@ function AgentFlowSlide({ title, systemLabel, learner, goal, chain = [], loop, c
         <div className="flow-row">{node(output, 'dark wide')}</div>
       </div>
       {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+      {facts.length > 0 && (
+        <motion.ul className="facts" variants={stagger(0.2, 0)}>
+          {facts.map((f, n) => <motion.li key={n} variants={fadeUp}>{f}</motion.li>)}
+        </motion.ul>
+      )}
     </Stage>
   );
 }
@@ -1242,7 +1247,7 @@ function QuadrantSlide({ title, xLabel, yLabel, columns = [], rows = [], cells =
 
 /** Conceptual research model: boxes (IV, mediator, DVs, moderators) joined by paths.
  *  Clicking a hypothesis chip highlights the boxes and paths it tests. */
-function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [], hypotheses = [], hint, note }) {
+function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [], hypotheses = [], panels = [], hint, note }) {
   const [focus, setFocus] = useState(null);
   const h = hypotheses.find((x) => x.id === focus);
   const litNode = (id) => !h || h.nodes.includes(id);
@@ -1278,15 +1283,37 @@ function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [],
           </motion.div>
         ))}
       </div>
-      <motion.div className="cm-chips" variants={fadeUp}>
+      {panels.length > 0 && (
+        <div className="cm-panels">
+          {panels.map((pn, k) => (
+            <motion.div key={k} className={`cm-panel ${pn.status || ''}`} variants={fadeUp}>
+              <div className="cm-panel-head">
+                <span className="rq-tag">{pn.tag}</span>
+                <strong>{pn.label}</strong>
+                <span className={`rq-status ${pn.status === 'later' ? 'orange' : 'green'}`}>{pn.statusText}</span>
+              </div>
+              <p className="cm-panel-q">{pn.question}</p>
+              {(pn.rows || []).map((r) => (
+                <button type="button" key={r.id} className={`cm-hrow ${focus === r.id ? 'on' : ''}`}
+                  onClick={() => setFocus(focus === r.id ? null : r.id)}>
+                  <b>{r.id}</b><span>{r.prediction}</span><span className="cm-scale">{r.scale}</span><span className="cm-type">{r.type}</span>
+                </button>
+              ))}
+            </motion.div>
+          ))}
+        </div>
+      )}
+      {panels.length === 0 && <motion.div className="cm-chips" variants={fadeUp}>
         {hypotheses.map((x) => (
           <button type="button" key={x.id} className={`cm-chip ${focus === x.id ? 'on' : ''} ${x.type === 'Exploratory' ? 'expl' : ''}`}
             onClick={() => setFocus(focus === x.id ? null : x.id)}>{x.id}</button>
         ))}
-      </motion.div>
-      <motion.div className="phase-detail cm-detail" variants={fadeUp}>
-        {h ? <><strong>{h.id} · {h.type}:</strong> {h.text}</> : <span className="muted">{hint}</span>}
-      </motion.div>
+      </motion.div>}
+      {panels.length === 0 && (
+        <motion.div className="phase-detail cm-detail" variants={fadeUp}>
+          {h ? <><strong>{h.id} · {h.type}:</strong> {h.text}</> : <span className="muted">{hint}</span>}
+        </motion.div>
+      )}
       {note && <motion.p className="citation" variants={fadeUp}>{note}</motion.p>}
     </Stage>
   );

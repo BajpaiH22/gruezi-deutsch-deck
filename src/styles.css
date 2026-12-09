@@ -464,3 +464,18 @@ body { margin: 0; background: #0f172a; }
 .rm-h b { color: var(--accent); margin-right: .25em; }
 .rm-stage.now .rm-h b { color: var(--highlight); }
 .rm-growth { margin-top: 1rem; padding: .55em 1em; border-radius: 999px; background: linear-gradient(90deg, rgba(20,184,166,.35), rgba(148,163,184,.12)); color: #e2e8f0; font-size: 18px; font-weight: 600; }
+
+/* RQ + hypothesis panels under the conceptual model */
+.cm-panels { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.2rem; margin-top: .9rem; }
+.cm-panel { background: var(--panel); border: 2px solid #2c7a5f; border-radius: 16px; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .45rem; }
+.cm-panel.later { border: 2px dashed #8a6331; }
+.cm-panel-head { display: flex; align-items: center; gap: .6rem; }
+.cm-panel-head strong { font-size: 21px; color: var(--accent); }
+.cm-panel-head .rq-status { margin-left: auto; }
+.cm-panel-q { margin: 0; font-size: 17px; color: #e2e8f0; line-height: 1.35; }
+.cm-hrow { font: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 34px 1.2fr 1.3fr auto; gap: .6rem; align-items: center; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: .4em .7em; color: #cbd5e1; font-size: 14px; }
+.cm-hrow b { color: var(--highlight); font-size: 16px; }
+.cm-panel.later .cm-hrow b { color: #f0a65a; }
+.cm-hrow .cm-scale { color: #94a3b8; }
+.cm-hrow .cm-type { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; }
+.cm-hrow.on { border-color: var(--highlight); box-shadow: 0 0 0 3px rgba(20,184,166,.25); }
