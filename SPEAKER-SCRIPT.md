@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-16 slides · about 2139 words · about 16 minutes at a calm pace.
+15 slides · about 2081 words · about 16 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -101,39 +101,19 @@ That brings us to Part 2: what already exists.
 
 ## Part 2 · Literature & design
 
-### 7 · What exists, and what is missing
+### 7 · What exists, what we did, and why
 
-PART 2 · LITERATURE & RESEARCH DESIGN (≈ 4 min)
+PART 2 · LITERATURE & RESEARCH DESIGN (≈ 3 min)
 
-[≈ 50 s] Before building, we looked at what exists.
-
-ChatGPT is fluent, but it gives German-German words, and research shows that simply asking it for a CEFR level does not keep the level.
-
-Courses and textbooks teach a clean progression, but the Swiss variety is rarely in them.
-
-fide, the Swiss framework for migrants, has exactly the right everyday scenarios from A1 to B1, but it is a framework and a test, not a practice tool.
-
-EduBot, presented at SIGDIAL 2024, builds a chat partner from a textbook, but in English and without automatic checks. And Lin and Lin showed in 2026 that a designed tutor beats plain ChatGPT, also in English.
+[≈ 90 s] On the left, what already exists. ChatGPT is fluent, but it gives German-German words, and research shows that asking it for a CEFR level does not keep the level. Courses teach a clean progression, but rarely the Swiss variety. fide, the Swiss framework for migrants, has the right everyday scenarios from A1 to B1, but it is not a practice tool. EduBot and Lin and Lin's pedagogical agent are designed tools, but for English.
 
 **▶ NEXT** (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
 
-**▶ NEXT**
-
-### 8 · Literature
-
-[≈ 60 s] Every design decision rests on research. Three examples.
-
-First: learners need about 95 percent known words to understand a text. So at most 5 percent of the words may be above the learner's level, and at A1 we are stricter, 3 percent.
-
-Second: new words need repeated encounters. So every target word appears at least twice, and the app schedules spaced reviews.
-
-Third, on the AI side: asking a model for a level is not enough, and models struggle to correct their own mistakes without outside feedback. That is why Python checks every dialogue and tells the repairer exactly what is wrong.
-
-And German is pluricentric: Swiss Standard German is a standard of its own, which is why we treat it separately.
+On the right, what we did in the tool, and why, with the literature behind each decision. At most 5 percent of words above the level, because learners need about 95 percent known words to understand a text. Every target word at least twice, because new words need repeated encounters, plus spaced review. Python checks the level after writing, because asking a model for a level is not enough, and models struggle to fix their own mistakes without outside feedback; so the checker tells the repairer exactly what is wrong. And a Helvetism list, because Swiss Standard German is a standard variety of its own.
 
 **▶ NEXT**
 
-### 9 · How we built it: research process (DSR)
+### 8 · How we built it: research process (DSR)
 
 [≈ 45 s] Our method is Design Science Research. The six blocks are the Peffers process: problem identification, objectives, design and development, demonstration, evaluation and communication.
 
@@ -143,7 +123,7 @@ Today we stand between demonstration and evaluation.
 
 **▶ NEXT**
 
-### 10 · Research questions, model and hypotheses
+### 9 · Research questions, model and hypotheses
 
 [≈ 70 s] Our research question asks: to what extent does our tool help newcomers more than ChatGPT? This slide puts the questions, the model and the hypotheses together.
 
@@ -166,7 +146,7 @@ Now, Part 3: the tool.
 
 ## Part 3 · The tool
 
-### 11 · Architecture: one job, four steps
+### 10 · Architecture: one job, four steps
 
 PART 3 · THE TOOL (≈ 4 min)
 
@@ -182,7 +162,7 @@ This is a conceptual view: not every box is a separate agent in the code.
 
 **▶ NEXT**
 
-### 12 · Prompting techniques and model choice
+### 11 · Prompting techniques and model choice
 
 [≈ 75 s] Two engineering choices make the dialogues good: how we prompt, and which model writes.
 
@@ -196,7 +176,7 @@ These are our own experiments, not independent benchmarks.
 
 **▶ NEXT**
 
-### 13 · How we measure and tune the tool
+### 12 · How we measure and tune the tool
 
 [≈ 90 s] On the left: how we know a dialogue is good. Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
 
@@ -213,7 +193,7 @@ So the tool works technically. But does it help learners? That is Part 4.
 
 ## Part 4 · Next steps
 
-### 14 · Future work: how the study grows
+### 13 · Future work: how the study grows
 
 PART 4 · NEXT STEPS (≈ 3 min)
 
@@ -229,7 +209,7 @@ The order follows the FEDS framework: from cheap, artificial tests towards real 
 
 **▶ NEXT**
 
-### 15 · Five studies, and how to run them
+### 14 · Five studies, and how to run them
 
 [≈ 60 s] And this is how to run each study.
 
@@ -245,7 +225,7 @@ Study 5: interviews with parents and teachers for the children's group, then chi
 
 **▶ NEXT**
 
-### 16 · Danke · Merci · Grazie
+### 15 · Danke · Merci · Grazie
 
 CLOSING (≈ 20 s)
 

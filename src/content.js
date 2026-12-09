@@ -55,7 +55,7 @@ export const phaseLabels = ['Understand', 'Engineer', 'Evaluate', 'Refine', 'Dep
 export const partLabels = ['Why', 'Literature & design', 'The tool', 'Next steps'];
 
 export const slides = [
-  // ═══ MAIN DECK: 16 slides in four parts (9 Dec 2026) ═══════════════
+  // ═══ MAIN DECK: 15 slides in four parts (9 Dec 2026) ═══════════════
   // Part 1 · Why · Part 2 · Literature & design · Part 3 · The tool · Part 4 · Next steps
 
   {
@@ -227,53 +227,45 @@ That brings us to Part 2: what already exists.
   },
 
   {
-    type: 'table',
+    type: 'tables',
     part: 2,
-    size: 'small',
-    title: 'What exists, and what is missing',
-    columns: ['Existing approach', 'What it does well', 'What is missing'],
-    rows: [
-      ['ChatGPT and other general AI', 'Fluent answers on any topic', 'No reliable level control; German-German words; nothing checks the output'],
-      ['Courses and textbooks (DaF)', 'Structured CEFR progression', 'The Swiss variety is rarely taught: German is treated as one standard'],
-      ['fide (Swiss framework for migrants)', 'Official everyday scenarios, A1–B1', 'A framework and a test, not a practice tool'],
-      ['EduBot (Li et al., 2024)', 'Chat partner built from a curriculum', 'English only; no automatic checks; measured opinions, not learning'],
-      ['Pedagogical AI agent (Lin & Lin, 2026)', 'Graduated hints beat plain ChatGPT', 'English speaking practice; no Swiss variety'],
-      ['Grüezi Deutsch', 'Level-checked dialogues in Swiss Standard German', { text: '→ the gap we fill', reveal: true }],
+    title: 'What exists, what we did, and why',
+    tables: [
+      {
+        heading: 'What exists, and what is missing',
+        width: 0.75,
+        wrap: true,
+        columns: ['Existing approach', 'What is missing'],
+        rows: [
+          ['ChatGPT and other general AI', 'No reliable level control; German-German words; nothing checks the output'],
+          ['Courses and textbooks (DaF)', 'The Swiss variety is rarely taught'],
+          ['fide (Swiss framework for migrants)', 'Everyday scenarios A1–B1, but no practice tool'],
+          ['EduBot (Li et al., 2024)', 'English only; no automatic checks'],
+          ['Pedagogical AI agent (Lin & Lin, 2026)', 'English; no Swiss variety'],
+          ['Grüezi Deutsch', { text: '→ the gap we fill', reveal: true }],
+        ],
+      },
+      {
+        heading: 'What we did in the tool → why (literature)',
+        width: 1.25,
+        wrap: true,
+        columns: ['What we did', 'Why: literature support'],
+        rows: [
+          ['≤ 5% words above the level (≤ 3% at A1)', 'Learners need about 95% known words to understand a text (Laufer, 1989; Hu & Nation, 2000)'],
+          ['Each target word at least twice; spaced review', 'Words need repeated, spaced encounters (Webb, 2007; Cepeda et al., 2006)'],
+          ['Levels A1–B1, descriptors in the prompts', 'CEFR level descriptors (Council of Europe, 2020)'],
+          ['Python checks the level and tells the repairer what is wrong', 'Prompting alone does not hold a level (Malik et al., 2024); LLMs struggle to self-correct (Huang et al., 2024)'],
+          ['Plan → write → check → repair', 'Chained prompts make LLM work controllable (Wu, Terry & Cai, 2022)'],
+          ['Helvetism list; ss instead of ß', 'Swiss Standard German is a standard variety (Ammon et al., 2016)'],
+          ['A designed tool, not an open chat', 'Designed tutors help weaker learners more (Lin & Lin, 2026)'],
+        ],
+      },
     ],
-    note: 'To our knowledge, from a first literature search, not yet a systematic review. CEFR prompting alone does not hold the level (Malik et al., 2024).',
-    notes: `PART 2 · LITERATURE & RESEARCH DESIGN (≈ 4 min)
-[≈ 50 s] Before building, we looked at what exists.
-ChatGPT is fluent, but it gives German-German words, and research shows that simply asking it for a CEFR level does not keep the level.
-Courses and textbooks teach a clean progression, but the Swiss variety is rarely in them.
-fide, the Swiss framework for migrants, has exactly the right everyday scenarios from A1 to B1, but it is a framework and a test, not a practice tool.
-EduBot, presented at SIGDIAL 2024, builds a chat partner from a textbook, but in English and without automatic checks. And Lin and Lin showed in 2026 that a designed tutor beats plain ChatGPT, also in English.
+    note: 'To our knowledge, from a first literature search, not yet a systematic review.',
+    notes: `PART 2 · LITERATURE & RESEARCH DESIGN (≈ 3 min)
+[≈ 90 s] On the left, what already exists. ChatGPT is fluent, but it gives German-German words, and research shows that asking it for a CEFR level does not keep the level. Courses teach a clean progression, but rarely the Swiss variety. fide, the Swiss framework for migrants, has the right everyday scenarios from A1 to B1, but it is not a practice tool. EduBot and Lin and Lin's pedagogical agent are designed tools, but for English.
 ▶ NEXT (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
-▶ NEXT`,
-  },
-
-  {
-    type: 'table',
-    part: 2,
-    size: 'small',
-    title: 'Literature',
-    columns: ['Finding', 'Source', 'What it means in our tool'],
-    rows: [
-      ['Learners need about 95% known words to understand a text', 'Laufer (1989); Hu & Nation (2000)', '≤ 5% words above the level (≤ 3% at A1)'],
-      ['New words need repeated encounters to be learned', 'Webb (2007)', 'Every target word at least twice'],
-      ['Spaced review beats massed practice', 'Cepeda et al. (2006)', 'Spaced-repetition vocabulary review'],
-      ['CEFR describes what learners can do at each level', 'Council of Europe (2020)', 'Levels A1–B1; level descriptors in the prompts'],
-      ['Asking an LLM for a CEFR level does not hold the level', 'Malik et al. (2024)', 'Python checks the level after writing'],
-      ['LLMs struggle to correct themselves without outside feedback', 'Huang et al. (2024)', 'A deterministic checker tells the repairer what is wrong'],
-      ['Chaining small prompts makes LLM work controllable', 'Wu, Terry & Cai (2022)', 'Planner → writer → checker → repairer'],
-      ['German is pluricentric: Swiss Standard German is a standard of its own', 'Ammon et al. (2016), Variantenwörterbuch', 'Helvetism list; ss instead of ß'],
-      ['Designed AI tutors help weaker learners more than open GenAI', 'Lin & Lin (2026)', 'A tool built around the learner, not an open chat'],
-    ],
-   
-    notes: `[≈ 60 s] Every design decision rests on research. Three examples.
-First: learners need about 95 percent known words to understand a text. So at most 5 percent of the words may be above the learner's level, and at A1 we are stricter, 3 percent.
-Second: new words need repeated encounters. So every target word appears at least twice, and the app schedules spaced reviews.
-Third, on the AI side: asking a model for a level is not enough, and models struggle to correct their own mistakes without outside feedback. That is why Python checks every dialogue and tells the repairer exactly what is wrong.
-And German is pluricentric: Swiss Standard German is a standard of its own, which is why we treat it separately.
+On the right, what we did in the tool, and why, with the literature behind each decision. At most 5 percent of words above the level, because learners need about 95 percent known words to understand a text. Every target word at least twice, because new words need repeated encounters, plus spaced review. Python checks the level after writing, because asking a model for a level is not enough, and models struggle to fix their own mistakes without outside feedback; so the checker tells the repairer exactly what is wrong. And a Helvetism list, because Swiss Standard German is a standard variety of its own.
 ▶ NEXT`,
   },
 
@@ -575,6 +567,57 @@ Danke, merci, grazie. We look forward to your questions.
 (12–18 s) The metrics report: 0 percent words above the level, readability 86, 72 words, no grammar errors.
 (18–28 s) Then the exercises: sentence order and comprehension questions.
 (28–43 s) And the same situation at A2, with new target words like Ausweis, Kopie and Familienstand: a longer dialogue with longer sentences.
+▶ NEXT`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    size: 'small',
+    title: 'What exists, and what is missing',
+    columns: ['Existing approach', 'What it does well', 'What is missing'],
+    rows: [
+      ['ChatGPT and other general AI', 'Fluent answers on any topic', 'No reliable level control; German-German words; nothing checks the output'],
+      ['Courses and textbooks (DaF)', 'Structured CEFR progression', 'The Swiss variety is rarely taught: German is treated as one standard'],
+      ['fide (Swiss framework for migrants)', 'Official everyday scenarios, A1–B1', 'A framework and a test, not a practice tool'],
+      ['EduBot (Li et al., 2024)', 'Chat partner built from a curriculum', 'English only; no automatic checks; measured opinions, not learning'],
+      ['Pedagogical AI agent (Lin & Lin, 2026)', 'Graduated hints beat plain ChatGPT', 'English speaking practice; no Swiss variety'],
+      ['Grüezi Deutsch', 'Level-checked dialogues in Swiss Standard German', { text: '→ the gap we fill', reveal: true }],
+    ],
+    note: 'To our knowledge, from a first literature search, not yet a systematic review. CEFR prompting alone does not hold the level (Malik et al., 2024).',
+    notes: `PART 2 · LITERATURE & RESEARCH DESIGN (≈ 4 min)
+[≈ 50 s] Before building, we looked at what exists.
+ChatGPT is fluent, but it gives German-German words, and research shows that simply asking it for a CEFR level does not keep the level.
+Courses and textbooks teach a clean progression, but the Swiss variety is rarely in them.
+fide, the Swiss framework for migrants, has exactly the right everyday scenarios from A1 to B1, but it is a framework and a test, not a practice tool.
+EduBot, presented at SIGDIAL 2024, builds a chat partner from a textbook, but in English and without automatic checks. And Lin and Lin showed in 2026 that a designed tutor beats plain ChatGPT, also in English.
+▶ NEXT (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
+▶ NEXT`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    size: 'small',
+    title: 'Literature',
+    columns: ['Finding', 'Source', 'What it means in our tool'],
+    rows: [
+      ['Learners need about 95% known words to understand a text', 'Laufer (1989); Hu & Nation (2000)', '≤ 5% words above the level (≤ 3% at A1)'],
+      ['New words need repeated encounters to be learned', 'Webb (2007)', 'Every target word at least twice'],
+      ['Spaced review beats massed practice', 'Cepeda et al. (2006)', 'Spaced-repetition vocabulary review'],
+      ['CEFR describes what learners can do at each level', 'Council of Europe (2020)', 'Levels A1–B1; level descriptors in the prompts'],
+      ['Asking an LLM for a CEFR level does not hold the level', 'Malik et al. (2024)', 'Python checks the level after writing'],
+      ['LLMs struggle to correct themselves without outside feedback', 'Huang et al. (2024)', 'A deterministic checker tells the repairer what is wrong'],
+      ['Chaining small prompts makes LLM work controllable', 'Wu, Terry & Cai (2022)', 'Planner → writer → checker → repairer'],
+      ['German is pluricentric: Swiss Standard German is a standard of its own', 'Ammon et al. (2016), Variantenwörterbuch', 'Helvetism list; ss instead of ß'],
+      ['Designed AI tutors help weaker learners more than open GenAI', 'Lin & Lin (2026)', 'A tool built around the learner, not an open chat'],
+    ],
+   
+    notes: `[≈ 60 s] Every design decision rests on research. Three examples.
+First: learners need about 95 percent known words to understand a text. So at most 5 percent of the words may be above the learner's level, and at A1 we are stricter, 3 percent.
+Second: new words need repeated encounters. So every target word appears at least twice, and the app schedules spaced reviews.
+Third, on the AI side: asking a model for a level is not enough, and models struggle to correct their own mistakes without outside feedback. That is why Python checks every dialogue and tells the repairer exactly what is wrong.
+And German is pluricentric: Swiss Standard German is a standard of its own, which is why we treat it separately.
 ▶ NEXT`,
   },
 

@@ -1370,14 +1370,21 @@ function TablesSlide({ title, tables = [], note }) {
       <Title>{title}</Title>
       <div className="tables-grid" style={{ gridTemplateColumns: tables.map((t) => `${t.width || 1}fr`).join(' ') }}>
         {tables.map((t, k) => (
-          <motion.div key={k} className="table-wrap small tables-cell" variants={fadeUp}>
+          <motion.div key={k} className={`table-wrap small tables-cell ${t.wrap ? 'wrap' : ''}`} variants={fadeUp}>
             <p className="bench-chart-label">{t.heading}</p>
             <table className="deck-table">
               <thead><tr>{t.columns.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
               <tbody>
                 {t.rows.map((r, i) => (
                   <tr key={i} className={r.muted ? 'muted-row' : ''}>
-                    {(r.cells || r).map((c, j) => <td key={j}>{c}</td>)}
+                    {(r.cells || r).map((c, j) => {
+                      const obj = c && typeof c === 'object';
+                      return (
+                        <td key={j} className={obj && c.best ? 'best' : ''}>
+                          {obj ? (c.reveal ? <RevealText>{c.text}</RevealText> : c.text) : c}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>

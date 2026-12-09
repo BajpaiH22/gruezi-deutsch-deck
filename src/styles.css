@@ -500,3 +500,6 @@ body { margin: 0; background: #0f172a; }
 .tables-cell .deck-table td:first-child { white-space: normal; }
 .tables-cell .deck-table td:nth-child(2) { color: var(--accent); white-space: nowrap; }
 .deck-table tr.muted-row td, .deck-table tr.muted-row td:nth-child(2) { color: #94a3b8; font-weight: 400; font-style: italic; }
+
+.tables-cell.wrap .deck-table td:nth-child(2) { white-space: normal; color: #cbd5e1; }
+.tables-cell.wrap .deck-table td:first-child { color: var(--accent); }
