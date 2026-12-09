@@ -1363,6 +1363,33 @@ function RoadmapSlide({ title, question, stages = [], growth, note }) {
   );
 }
 
+/** Two (or more) compact tables side by side, each with its own heading. */
+function TablesSlide({ title, tables = [], note }) {
+  return (
+    <Stage>
+      <Title>{title}</Title>
+      <div className="tables-grid" style={{ gridTemplateColumns: tables.map((t) => `${t.width || 1}fr`).join(' ') }}>
+        {tables.map((t, k) => (
+          <motion.div key={k} className="table-wrap small tables-cell" variants={fadeUp}>
+            <p className="bench-chart-label">{t.heading}</p>
+            <table className="deck-table">
+              <thead><tr>{t.columns.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
+              <tbody>
+                {t.rows.map((r, i) => (
+                  <tr key={i} className={r.muted ? 'muted-row' : ''}>
+                    {(r.cells || r).map((c, j) => <td key={j}>{c}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </motion.div>
+        ))}
+      </div>
+      {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+    </Stage>
+  );
+}
+
 /** Small 1–5 phase tracker shown in the corner of process slides. */
 export function PhaseTracker({ phase, labels = [] }) {
   return (
@@ -1407,4 +1434,5 @@ export const layouts = {
   quadrant: QuadrantSlide,
   model: ModelSlide,
   roadmap: RoadmapSlide,
+  tables: TablesSlide,
 };

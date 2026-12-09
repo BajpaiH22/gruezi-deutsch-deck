@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-17 slides · about 2198 words · about 17 minutes at a calm pace.
+16 slides · about 2139 words · about 16 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -168,7 +168,7 @@ Now, Part 3: the tool.
 
 ### 11 · Architecture: one job, four steps
 
-PART 3 · THE TOOL (≈ 5 min)
+PART 3 · THE TOOL (≈ 4 min)
 
 [≈ 70 s] This is the architecture. The learner chooses a situation, a level and target words.
 
@@ -196,25 +196,11 @@ These are our own experiments, not independent benchmarks.
 
 **▶ NEXT**
 
-### 13 · How we measure a dialogue
+### 13 · How we measure and tune the tool
 
-[≈ 60 s] How do we know a dialogue is good? Seven checks can block it and send it to repair.
+[≈ 90 s] On the left: how we know a dialogue is good. Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
 
-Words above the level, measured with spaCy against the Goethe and Hueber word lists: at most 3 percent at A1, 5 percent at A2 and B1. Sentence length. Subordinate clauses. Readability. Every target word at least twice. Grammar and spelling, with LanguageTool in its Swiss variant. And the right length for the level.
-
-Two checks only give advice: German-German words that have a Swiss counterpart, and overused target words.
-
-For every run we also log the pass rate, the repair loops, the time and the cost. That is our benchmark page.
-
-**▶ NEXT**
-
-### 14 · What we can tune, and why it is set this way
-
-[≈ 60 s] Everything we tuned is one line in config.py, and every setting was tested on the same inputs before we kept it.
-
-The model: DeepSeek, because 36 of 36 dialogues passed. Reasoning switched off: from 63.5 to 8.7 seconds, at a tenth of the cost. One provider ignored that setting, so we skip it.
-
-Temperature 0.7 for writing, so dialogues vary, and 0.3 for repairs, so fixes are repeatable. Token caps and a timeout stop runaway calls. At most three repair loops, with a safety net. The thresholds come from the coverage research, and the length targets per level exist because one limit for all levels failed at B1.
+On the right: what we can tune. Each setting is one line in config.py and was tested on the same inputs before we kept it. DeepSeek for quality. Reasoning off: from 63.5 to 8.7 seconds and 90 percent cheaper. One provider ignored that setting, so we skip it. Temperature 0.7 for writing, 0.3 for repairs. Token caps, at most three repair loops, length targets per level, and two to three uses per target word.
 
 The evidence for each change is in the appendix.
 
@@ -227,7 +213,7 @@ So the tool works technically. But does it help learners? That is Part 4.
 
 ## Part 4 · Next steps
 
-### 15 · Future work: how the study grows
+### 14 · Future work: how the study grows
 
 PART 4 · NEXT STEPS (≈ 3 min)
 
@@ -243,7 +229,7 @@ The order follows the FEDS framework: from cheap, artificial tests towards real 
 
 **▶ NEXT**
 
-### 16 · Five studies, and how to run them
+### 15 · Five studies, and how to run them
 
 [≈ 60 s] And this is how to run each study.
 
@@ -259,7 +245,7 @@ Study 5: interviews with parents and teachers for the children's group, then chi
 
 **▶ NEXT**
 
-### 17 · Danke · Merci · Grazie
+### 16 · Danke · Merci · Grazie
 
 CLOSING (≈ 20 s)
 

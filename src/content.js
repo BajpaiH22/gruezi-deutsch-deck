@@ -55,7 +55,7 @@ export const phaseLabels = ['Understand', 'Engineer', 'Evaluate', 'Refine', 'Dep
 export const partLabels = ['Why', 'Literature & design', 'The tool', 'Next steps'];
 
 export const slides = [
-  // ═══ MAIN DECK: 17 slides in four parts (9 Dec 2026) ═══════════════
+  // ═══ MAIN DECK: 16 slides in four parts (9 Dec 2026) ═══════════════
   // Part 1 · Why · Part 2 · Literature & design · Part 3 · The tool · Part 4 · Next steps
 
   {
@@ -386,7 +386,7 @@ Now, Part 3: the tool.
       'Not one big prompt: plan the target words → write → check in Python → repair only the flagged lines.',
       'Repairs at temperature 0.3, so fixes repeat; every call has a token cap (one uncapped call took 9 minutes).',
     ],
-    notes: `PART 3 · THE TOOL (≈ 5 min)
+    notes: `PART 3 · THE TOOL (≈ 4 min)
 [≈ 70 s] This is the architecture. The learner chooses a situation, a level and target words.
 Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control. So the orchestrator, pipeline.py, runs four roles: the planner decides the turns and where each target word goes; the writer writes from that plan; a deterministic checker, in Python, measures the dialogue; and the repairer fixes only the lines the checker flagged, at most three times.
 Then the output controller adds exercises and comprehension questions. Underneath: the language resources, SQLite memory for each learner's progress, and logging for evaluation.
@@ -440,53 +440,46 @@ These are our own experiments, not independent benchmarks.
   },
 
   {
-    type: 'table',
+    type: 'tables',
     part: 3,
-    size: 'small',
-    title: 'How we measure a dialogue',
-    columns: ['Metric', 'Measured with', 'A1 / A2 / B1', 'Effect'],
-    rows: [
-      ['Words above the level', 'spaCy lemmas vs Goethe / Hueber word lists', '≤ 3% / 5% / 5%', 'Blocks → repair'],
-      ['Average sentence length', 'spaCy', '≤ 8 / 10 / 14 words', 'Blocks → repair'],
-      ['Subordinate clauses per sentence', 'spaCy', '≤ 0.1 / 0.3 / 0.6', 'Blocks → repair'],
-      ['Readability', 'Flesch reading ease, German (textstat)', '≥ 80 / 70 / 55', 'Blocks → repair'],
-      ['Target words', 'spaCy lemma match', 'each ≥ 2× (goal: 3× in 2 forms)', 'Blocks → repair'],
-      ['Grammar and spelling', 'LanguageTool, Swiss variant (de-CH)', '0 errors; Swiss words exempt', 'Blocks → repair'],
-      ['Dialogue length', 'Word count', '80 / 85 / 100 words, up to +20', 'Blocks → repair'],
-      ['German-German words', 'Helvetism list', 'Flagged with the Swiss word', 'Advice only'],
-      ['Overuse and repetition', 'spaCy', '≤ 3 uses per target word; echo sentences', 'Advice only'],
-      ['Run: pass rate, loops, time, cost', 'Call log per step and provider', '≤ 3 repair loops', 'Benchmark page'],
+    title: 'How we measure and tune the tool',
+    tables: [
+      {
+        heading: 'How we measure a dialogue (fail → repair)',
+        width: 1,
+        columns: ['Check', 'A1 / A2 / B1'],
+        rows: [
+          ['Words above the level (spaCy vs Goethe / Hueber lists)', '≤ 3% / 5% / 5%'],
+          ['Average sentence length', '≤ 8 / 10 / 14 words'],
+          ['Subordinate clauses per sentence', '≤ 0.1 / 0.3 / 0.6'],
+          ['Readability (Flesch, German)', '≥ 80 / 70 / 55'],
+          ['Every target word', '≥ 2 uses'],
+          ['Grammar and spelling (LanguageTool de-CH)', '0 errors'],
+          ['Dialogue length', '80 / 85 / 100 words, +20'],
+          { muted: true, cells: ['Advice only: German-German words, overused target words', '—'] },
+          { muted: true, cells: ['Logged per run: pass rate, loops, time, cost', 'benchmark'] },
+        ],
+      },
+      {
+        heading: 'What we tune (src/config.py)',
+        width: 1.15,
+        columns: ['Setting', 'Now', 'Why: our evidence'],
+        rows: [
+          ['Model', 'DeepSeek V4.1 Flash', '36 / 36 passed, others 28 / 36'],
+          ['Reasoning', 'Off', 'Median 63.5 → 8.7 s; 90% cheaper'],
+          ['Provider', 'Skip Novita', 'It kept “thinking” in 5 / 5 calls'],
+          ['Temperature', '0.7 write · 0.3 repair', 'Varied dialogues, repeatable fixes'],
+          ['Token cap · timeout', '16–24k · 240 s', 'One uncapped call ran 524 s'],
+          ['Repair loops', 'Max 3 + fallback', 'Stops repairs going in circles'],
+          ['Length target', '80 / 85 / 100 words', 'One limit for all failed at B1'],
+          ['Target-word uses', '2–3, never more', '“At least 3” caused overuse'],
+          ['Drafts per plan', '1', 'Best of 3 did not help'],
+        ],
+      },
     ],
-    note: 'Swiss spelling is applied before every check: ß becomes ss. A dialogue passes when every blocking check passes.',
-    notes: `[≈ 60 s] How do we know a dialogue is good? Seven checks can block it and send it to repair.
-Words above the level, measured with spaCy against the Goethe and Hueber word lists: at most 3 percent at A1, 5 percent at A2 and B1. Sentence length. Subordinate clauses. Readability. Every target word at least twice. Grammar and spelling, with LanguageTool in its Swiss variant. And the right length for the level.
-Two checks only give advice: German-German words that have a Swiss counterpart, and overused target words.
-For every run we also log the pass rate, the repair loops, the time and the cost. That is our benchmark page.
-▶ NEXT`,
-  },
-
-  {
-    type: 'table',
-    part: 3,
-    size: 'small',
-    title: 'What we can tune, and why it is set this way',
-    columns: ['Setting (src/config.py)', 'Now', 'Why: our evidence'],
-    rows: [
-      ['Model', 'DeepSeek V4.1 Flash', '36 / 36 dialogues passed, against 28 / 36 for Llama 8B and GPT-4o-mini'],
-      ['Reasoning (“thinking”)', 'Off in every step', 'Median 63.5 s → 8.7 s; USD 0.0095 → 0.0010 per dialogue'],
-      ['Provider', 'Skip Novita', 'It kept “thinking” in 5 of 5 calls; all other providers 0'],
-      ['Temperature', '0.7 plan and write · 0.3 repairs', 'Varied dialogues, repeatable fixes'],
-      ['Output tokens and timeout', '16–24k tokens · 240 s', 'One uncapped call ran 524 s'],
-      ['Repair loops', 'Max 3; delete one sentence after 2 failed repairs', 'Stops repairs going in circles (sicher → bestimmt → sicher)'],
-      ['Level thresholds', 'Off-level 3 / 5 / 5%; sentence length 8 / 10 / 14', '95% coverage research; CEFR descriptors'],
-      ['Length target', '80 / 85 / 100 words, +20 allowed', 'One limit for all levels failed at B1'],
-      ['Target-word uses', '2–3, never more', '“At least 3” caused overuse and repeated sentences'],
-      ['Drafts per plan', '1', 'Best of 3 drafts did not raise Llama’s pass rate'],
-    ],
-    note: 'Each setting was changed one at a time and tested on the same inputs against the release before it was kept.',
-    notes: `[≈ 60 s] Everything we tuned is one line in config.py, and every setting was tested on the same inputs before we kept it.
-The model: DeepSeek, because 36 of 36 dialogues passed. Reasoning switched off: from 63.5 to 8.7 seconds, at a tenth of the cost. One provider ignored that setting, so we skip it.
-Temperature 0.7 for writing, so dialogues vary, and 0.3 for repairs, so fixes are repeatable. Token caps and a timeout stop runaway calls. At most three repair loops, with a safety net. The thresholds come from the coverage research, and the length targets per level exist because one limit for all levels failed at B1.
+    note: 'ß becomes ss before checking. Every setting was tested on the same inputs before it was kept.',
+    notes: `[≈ 90 s] On the left: how we know a dialogue is good. Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
+On the right: what we can tune. Each setting is one line in config.py and was tested on the same inputs before we kept it. DeepSeek for quality. Reasoning off: from 63.5 to 8.7 seconds and 90 percent cheaper. One provider ignored that setting, so we skip it. Temperature 0.7 for writing, 0.3 for repairs. Token caps, at most three repair loops, length targets per level, and two to three uses per target word.
 The evidence for each change is in the appendix.
 So the tool works technically. But does it help learners? That is Part 4.
 ▶ NEXT`,
@@ -582,6 +575,59 @@ Danke, merci, grazie. We look forward to your questions.
 (12–18 s) The metrics report: 0 percent words above the level, readability 86, 72 words, no grammar errors.
 (18–28 s) Then the exercises: sentence order and comprehension questions.
 (28–43 s) And the same situation at A2, with new target words like Ausweis, Kopie and Familienstand: a longer dialogue with longer sentences.
+▶ NEXT`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    size: 'small',
+    title: 'How we measure a dialogue',
+    columns: ['Metric', 'Measured with', 'A1 / A2 / B1', 'Effect'],
+    rows: [
+      ['Words above the level', 'spaCy lemmas vs Goethe / Hueber word lists', '≤ 3% / 5% / 5%', 'Blocks → repair'],
+      ['Average sentence length', 'spaCy', '≤ 8 / 10 / 14 words', 'Blocks → repair'],
+      ['Subordinate clauses per sentence', 'spaCy', '≤ 0.1 / 0.3 / 0.6', 'Blocks → repair'],
+      ['Readability', 'Flesch reading ease, German (textstat)', '≥ 80 / 70 / 55', 'Blocks → repair'],
+      ['Target words', 'spaCy lemma match', 'each ≥ 2× (goal: 3× in 2 forms)', 'Blocks → repair'],
+      ['Grammar and spelling', 'LanguageTool, Swiss variant (de-CH)', '0 errors; Swiss words exempt', 'Blocks → repair'],
+      ['Dialogue length', 'Word count', '80 / 85 / 100 words, up to +20', 'Blocks → repair'],
+      ['German-German words', 'Helvetism list', 'Flagged with the Swiss word', 'Advice only'],
+      ['Overuse and repetition', 'spaCy', '≤ 3 uses per target word; echo sentences', 'Advice only'],
+      ['Run: pass rate, loops, time, cost', 'Call log per step and provider', '≤ 3 repair loops', 'Benchmark page'],
+    ],
+    note: 'Swiss spelling is applied before every check: ß becomes ss. A dialogue passes when every blocking check passes.',
+    notes: `[≈ 60 s] How do we know a dialogue is good? Seven checks can block it and send it to repair.
+Words above the level, measured with spaCy against the Goethe and Hueber word lists: at most 3 percent at A1, 5 percent at A2 and B1. Sentence length. Subordinate clauses. Readability. Every target word at least twice. Grammar and spelling, with LanguageTool in its Swiss variant. And the right length for the level.
+Two checks only give advice: German-German words that have a Swiss counterpart, and overused target words.
+For every run we also log the pass rate, the repair loops, the time and the cost. That is our benchmark page.
+▶ NEXT`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    size: 'small',
+    title: 'What we can tune, and why it is set this way',
+    columns: ['Setting (src/config.py)', 'Now', 'Why: our evidence'],
+    rows: [
+      ['Model', 'DeepSeek V4.1 Flash', '36 / 36 dialogues passed, against 28 / 36 for Llama 8B and GPT-4o-mini'],
+      ['Reasoning (“thinking”)', 'Off in every step', 'Median 63.5 s → 8.7 s; USD 0.0095 → 0.0010 per dialogue'],
+      ['Provider', 'Skip Novita', 'It kept “thinking” in 5 of 5 calls; all other providers 0'],
+      ['Temperature', '0.7 plan and write · 0.3 repairs', 'Varied dialogues, repeatable fixes'],
+      ['Output tokens and timeout', '16–24k tokens · 240 s', 'One uncapped call ran 524 s'],
+      ['Repair loops', 'Max 3; delete one sentence after 2 failed repairs', 'Stops repairs going in circles (sicher → bestimmt → sicher)'],
+      ['Level thresholds', 'Off-level 3 / 5 / 5%; sentence length 8 / 10 / 14', '95% coverage research; CEFR descriptors'],
+      ['Length target', '80 / 85 / 100 words, +20 allowed', 'One limit for all levels failed at B1'],
+      ['Target-word uses', '2–3, never more', '“At least 3” caused overuse and repeated sentences'],
+      ['Drafts per plan', '1', 'Best of 3 drafts did not raise Llama’s pass rate'],
+    ],
+    note: 'Each setting was changed one at a time and tested on the same inputs against the release before it was kept.',
+    notes: `[≈ 60 s] Everything we tuned is one line in config.py, and every setting was tested on the same inputs before we kept it.
+The model: DeepSeek, because 36 of 36 dialogues passed. Reasoning switched off: from 63.5 to 8.7 seconds, at a tenth of the cost. One provider ignored that setting, so we skip it.
+Temperature 0.7 for writing, so dialogues vary, and 0.3 for repairs, so fixes are repeatable. Token caps and a timeout stop runaway calls. At most three repair loops, with a safety net. The thresholds come from the coverage research, and the length targets per level exist because one limit for all levels failed at B1.
+The evidence for each change is in the appendix.
+So the tool works technically. But does it help learners? That is Part 4.
 ▶ NEXT`,
   },
 

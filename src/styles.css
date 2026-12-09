@@ -491,3 +491,12 @@ body { margin: 0; background: #0f172a; }
 .bench-list-item { display: flex; flex-direction: column; background: var(--panel); border-left: 4px solid var(--highlight); border-radius: 8px; padding: .35em .7em; }
 .bench-list-item strong { font-size: 17px; color: #e2e8f0; }
 .bench-list-item span { font-size: 14px; color: #94a3b8; }
+
+/* two compact tables side by side */
+.tables-grid { display: grid; gap: 1.4rem; align-items: start; }
+.tables-cell { padding: .7rem .9rem; }
+.tables-cell .bench-chart-label { margin: .1rem 0 .3rem; }
+.tables-cell .deck-table { font-size: 14px; }
+.tables-cell .deck-table td:first-child { white-space: normal; }
+.tables-cell .deck-table td:nth-child(2) { color: var(--accent); white-space: nowrap; }
+.deck-table tr.muted-row td, .deck-table tr.muted-row td:nth-child(2) { color: #94a3b8; font-weight: 400; font-style: italic; }
