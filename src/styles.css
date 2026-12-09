@@ -441,3 +441,26 @@ body { margin: 0; background: #0f172a; }
 .cm-chip.on { background: var(--highlight); color: #04201c; }
 .cm-chip.expl.on { background: #f0a65a; }
 .cm-detail { margin-top: .6rem; font-size: 19px; padding: .55em 1em; }
+
+/* revealed table cell, best value */
+.deck-table td.best, .deck-table td .reveal-text { color: #4ade80; font-weight: 800; }
+.reveal-text { display: inline-block; }
+
+/* faded "later" boxes in the conceptual model */
+.cm-node.future { border-style: dashed; }
+
+/* future-work roadmap */
+.roadmap { display: flex; gap: 0; align-items: stretch; }
+.rm-stage { position: relative; flex: 1; display: flex; flex-direction: column; gap: .45rem; background: var(--panel); border: 2px solid #334155; border-radius: 16px; padding: 1.1rem .9rem .9rem; margin-right: 26px; min-height: 330px; box-sizing: border-box; }
+.rm-stage:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 44%; font-size: 24px; color: var(--muted); }
+.rm-stage.done { border-color: #2c7a5f; } .rm-stage.done .rm-tag { background: #4ade80; }
+.rm-stage.now { border-color: var(--highlight); box-shadow: 0 0 0 4px rgba(20,184,166,.22); } .rm-stage.now .rm-tag { background: var(--highlight); }
+.rm-stage.later { border-style: dashed; } .rm-stage.later .rm-tag { background: #94a3b8; }
+.rm-tag { align-self: flex-start; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #0f172a; padding: 2px 10px; border-radius: 999px; }
+.rm-heading { font-size: 21px; color: #e2e8f0; line-height: 1.2; }
+.rm-text { font-size: 15px; color: #94a3b8; line-height: 1.35; }
+.rm-adds { margin-top: auto; display: flex; flex-direction: column; gap: .35rem; }
+.rm-h { font-size: 14px; line-height: 1.3; color: #cbd5e1; background: #0f172a; border-radius: 8px; padding: .3em .5em; }
+.rm-h b { color: var(--accent); margin-right: .25em; }
+.rm-stage.now .rm-h b { color: var(--highlight); }
+.rm-growth { margin-top: 1rem; padding: .55em 1em; border-radius: 999px; background: linear-gradient(90deg, rgba(20,184,166,.35), rgba(148,163,184,.12)); color: #e2e8f0; font-size: 18px; font-weight: 600; }

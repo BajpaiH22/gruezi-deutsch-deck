@@ -55,7 +55,7 @@ export const phaseLabels = ['Understand', 'Engineer', 'Evaluate', 'Refine', 'Dep
 export const partLabels = ['Why', 'Literature & design', 'The tool', 'Next steps'];
 
 export const slides = [
-  // ═══ MAIN DECK: 24 slides in four parts (9 Dec 2026) ═══════════════
+  // ═══ MAIN DECK: 23 slides in four parts (9 Dec 2026) ═══════════════
   // Part 1 · Why · Part 2 · Literature & design · Part 3 · The tool · Part 4 · Next steps
 
   {
@@ -82,11 +82,11 @@ We will go through four parts: why we built it, the literature and our research 
     cards: [
       {
         heading: 'Where it came from',
-        text: 'We are newcomers: we assumed Swiss Hochdeutsch was the same as German Hochdeutsch —some of us even took classes at German institutes.',
+        text: 'We are newcomers: we assumed Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes.',
       },
       {
         heading: 'Why we chose it',
-        text: 'Other newcomers said the same. ChatGPT taught often German-Hochdeutsch.',
+        text: 'Other newcomers said the same. ChatGPT often taught German Hochdeutsch.',
       },
       {
         heading: 'Why we kept going',
@@ -96,7 +96,7 @@ We will go through four parts: why we built it, the literature and our research 
     footnote: 'Interviews in the appendix.',
     notes: `PART 1 · Need (≈ 5 min)
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
-And we noticed something: the Hochdeutsch at the station, at the Gemeinde or at the doctor's is not exactly the Hochdeutsch of our courses.
+We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes. Then we noticed: the Hochdeutsch at the station, at the Gemeinde or at the doctor's is not exactly the Hochdeutsch of our courses.
 Why did we choose this idea? We asked other newcomers: more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews. They told us the same thing, and the tools they use, courses, textbooks and ChatGPT, all teach German as it is spoken in Germany.
 Why did we keep going? The interviews confirmed the need, a first prototype for the levels A1 to B1 fits into one semester, and one interview showed us a second user group. I will come back to that in a moment.
 ▶ NEXT`,
@@ -146,16 +146,16 @@ On the left, Hochdeutsch: the standard German of courses and textbooks, for exam
     title: 'Scope',
     author: 'Herbert Simon: we decide within limits of time, information and brainpower',
     constraints: [
-      {label: 'Time = one semester' },
-      {label: "Information = user interviews, course & AI knowldege' },
-      {label: 'Brainpower = 4 people' },
+      { label: 'Time = one semester' },
+      { label: 'Information = user interviews, course & AI knowledge' },
+      { label: 'Brainpower = 4 people' },
     ],
     from: 'Schweizerdeutsch',
     to: 'Swiss Hochdeutsch',
     example: {
       from: '„Wo isch de Perron 3?“',
       to: '„Wo ist der Perron 3?“',
-      note: 'We keep the Swiss words (Perron) but not the dialect. Dialects differ by region and is out of scope for this prototype.',
+      note: 'We keep the Swiss words (Perron) but not the dialect. Dialects differ by region and are out of scope for this prototype.',
     },
     levels: {
       label: 'Levels in the app:',
@@ -238,7 +238,7 @@ That brings us to Part 2: what already exists.
       ['fide (Swiss framework for migrants)', 'Official everyday scenarios, A1–B1', 'A framework and a test, not a practice tool'],
       ['EduBot (Li et al., 2024)', 'Chat partner built from a curriculum', 'English only; no automatic checks; measured opinions, not learning'],
       ['Pedagogical AI agent (Lin & Lin, 2026)', 'Graduated hints beat plain ChatGPT', 'English speaking practice; no Swiss variety'],
-      ['Grüezi Deutsch', 'Level-checked dialogues in Swiss Standard German', '→ the gap we fill'],
+      ['Grüezi Deutsch', 'Level-checked dialogues in Swiss Standard German', { text: '→ the gap we fill', reveal: true }],
     ],
     note: 'To our knowledge, from a first literature search, not yet a systematic review. CEFR prompting alone does not hold the level (Malik et al., 2024).',
     notes: `PART 2 · LITERATURE & RESEARCH DESIGN (≈ 5 min)
@@ -247,7 +247,7 @@ ChatGPT is fluent, but it gives German-German words, and research shows that sim
 Courses and textbooks teach a clean progression, but the Swiss variety is rarely in them.
 fide, the Swiss framework for migrants, has exactly the right everyday scenarios from A1 to B1, but it is a framework and a test, not a practice tool.
 EduBot, presented at SIGDIAL 2024, builds a chat partner from a textbook, but in English and without automatic checks. And Lin and Lin showed in 2026 that a designed tutor beats plain ChatGPT, also in English.
-Nobody we found generates level-checked practice dialogues in Swiss Standard German. That is our gap.
+▶ NEXT (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
 ▶ NEXT`,
   },
 
@@ -320,34 +320,35 @@ Today we stand between demonstration and evaluation.
     items: [
       {
         tag: 'RQ1',
-        label: 'Effect',
-        text: 'Compared with ChatGPT, does practising with a CEFR-level-controlled tool for Swiss Standard German lead to higher perceived usefulness, self-efficacy and vocabulary recall?',
+        label: 'Acceptance',
+        text: 'Compared with ChatGPT, do newcomers find Grüezi Deutsch more useful, and is it easy to use?',
         howLabel: 'Variables',
-        how: ['IV: tool (Grüezi Deutsch vs ChatGPT)', 'DV: usefulness · self-efficacy · recall', 'Tested by H1–H4'],
-        status: [{ text: 'Confirmatory', tone: 'green' }],
+        how: ['IV: tool (Grüezi Deutsch vs ChatGPT)', 'DV: perceived usefulness · usability', 'Tested by H1, H2'],
+        status: [{ text: 'This prototype', tone: 'green' }],
       },
       {
         tag: 'RQ2',
-        label: 'Conditions',
-        text: 'Does this effect depend on the learner’s CEFR level and baseline speaking anxiety?',
+        label: 'Learning and conditions',
+        text: 'Does practising improve self-efficacy and vocabulary recall, and does that depend on the CEFR level and on anxiety?',
         howLabel: 'Variables',
-        how: ['Moderators (W): CEFR level, anxiety', 'Interaction: tool × W', 'Tested by H5, H6'],
-        status: [{ text: 'H5 on dialogues: confirmatory', tone: 'green' }, { text: 'H6: exploratory', tone: 'orange' }],
+        how: ['DV: self-efficacy, vocabulary recall', 'Moderators: CEFR level, speaking anxiety', 'H3–H6'],
+        status: [{ text: 'Future work', tone: 'orange' }],
       },
       {
         tag: 'RQ3',
         label: 'Mechanism',
-        text: 'Is the effect on the intention to use the tool explained by its perceived usefulness?',
+        text: 'Do newcomers intend to use the tool because they find it useful?',
         howLabel: 'Variables',
-        how: ['Mediator (M): perceived usefulness', 'Tool → usefulness → intention (TAM)', 'Tested by H7'],
-        status: [{ text: 'Exploratory', tone: 'orange' }],
+        how: ['Mediator (M): perceived usefulness', 'Tool → usefulness → intention (TAM)', 'H7'],
+        status: [{ text: 'Future work', tone: 'orange' }],
       },
     ],
-    note: 'Our original question, “to what extent and under which conditions”, split into effect (RQ1), conditions (RQ2) and mechanism (RQ3). Phases 1–2 are done; Phase 3 answers these questions.',
-    notes: `[≈ 50 s] Our research question asks: to what extent, and under which conditions, does our tool help newcomers more than ChatGPT? To test it, we split it into three.
-RQ1 is the effect: does practising with our tool lead to higher perceived usefulness, self-efficacy and vocabulary recall than ChatGPT?
-RQ2 is the conditions: does that depend on the learner's CEFR level, or on how anxious the learner is?
-RQ3 is the mechanism: do people want to use the tool because they find it useful?
+    note: 'This prototype version answers RQ1. RQ2 and RQ3 follow in later studies (roadmap, Part 4).',
+    notes: `[≈ 50 s] Our research question asks: to what extent does our tool help newcomers more than ChatGPT? We split it into three, and this prototype answers the first.
+RQ1, acceptance: compared with ChatGPT, do newcomers find our tool more useful, and is it easy to use? That is what we test now.
+RQ2, learning and conditions: does practising improve self-efficacy and vocabulary, and does that depend on the level or on anxiety?
+RQ3, the mechanism: do people intend to use the tool because they find it useful?
+RQ2 and RQ3 need longer studies and more learners, so they are future work, shown in the roadmap at the end.
 ▶ NEXT`,
   },
 
@@ -362,61 +363,48 @@ RQ3 is the mechanism: do people want to use the tool because they find it useful
       { id: 'iv', kind: 'iv', tag: 'IV', x: 0, y: 150, w: 220, h: 90, heading: 'Tool', sub: 'Grüezi Deutsch vs ChatGPT, each learner uses both' },
       { id: 'sus', kind: 'bench', tag: 'BENCHMARK', x: 0, y: 300, w: 220, h: 80, heading: 'Usability (SUS)', sub: 'Grüezi Deutsch vs average 68' },
       { id: 'm', kind: 'm', tag: 'M', x: 420, y: 10, w: 280, h: 70, heading: 'Perceived usefulness', sub: 'TAM (Davis, 1989)' },
-      { id: 'fit', kind: 'check', tag: 'DIALOGUE LEVEL', x: 420, y: 110, w: 280, h: 70, heading: 'Level fit of the dialogues', sub: 'Off-level words · teacher rating' },
-      { id: 'dv1', kind: 'dv', tag: 'DV', x: 900, y: 10, w: 280, h: 70, heading: 'Intention to use', sub: 'TAM2 (Venkatesh & Davis, 2000)' },
-      { id: 'se', kind: 'dv', tag: 'DV', x: 900, y: 210, w: 280, h: 70, heading: 'Self-efficacy, pre → post', sub: 'Situation items (Bandura, 2006)' },
-      { id: 'voc', kind: 'dv', tag: 'DV', x: 900, y: 310, w: 280, h: 70, heading: 'Vocabulary recall, +1 week', sub: 'VKS (Wesche & Paribakht, 1996)' },
-      { id: 'w', kind: 'w', tag: 'W', x: 420, y: 380, w: 300, h: 66, heading: 'Moderators', sub: 'CEFR level · speaking anxiety (Woodrow, 2006)' },
+      { id: 'fit', kind: 'check', tag: 'LATER', future: true, x: 420, y: 110, w: 280, h: 70, heading: 'Level fit of the dialogues', sub: 'Off-level words · teacher rating' },
+      { id: 'dv1', kind: 'dv', tag: 'LATER', future: true, x: 900, y: 10, w: 280, h: 70, heading: 'Intention to use', sub: 'TAM2 (Venkatesh & Davis, 2000)' },
+      { id: 'se', kind: 'dv', tag: 'LATER', future: true, x: 900, y: 210, w: 280, h: 70, heading: 'Self-efficacy, pre → post', sub: 'Situation items (Bandura, 2006)' },
+      { id: 'voc', kind: 'dv', tag: 'LATER', future: true, x: 900, y: 310, w: 280, h: 70, heading: 'Vocabulary recall, +1 week', sub: 'VKS (Wesche & Paribakht, 1996)' },
+      { id: 'w', kind: 'w', tag: 'LATER', future: true, x: 420, y: 380, w: 300, h: 66, heading: 'Moderators', sub: 'CEFR level · speaking anxiety (Woodrow, 2006)' },
     ],
     edges: [
       { id: 'iv-m', kind: 'iv', d: 'M220 195 H300 V45 H416' },
-      { id: 'iv-fit', kind: 'iv', d: 'M220 195 H300 V145 H416' },
-      { id: 'iv-se', kind: 'iv', d: 'M220 195 H300 V245 H896' },
-      { id: 'iv-voc', kind: 'iv', d: 'M220 195 H300 V345 H896' },
-      { id: 'm-dv1', kind: 'm', d: 'M700 45 H896' },
+      { id: 'iv-fit', future: true, kind: 'iv', d: 'M220 195 H300 V145 H416' },
+      { id: 'iv-se', future: true, kind: 'iv', d: 'M220 195 H300 V245 H896' },
+      { id: 'iv-voc', future: true, kind: 'iv', d: 'M220 195 H300 V345 H896' },
+      { id: 'm-dv1', future: true, kind: 'm', d: 'M700 45 H896' },
       { id: 'iv-sus', kind: 'bench', d: 'M110 240 V296' },
-      { id: 'w-fit', kind: 'w', d: 'M360 380 V150' },
-      { id: 'w-se', kind: 'w', d: 'M680 380 V250' },
+      { id: 'w-fit', future: true, kind: 'w', d: 'M360 380 V150' },
+      { id: 'w-se', future: true, kind: 'w', d: 'M680 380 V250' },
     ],
     hypotheses: [
       { id: 'H1', type: 'Confirmatory', nodes: ['iv', 'm'], edges: ['iv-m'], text: 'Learners rate Grüezi Deutsch as more useful than ChatGPT.' },
       { id: 'H2', type: 'Confirmatory', nodes: ['iv', 'sus'], edges: ['iv-sus'], text: 'Grüezi Deutsch’s usability is above the SUS average of 68.' },
-      { id: 'H3', type: 'Confirmatory', nodes: ['iv', 'se'], edges: ['iv-se'], text: 'Self-efficacy for the practised situations rises more with Grüezi Deutsch.' },
-      { id: 'H4', type: 'Confirmatory', nodes: ['iv', 'voc'], edges: ['iv-voc'], text: 'Learners recall more target words one week later.' },
-      { id: 'H5', type: 'Confirmatory', nodes: ['iv', 'fit', 'w'], edges: ['iv-fit', 'w-fit'], text: 'The level-fit advantage over ChatGPT is larger at A1 than at B1 (tool × level, tested on dialogues).' },
-      { id: 'H6', type: 'Exploratory', nodes: ['iv', 'se', 'w'], edges: ['iv-se', 'w-se'], text: 'Learners with higher speaking anxiety gain more self-efficacy with Grüezi Deutsch (tool × anxiety).' },
-      { id: 'H7', type: 'Exploratory', nodes: ['iv', 'm', 'dv1'], edges: ['iv-m', 'm-dv1'], text: 'The effect of the tool on the intention to use it runs through perceived usefulness (mediation).' },
     ],
-    hint: 'Solid lines: effects of the tool. Dashed purple: moderators change how strong an effect is. Click H1–H7 to see what each hypothesis tests.',
-    note: 'Dashed chips = exploratory. Moderation and mediation need about 70–100 learners (Fritz & MacKinnon, 2007); a first study will have 12–24.',
-    notes: `[≈ 60 s] Here are the variables behind these questions.
-On the left, the independent variable: the tool, ours or ChatGPT. Every learner uses both.
-On the right, the dependent variables: intention to use, self-efficacy, and vocabulary recall after a week.
-In the middle, perceived usefulness: the mediator from the Technology Acceptance Model.
-At the bottom, the moderators: CEFR level and speaking anxiety.
-▶ CLICK H1: the tool should feel more useful. ▶ CLICK H6: Lin and Lin found that a designed tutor helped anxious learners more than ChatGPT; we test the same interaction. ▶ CLICK H6 again to clear.
+    hint: 'Bright: RQ1, tested in this prototype (H1, H2). Faded “later” boxes: RQ2 and RQ3, added in later studies (H3–H7). Click H1 or H2.',
+    note: 'Moderation and mediation need about 70–100 learners (Fritz & MacKinnon, 2007), so RQ2 and RQ3 follow in a larger study.',
+    notes: `[≈ 45 s] Here are the variables. On the left, the independent variable: the tool, ours or ChatGPT; every learner uses both.
+The bright part is what this prototype tests, RQ1: ▶ CLICK H1, the tool should feel more useful, measured with the Technology Acceptance Model; ▶ CLICK H2, its usability should be above the SUS average.
+The faded boxes stay in the model on purpose: intention to use, self-efficacy, vocabulary recall, level fit and the moderators. They belong to RQ2 and RQ3 and are added in later studies.
 ▶ NEXT`,
   },
 
   {
     type: 'table',
     part: 2,
-    size: 'small',
-    title: 'Hypotheses, variables and scales',
+    title: 'Hypotheses for this prototype version (RQ1)',
     columns: ['', 'Prediction', 'Variables', 'Scale (source)', 'Type'],
     rows: [
-      ['H1', 'Grüezi Deutsch is rated more useful than ChatGPT', 'Tool → usefulness', 'TAM usefulness (Davis, 1989)', 'Confirmatory'],
+      ['H1', 'Grüezi Deutsch is rated more useful than ChatGPT', 'Tool → perceived usefulness', 'TAM usefulness (Davis, 1989)', 'Confirmatory'],
       ['H2', 'Its usability is above average', 'Usability', 'SUS > 68 (Brooke, 1996; Sauro & Lewis, 2016)', 'Confirmatory'],
-      ['H3', 'Self-efficacy for the practised situations rises more', 'Tool → self-efficacy (pre → post)', 'Situation items 0–100 (Bandura, 2006)', 'Confirmatory'],
-      ['H4', 'More target words are recalled a week later', 'Tool → vocabulary recall', 'VKS (Wesche & Paribakht, 1996)', 'Confirmatory'],
-      ['H5', 'The level-fit advantage is larger at A1 than at B1', 'Tool × CEFR level → level fit', 'Off-level words (Laufer, 1989); teacher rating 1–5', 'Confirmatory (dialogues)'],
-      ['H6', 'Anxious learners gain more self-efficacy with our tool', 'Tool × anxiety → self-efficacy', 'Speaking anxiety (Woodrow, 2006)', 'Exploratory'],
-      ['H7', 'Usefulness explains the effect on intention to use', 'Tool → usefulness → intention', 'TAM2 intention (Venkatesh & Davis, 2000)', 'Exploratory'],
     ],
-    note: 'Within-subjects design: every learner uses both tools in counterbalanced order. The interview finding (the problem) and the new user group are qualitative results, not hypotheses.',
-    notes: `[≈ 45 s] Each hypothesis has a prediction, its variables and a published scale: the Technology Acceptance Model for usefulness and intention, SUS for usability, a self-efficacy scale built after Bandura, the Vocabulary Knowledge Scale, and Woodrow's speaking-anxiety scale.
-H1 to H5 are confirmatory. H6 and H7 need more learners than a first study will have, so we will honestly report them as exploratory.
-Now, Part 3: the tool.
+    note: 'H3–H7 (RQ2: self-efficacy, vocabulary recall, CEFR level and anxiety; RQ3: usefulness → intention) are future work: see the roadmap in Part 4.',
+    notes: `[≈ 35 s] For this prototype version we test two hypotheses, both with published scales.
+H1: newcomers rate our tool as more useful than ChatGPT, measured with the usefulness items of the Technology Acceptance Model.
+H2: its usability is above the SUS average of 68.
+Everything else, learning effects, the moderators and the mechanism, is future work. Now, Part 3: the tool.
 ▶ NEXT`,
   },
 
@@ -628,8 +616,85 @@ These are our own experiments, not independent benchmarks. So the tool works tec
   },
 
   {
-    type: 'steps',
+    type: 'roadmap',
     part: 4,
+    title: 'Future work: how the study grows',
+    question: 'Each study adds hypotheses: from RQ1 (H1, H2) in this prototype to RQ2 and RQ3 (H3–H7)',
+    stages: [
+      { tag: 'Done ✔', status: 'done', heading: 'Interviews and prototype',
+        text: '50+ talks, 10+ groups, 6 interviews; the tool is built; 114–115 of 120 dialogues pass the checks.' },
+      { tag: 'Study 2 · this prototype', status: 'now', heading: 'Acceptance (RQ1)',
+        text: 'Newcomers use our tool and ChatGPT, in counterbalanced order; TAM usefulness and SUS.',
+        adds: [
+          { id: 'H1', text: 'more useful than ChatGPT' },
+          { id: 'H2', text: 'usability above average' },
+        ] },
+      { tag: 'Study 3', status: 'later', heading: 'Expert review (RQ2)',
+        text: '2 German teachers rate 20 dialogue pairs blind, on a 1–5 scale.',
+        adds: [{ id: 'H5', text: 'level-fit advantage larger at A1 than at B1' }] },
+      { tag: 'Study 4', status: 'later', heading: 'Learning over weeks (RQ2, RQ3)',
+        text: 'Pre-test → practice → post-test → +1 week, with 70–100 learners.',
+        adds: [
+          { id: 'H3', text: 'self-efficacy rises more' },
+          { id: 'H4', text: 'more words recalled' },
+          { id: 'H6', text: 'anxious learners gain more' },
+          { id: 'H7', text: 'usefulness → intention' },
+        ] },
+      { tag: 'Study 5', status: 'later', heading: 'New user group',
+        text: 'Interviews with parents and primary teachers; children’s word lists and school situations; the same benchmark.' },
+    ],
+    growth: 'Lab metrics (done) → RQ1 with learners (H1, H2) → teachers (H5) → learning and mechanism over weeks (H3, H4, H6, H7) → children',
+    note: 'The order follows FEDS (Venable et al., 2016): from cheap, artificial tests towards real use.',
+    notes: `PART 4 · NEXT STEPS (≈ 3 min)
+[≈ 60 s] Here is how the study grows. We have done the interviews and built the prototype, and it passes our own checks.
+The next study tests this prototype, RQ1: newcomers use our tool and ChatGPT, and we measure H1 and H2, usefulness and usability.
+Then each study adds hypotheses. Study 3: teachers rate the dialogues blind, which tests H5, whether our advantage in level fit is largest at A1. Study 4 runs over weeks with 70 to 100 learners: self-efficacy and vocabulary recall, whether anxious learners gain most, and whether usefulness explains the intention to use. That answers RQ2 and RQ3.
+Study 5 brings in the new user group, children, with their own word lists and school situations.
+The order follows the FEDS framework: from cheap, artificial tests towards real use.
+▶ NEXT`,
+  },
+
+  {
+    type: 'table',
+    part: 4,
+    size: 'small',
+    title: 'Five studies, and how to run them',
+    columns: ['Study', 'Who', 'How', 'Measures (source)'],
+    rows: [
+      ['1 · Interviews ✔', 'Newcomers: 50+ talks, 10+ groups, 6 recorded', 'Done: problems, needs, expectations', 'Qualitative'],
+      ['2 · Acceptance (RQ1: H1, H2)', '12–34 newcomers, A1–B1', 'Both tools, counterbalanced: comparison design after Lin & Lin (2026)', 'TAM usefulness and ease of use (Davis, 1989); SUS (Brooke, 1996)'],
+      ['3 · Expert review (H5)', '2 German teachers', 'Rate 20 dialogue pairs (ours vs ChatGPT), source hidden', 'Rubric 1–5: naturalness, level, Swissness, usefulness, accuracy; agreement ICC (Koo & Li, 2016)'],
+      ['4 · Learning over weeks (H3, H4, H6, H7)', '70–100 learners, 2–4 weeks', 'Pre-test → practice → post-test → +1 week', 'Self-efficacy (Bandura, 2006); speaking anxiety (Woodrow, 2006); VKS (Wesche & Paribakht, 1996); TAM2 intention (Venkatesh & Davis, 2000)'],
+      ['5 · New user group', 'Parents, primary teachers, children grades 1–3', 'More interviews; then children’s word lists and the same benchmark', 'Needs; pass rate with the children’s lists'],
+    ],
+    note: 'Study 2 tests this prototype version (RQ1: H1, H2); studies 3–5 cover RQ2, RQ3 and the new user group.',
+    notes: `[≈ 60 s] And this is how to run each study.
+Study 1, the interviews, is done.
+Study 2 tests this prototype, RQ1: newcomers use both tools in counterbalanced order, compared the way Lin and Lin compared a tutor with ChatGPT. We measure usefulness and ease of use with the Technology Acceptance Model, and usability with SUS.
+Study 3: two German teachers rate twenty dialogue pairs without knowing which tool wrote them, on a 1-to-5 rubric, and we report how well they agree.
+Study 4, over several weeks with 70 to 100 learners: self-efficacy, speaking anxiety as Lin and Lin measured it, word knowledge before, after and one week later, and the intention to use the tool.
+Study 5: interviews with parents and teachers for the children's group, then children's word lists and the same benchmark.
+▶ NEXT`,
+  },
+
+  {
+    type: 'end',
+    title: 'Danke · Merci · Grazie',
+    subtitle: 'Questions?',
+    contact: 'Grüezi Deutsch · DPE project, BFH',
+    notes: `CLOSING (≈ 20 s)
+To sum up: we built a tool for a gap we lived ourselves. It works technically, and we know exactly how to test whether it helps learners.
+Leaving your country and your family is brave enough; we want to make arriving a little easier.
+Danke, merci, grazie. We look forward to your questions.
+(For Q&A: the backup slides come after this one. Option+O opens the overview to jump to any slide.)`,
+  },
+
+  // ═══ BACKUP: shown after the end slide, numbered "Backup n" (for Q&A) ═══
+  // Remove `backup: true` from a slide and move it up to put it back in the main deck.
+
+  {
+    type: 'steps',
+    backup: true,
     title: 'Evaluation path (FEDS)',
     question: 'How we prove RQ1: from lab tests to real use, each step more realistic',
     input: { heading: 'Same inputs', sub: '20 situations × A1 / A2 / B1 · our tool and ChatGPT' },
@@ -652,31 +717,8 @@ That is why steps 2 to 4 are the independent evidence: a blind review by teacher
   },
 
   {
-    type: 'table',
-    part: 4,
-    size: 'small',
-    title: 'Next steps: five studies, and how to run them',
-    columns: ['Study', 'Who', 'How', 'Measures (source)'],
-    rows: [
-      ['1 · Interviews ✔', 'Newcomers: 50+ talks, 10+ groups, 6 recorded', 'Done: problems, needs, expectations', 'Qualitative'],
-      ['2 · Expert review', '2 German teachers', 'Rate 20 dialogue pairs (ours vs ChatGPT), source hidden', 'Rubric 1–5: naturalness, level, Swissness, usefulness, accuracy; agreement ICC (Koo & Li, 2016)'],
-      ['3 · Intention to use', '12–34 newcomers, A1–B1', 'Both tools, counterbalanced: comparison design after Lin & Lin (2026)', 'TAM usefulness, ease of use, intention (Davis, 1989; Venkatesh & Davis, 2000); SUS (Brooke, 1996)'],
-      ['4 · Self-efficacy and language barriers', 'The same learners, 2–4 weeks', 'Pre-test → practice → post-test → +1 week', 'Self-efficacy (Bandura, 2006); speaking anxiety (Woodrow, 2006); VKS (Wesche & Paribakht, 1996)'],
-      ['5 · New user group', 'Parents, primary teachers, children grades 1–3', 'More interviews; then children’s word lists and the same benchmark', 'Needs; pass rate with the children’s lists'],
-    ],
-    note: 'Studies 3 and 4 run together with the same learners; the next slide shows the procedure.',
-    notes: `[≈ 60 s] Concretely, five studies.
-Study 1, the qualitative interviews, is done.
-Study 2: two German teachers rate twenty pairs of dialogues, ours and ChatGPT's, without knowing which is which, on a 1-to-5 rubric. We report how well they agree.
-Study 3, intention to use: learners use both tools, compared the way Lin and Lin compared a tutor with ChatGPT, and we measure usefulness, ease of use and intention with the Technology Acceptance Model, plus usability with SUS.
-Study 4, self-efficacy and language barriers: self-efficacy, speaking anxiety and word knowledge, before, after and one week later.
-Study 5: more interviews for the children's group, then children's word lists and the same benchmark.
-▶ NEXT`,
-  },
-
-  {
     type: 'steps',
-    part: 4,
+    backup: true,
     title: 'How we run the learner study (studies 3 and 4)',
     question: 'Within-subjects: every learner practises with both tools',
     input: { heading: 'Week 0', sub: 'Consent · pre-test: self-efficacy, anxiety, word knowledge' },
@@ -697,21 +739,6 @@ Right after each tool: the TAM questions, SUS and self-efficacy. One week later:
 We analyse each hypothesis with a paired test and an effect size, and we follow the same ethics as Lin and Lin: informed consent and anonymised data.
 ▶ NEXT`,
   },
-
-  {
-    type: 'end',
-    title: 'Danke · Merci · Grazie',
-    subtitle: 'Questions?',
-    contact: 'Grüezi Deutsch · DPE project, BFH',
-    notes: `CLOSING (≈ 20 s)
-To sum up: we built a tool for a gap we lived ourselves. It works technically, and we know exactly how to test whether it helps learners.
-Leaving your country and your family is brave enough; we want to make arriving a little easier.
-Danke, merci, grazie. We look forward to your questions.
-(For Q&A: the backup slides come after this one. Option+O opens the overview to jump to any slide.)`,
-  },
-
-  // ═══ BACKUP: shown after the end slide, numbered "Backup n" (for Q&A) ═══
-  // Remove `backup: true` from a slide and move it up to put it back in the main deck.
 
   {
     type: 'evidence',

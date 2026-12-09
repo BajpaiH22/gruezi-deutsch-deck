@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-24 slides · about 2541 words · about 20 minutes at a calm pace.
+23 slides · about 2545 words · about 20 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -32,11 +32,11 @@ We will go through four parts: why we built it, the literature and our research 
 
 ### 2 · Why we had this idea
 
-PART 1 · WHY (≈ 5 min)
+PART 1 · Need (≈ 5 min)
 
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
 
-And we noticed something: the Hochdeutsch at the station, at the Gemeinde or at the doctor's is not exactly the Hochdeutsch of our courses.
+We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes. Then we noticed: the Hochdeutsch at the station, at the Gemeinde or at the doctor's is not exactly the Hochdeutsch of our courses.
 
 Why did we choose this idea? We asked other newcomers: more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews. They told us the same thing, and the tools they use, courses, textbooks and ChatGPT, all teach German as it is spoken in Germany.
 
@@ -101,7 +101,7 @@ That brings us to Part 2: what already exists.
 
 ## Part 2 · Literature & design
 
-### 7 · What exists, and what is missing for Lena
+### 7 · What exists, and what is missing
 
 PART 2 · LITERATURE & RESEARCH DESIGN (≈ 5 min)
 
@@ -115,11 +115,11 @@ fide, the Swiss framework for migrants, has exactly the right everyday scenarios
 
 EduBot, presented at SIGDIAL 2024, builds a chat partner from a textbook, but in English and without automatic checks. And Lin and Lin showed in 2026 that a designed tutor beats plain ChatGPT, also in English.
 
-Nobody we found generates level-checked practice dialogues in Swiss Standard German. That is our gap.
+**▶ NEXT** (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
 
 **▶ NEXT**
 
-### 8 · Literature behind the design
+### 8 · Literature
 
 [≈ 60 s] Every design decision rests on research. Three examples.
 
@@ -145,39 +145,37 @@ Today we stand between demonstration and evaluation.
 
 ### 10 · Research questions
 
-[≈ 50 s] Our research question asks: to what extent, and under which conditions, does our tool help newcomers more than ChatGPT? To test it, we split it into three.
+[≈ 50 s] Our research question asks: to what extent does our tool help newcomers more than ChatGPT? We split it into three, and this prototype answers the first.
 
-RQ1 is the effect: does practising with our tool lead to higher perceived usefulness, self-efficacy and vocabulary recall than ChatGPT?
+RQ1, acceptance: compared with ChatGPT, do newcomers find our tool more useful, and is it easy to use? That is what we test now.
 
-RQ2 is the conditions: does that depend on the learner's CEFR level, or on how anxious the learner is?
+RQ2, learning and conditions: does practising improve self-efficacy and vocabulary, and does that depend on the level or on anxiety?
 
-RQ3 is the mechanism: do people want to use the tool because they find it useful?
+RQ3, the mechanism: do people intend to use the tool because they find it useful?
+
+RQ2 and RQ3 need longer studies and more learners, so they are future work, shown in the roadmap at the end.
 
 **▶ NEXT**
 
 ### 11 · Conceptual model
 
-[≈ 60 s] Here are the variables behind these questions.
+[≈ 45 s] Here are the variables. On the left, the independent variable: the tool, ours or ChatGPT; every learner uses both.
 
-On the left, the independent variable: the tool, ours or ChatGPT. Every learner uses both.
+The bright part is what this prototype tests, RQ1: **▶ CLICK** H1, the tool should feel more useful, measured with the Technology Acceptance Model; **▶ CLICK** H2, its usability should be above the SUS average.
 
-On the right, the dependent variables: intention to use, self-efficacy, and vocabulary recall after a week.
-
-In the middle, perceived usefulness: the mediator from the Technology Acceptance Model.
-
-At the bottom, the moderators: CEFR level and speaking anxiety.
-
-**▶ CLICK** H1: the tool should feel more useful. **▶ CLICK** H6: Lin and Lin found that a designed tutor helped anxious learners more than ChatGPT; we test the same interaction. **▶ CLICK** H6 again to clear.
+The faded boxes stay in the model on purpose: intention to use, self-efficacy, vocabulary recall, level fit and the moderators. They belong to RQ2 and RQ3 and are added in later studies.
 
 **▶ NEXT**
 
-### 12 · Hypotheses, variables and scales
+### 12 · Hypotheses for this prototype version (RQ1)
 
-[≈ 45 s] Each hypothesis has a prediction, its variables and a published scale: the Technology Acceptance Model for usefulness and intention, SUS for usability, a self-efficacy scale built after Bandura, the Vocabulary Knowledge Scale, and Woodrow's speaking-anxiety scale.
+[≈ 35 s] For this prototype version we test two hypotheses, both with published scales.
 
-H1 to H5 are confirmatory. H6 and H7 need more learners than a first study will have, so we will honestly report them as exploratory.
+H1: newcomers rate our tool as more useful than ChatGPT, measured with the usefulness items of the Technology Acceptance Model.
 
-Now, Part 3: the tool.
+H2: its usability is above the SUS average of 68.
+
+Everything else, learning effects, the moderators and the mechanism, is future work. Now, Part 3: the tool.
 
 **▶ NEXT**
 
@@ -287,47 +285,39 @@ These are our own experiments, not independent benchmarks. So the tool works tec
 
 ## Part 4 · Next steps
 
-### 21 · Evaluation path (FEDS)
+### 21 · Future work: how the study grows
 
 PART 4 · NEXT STEPS (≈ 3 min)
 
-[≈ 50 s] For the evaluation we follow the FEDS framework: start with cheap lab tests, then move step by step to real use.
+[≈ 60 s] Here is how the study grows. We have done the interviews and built the prototype, and it passes our own checks.
 
-Step 1, lab metrics: both tools through the same automatic checks. That is done for our tool. But our tool is tuned to these checks, so a win there is partly built in.
+The next study tests this prototype, RQ1: newcomers use our tool and ChatGPT, and we measure H1 and H2, usefulness and usability.
 
-That is why steps 2 to 4 are the independent evidence: a blind review by teachers, a study with learners, and later a field study over several weeks.
+Then each study adds hypotheses. Study 3: teachers rate the dialogues blind, which tests H5, whether our advantage in level fit is largest at A1. Study 4 runs over weeks with 70 to 100 learners: self-efficacy and vocabulary recall, whether anxious learners gain most, and whether usefulness explains the intention to use. That answers RQ2 and RQ3.
 
-**▶ NEXT**
+Study 5 brings in the new user group, children, with their own word lists and school situations.
 
-### 22 · Next steps: five studies, and how to run them
-
-[≈ 60 s] Concretely, five studies.
-
-Study 1, the qualitative interviews, is done.
-
-Study 2: two German teachers rate twenty pairs of dialogues, ours and ChatGPT's, without knowing which is which, on a 1-to-5 rubric. We report how well they agree.
-
-Study 3, intention to use: learners use both tools, compared the way Lin and Lin compared a tutor with ChatGPT, and we measure usefulness, ease of use and intention with the Technology Acceptance Model, plus usability with SUS.
-
-Study 4, self-efficacy and language barriers: self-efficacy, speaking anxiety and word knowledge, before, after and one week later.
-
-Study 5: more interviews for the children's group, then children's word lists and the same benchmark.
+The order follows the FEDS framework: from cheap, artificial tests towards real use.
 
 **▶ NEXT**
 
-### 23 · How we run the learner study (studies 3 and 4)
+### 22 · Five studies, and how to run them
 
-[≈ 50 s] This is how studies 3 and 4 run with the same learners.
+[≈ 60 s] And this is how to run each study.
 
-Week 0: consent and a pre-test. Session A: three situations with one tool. Session B: three matched situations with the other tool. Half of the learners start with ours and half with ChatGPT, so the order cannot decide the result.
+Study 1, the interviews, is done.
 
-Right after each tool: the TAM questions, SUS and self-efficacy. One week later: a word test.
+Study 2 tests this prototype, RQ1: newcomers use both tools in counterbalanced order, compared the way Lin and Lin compared a tutor with ChatGPT. We measure usefulness and ease of use with the Technology Acceptance Model, and usability with SUS.
 
-We analyse each hypothesis with a paired test and an effect size, and we follow the same ethics as Lin and Lin: informed consent and anonymised data.
+Study 3: two German teachers rate twenty dialogue pairs without knowing which tool wrote them, on a 1-to-5 rubric, and we report how well they agree.
+
+Study 4, over several weeks with 70 to 100 learners: self-efficacy, speaking anxiety as Lin and Lin measured it, word knowledge before, after and one week later, and the intention to use the tool.
+
+Study 5: interviews with parents and teachers for the children's group, then children's word lists and the same benchmark.
 
 **▶ NEXT**
 
-### 24 · Danke · Merci · Grazie
+### 23 · Danke · Merci · Grazie
 
 CLOSING (≈ 20 s)
 

@@ -458,7 +458,7 @@ function ScopeSlide({ title, author, constraints = [], from, to, example, levels
       <div className="constraints">
         {constraints.map((c, i) => (
           <motion.div key={i} className="constraint" variants={pop}>
-            <span className="c-icon">{c.icon}</span>
+            {c.icon && <span className="c-icon">{c.icon}</span>}
             <span>{c.label}</span>
           </motion.div>
         ))}
@@ -506,6 +506,22 @@ function ScopeSlide({ title, author, constraints = [], from, to, example, levels
   );
 }
 
+/** Text that appears on the next click (one Spectacle step), e.g. inside a table cell. */
+function RevealText({ children }) {
+  const { isActive, placeholder } = useSteps(1);
+  const slideActive = useIsActive();
+  const shown = isActive && slideActive;
+  return (
+    <>
+      {placeholder}
+      <motion.span className="reveal-text" initial={false}
+        animate={{ opacity: shown ? 1 : 0, x: shown ? 0 : -14 }} transition={{ duration: 0.45 }}>
+        {children}
+      </motion.span>
+    </>
+  );
+}
+
 /** Table whose rows slide in one after another. */
 function TableSlide({ title, columns = [], rows = [], note, size = 'normal' }) {
   return (
@@ -522,7 +538,14 @@ function TableSlide({ title, columns = [], rows = [], note, size = 'normal' }) {
                 key={i}
                 variants={{ hidden: { opacity: 0, x: -30 }, show: { opacity: 1, x: 0, transition: { duration: 0.4 } } }}
               >
-                {r.map((cell, j) => <td key={j}>{cell}</td>)}
+                {r.map((cell, j) => {
+                  const obj = cell && typeof cell === 'object';
+                  return (
+                    <td key={j} className={obj && cell.best ? 'best' : ''}>
+                      {obj ? (cell.reveal ? <RevealText>{cell.text}</RevealText> : cell.text) : cell}
+                    </td>
+                  );
+                })}
               </motion.tr>
             ))}
           </motion.tbody>
@@ -1240,15 +1263,15 @@ function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [],
           </defs>
           {edges.map((e, i) => (
             <motion.path key={e.id} d={e.d} fill="none" stroke={colors[e.kind] || '#94a3b8'}
-              strokeWidth={h && litEdge(e.id) ? 3.5 : 2} strokeDasharray={e.kind === 'w' || e.kind === 'bench' ? '6 5' : undefined}
+              strokeWidth={h && litEdge(e.id) ? 3.5 : 2} strokeDasharray={e.future || e.kind === 'w' || e.kind === 'bench' ? '6 5' : undefined}
               markerEnd={e.noArrow ? undefined : `url(#cm-arrow-${e.kind})`}
-              style={{ opacity: litEdge(e.id) ? 1 : 0.12, transition: 'opacity .3s' }}
+              style={{ opacity: !litEdge(e.id) ? 0.12 : e.future ? 0.35 : 1, transition: 'opacity .3s' }}
               variants={draw(0.9 + i * 0.08)} />
           ))}
         </svg>
         {nodes.map((n) => (
-          <motion.div key={n.id} className={`cm-node ${n.kind}`} variants={pop}
-            style={{ left: n.x, top: n.y, width: n.w, height: n.h, opacity: litNode(n.id) ? 1 : 0.25 }}>
+          <motion.div key={n.id} className={`cm-node ${n.kind} ${n.future ? 'future' : ''}`} variants={pop}
+            style={{ left: n.x, top: n.y, width: n.w, height: n.h, opacity: !litNode(n.id) ? 0.2 : n.future ? 0.45 : 1 }}>
             {n.tag && <span className="cm-tag">{n.tag}</span>}
             <strong>{n.heading}</strong>
             {n.sub && <span>{n.sub}</span>}
@@ -1265,6 +1288,40 @@ function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [],
         {h ? <><strong>{h.id} · {h.type}:</strong> {h.text}</> : <span className="muted">{hint}</span>}
       </motion.div>
       {note && <motion.p className="citation" variants={fadeUp}>{note}</motion.p>}
+    </Stage>
+  );
+}
+
+/** Future-work roadmap: stages left → right; each stage lists the hypotheses it adds.
+ *  status: 'done' | 'now' | 'later'. */
+function RoadmapSlide({ title, question, stages = [], growth, note }) {
+  return (
+    <Stage variants={stagger(0.18, 0.2)}>
+      <Title>{title}</Title>
+      <Question>{question}</Question>
+      <div className="roadmap">
+        {stages.map((st, i) => (
+          <motion.div key={i} className={`rm-stage ${st.status || 'later'}`} variants={pop}>
+            <span className="rm-tag">{st.tag}</span>
+            <strong className="rm-heading">{st.heading}</strong>
+            <span className="rm-text">{st.text}</span>
+            {st.adds?.length > 0 && (
+              <div className="rm-adds">
+                {st.adds.map((a) => (
+                  <span key={a.id} className="rm-h"><b>{a.id}</b> {a.text}</span>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        ))}
+      </div>
+      {growth && (
+        <motion.div className="rm-growth" style={{ originX: 0 }}
+          variants={{ hidden: { opacity: 0, scaleX: 0 }, show: { opacity: 1, scaleX: 1, transition: { duration: 0.9, delay: 1.2 } } }}>
+          {growth}
+        </motion.div>
+      )}
+      {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
     </Stage>
   );
 }
@@ -1312,4 +1369,5 @@ export const layouts = {
   video: VideoSlide,
   quadrant: QuadrantSlide,
   model: ModelSlide,
+  roadmap: RoadmapSlide,
 };
