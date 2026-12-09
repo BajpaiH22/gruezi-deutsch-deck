@@ -38,7 +38,7 @@
 //  and reveal: 'click' (the Venn diagram appears on the next click).
 //  `question:` adds the green guiding question under a title.
 //  `part: 1…4` shows the part tracker (Why · Literature & design · The tool · Next steps) top right;
-//  `phase: 1…5` shows the build-phase tracker on backup slides.
+//  `phase: 1…5` shows the build-phase tracker on appendix slides.
 //
 //  Optional on every slide:
 //    hidden: true   // keep the slide here but do not show it
@@ -55,7 +55,7 @@ export const phaseLabels = ['Understand', 'Engineer', 'Evaluate', 'Refine', 'Dep
 export const partLabels = ['Why', 'Literature & design', 'The tool', 'Next steps'];
 
 export const slides = [
-  // ═══ MAIN DECK: 19 slides in four parts (9 Dec 2026) ═══════════════
+  // ═══ MAIN DECK: 17 slides in four parts (9 Dec 2026) ═══════════════
   // Part 1 · Why · Part 2 · Literature & design · Part 3 · The tool · Part 4 · Next steps
 
   {
@@ -193,7 +193,7 @@ And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss 
         'The right words and grammar, without needing a parent who speaks German',
       ],
     },
-    note: 'Emerging: one interview so far. The same design can be reused with children’s word lists and school situations (see backup: reuse table).',
+    note: 'Emerging: one interview so far. The same design can be reused with children’s word lists and school situations (see appendix: reuse table).',
     notes: `[≈ 50 s] In one of our interviews we found a user group we had not planned for.
 A mother told us that her family moved from the French-speaking part of Switzerland to the German-speaking part. Her son is in grade 3. At school and with his friends he meets Schweizerdeutsch and Swiss Standard German. The parents do not know the language, so they cannot help him practise.
 Children like him need a digital tool that is very easy to use and that needs only a small vocabulary, because they can be in grade 1, 2 or 3.
@@ -386,7 +386,7 @@ Now, Part 3: the tool.
       'Not one big prompt: plan the target words → write → check in Python → repair only the flagged lines.',
       'Repairs at temperature 0.3, so fixes repeat; every call has a token cap (one uncapped call took 9 minutes).',
     ],
-    notes: `PART 3 · THE TOOL (≈ 6 min)
+    notes: `PART 3 · THE TOOL (≈ 5 min)
 [≈ 70 s] This is the architecture. The learner chooses a situation, a level and target words.
 Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control. So the orchestrator, pipeline.py, runs four roles: the planner decides the turns and where each target word goes; the writer writes from that plan; a deterministic checker, in Python, measures the dialogue; and the repairer fixes only the lines the checker flagged, at most three times.
 Then the output controller adds exercises and comprehension questions. Underneath: the language resources, SQLite memory for each learner's progress, and logging for evaluation.
@@ -396,22 +396,46 @@ This is a conceptual view: not every box is a separate agent in the code.
   },
 
   {
-    type: 'table',
+    type: 'benchmark',
     part: 3,
-    title: 'Prompting techniques we use',
-    size: 'small',
-    columns: ['Technique', 'Purpose'],
-    rows: [
-      ['Role prompting', 'Tells the model what role it plays'],
-      ['CEFR descriptions', 'Gives the model clear language-level requirements'],
-      ['Few-shot prompting', 'Provides an example dialogue to guide output'],
-      ['Prompt chaining', 'Splits planning, writing and repairing into separate tasks'],
-      ['Structured JSON', 'Makes output easier for Python to process'],
-      ['Target word placement', 'Tells the planner where the words should occur'],
-      ['Automated feedback', 'Sends failures back to the model for correction'],
+    title: 'Prompting techniques and model choice',
+    list: {
+      heading: 'Prompting techniques',
+      items: [
+        { name: 'Role prompting', text: 'tells the model what role it plays' },
+        { name: 'CEFR descriptions', text: 'clear level requirements in the prompt' },
+        { name: 'Few-shot', text: 'one checked example dialogue per level' },
+        { name: 'Prompt chaining', text: 'plan, write and repair as separate calls' },
+        { name: 'Structured JSON', text: 'Python can read every output' },
+        { name: 'Target-word placement', text: 'the planner decides where each word goes' },
+        { name: 'Automated feedback', text: 'failed checks go back to the model' },
+      ],
+    },
+    chartLabel: 'Which model? Passed after the loop · 36 dialogues each',
+    unit: '%',
+    data: [
+      { label: 'DeepSeek V4.1 Flash', value: 100, highlight: true },
+      { label: 'Llama 8B', value: 78 },
+      { label: 'Llama 8B, best of 3', value: 78 },
+      { label: 'GPT-4o-mini', value: 78 },
     ],
-    notes: `[≈ 40 s] These are the prompting techniques we use: role prompting; CEFR descriptions spelled out in the prompt; one checked example dialogue per level as a few-shot example; prompt chaining; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback that sends failures back to the model.
-The three that mattered most for quality were chaining, placement and feedback.
+    // { text, best: true } shows a value in bold green
+    columns: ['', 'DeepSeek', 'Llama 8B', 'Llama, best of 3', 'GPT-4o-mini'],
+    rows: [
+      ['First draft passed', '47%', '33%', '28%', '19%'],
+      ['Words above the level', { text: '0.7%', best: true }, '1.9%', '2.1%', '2.0%'],
+      ['Seconds per dialogue', '73', { text: '6', best: true }, '13', '19'],
+      ['Cost per dialogue (USD)', '0.0095', { text: '0.0003', best: true }, '0.0010', '0.0012'],
+    ],
+    note: "DeepSeek's planner placed all target words in 36/36 dialogues (GPT-4o-mini: 4/36). Our own experiments.",
+    facts: [
+      'Reasoning off since 24 Nov: 63.5 → 8.7 s and USD 0.0095 → 0.0010 per dialogue; 114–115 of 120 pass.',
+    ],
+    notes: `[≈ 75 s] Two engineering choices make the dialogues good: how we prompt, and which model writes.
+On the left, our prompting techniques: role prompting; the CEFR level described in the prompt; one checked example dialogue per level; prompt chaining, so planning, writing and repairing are separate calls; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback, which sends failed checks back to the model. Chaining, placement and feedback mattered most.
+On the right, the model. We ran 36 dialogues per model through the same loop. DeepSeek passed all 36, with the fewest words above the level. Llama is the fastest and cheapest but passed 78 percent, and taking the best of three drafts did not help.
+Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
+These are our own experiments, not independent benchmarks.
 ▶ NEXT`,
   },
 
@@ -463,58 +487,8 @@ For every run we also log the pass rate, the repair loops, the time and the cost
     notes: `[≈ 60 s] Everything we tuned is one line in config.py, and every setting was tested on the same inputs before we kept it.
 The model: DeepSeek, because 36 of 36 dialogues passed. Reasoning switched off: from 63.5 to 8.7 seconds, at a tenth of the cost. One provider ignored that setting, so we skip it.
 Temperature 0.7 for writing, so dialogues vary, and 0.3 for repairs, so fixes are repeatable. Token caps and a timeout stop runaway calls. At most three repair loops, with a safety net. The thresholds come from the coverage research, and the length targets per level exist because one limit for all levels failed at B1.
-The evidence for each change is in the backup slides.
-▶ NEXT`,
-  },
-
-  {
-    type: 'video',
-    part: 3,
-    title: 'Demo: registering at the Gemeinde, A1 and A2',
-    src: '/demo.mp4',
-    placeholder: 'Demo video (60–90 s) goes here. Save it as react-deck/public/demo.mp4: choose situation and level → dialogue with Swiss words → one exercise → vocabulary review.',
-    caption: 'Screen recording of the prototype (43 s).',
-    notes: `[≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
-(0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words: anmelden, Formular, ausfüllen, Adresse, unterschreiben. Then: generate.
-(5–12 s) Instead of a spinner, the learner sees each step: plan, write, check. The checker finds problems and the repairer rewrites the flagged lines. Done in about 14 seconds.
-(12–18 s) The metrics report: 0 percent words above the level, readability 86, 72 words, no grammar errors.
-(18–28 s) Then the exercises: sentence order and comprehension questions.
-(28–43 s) And the same situation at A2, with new target words like Ausweis, Kopie and Familienstand: a longer dialogue with longer sentences.
-▶ NEXT`,
-  },
-
-  {
-    type: 'benchmark',
-    part: 3,
-    title: 'Which model? 36 dialogues each',
-    question: 'Results for 36 dialogues per model using the full loop',
-    chartLabel: 'Passed after the loop',
-    unit: '%',
-    data: [
-      { label: 'DeepSeek V4.1 Flash', value: 100, highlight: true },
-      { label: 'Llama 8B', value: 78 },
-      { label: 'Llama 8B, best of 3', value: 78 },
-      { label: 'GPT-4o-mini', value: 78 },
-    ],
-    // { text, best: true } shows a value in bold green
-    columns: ['', 'DeepSeek V4.1 Flash', 'Llama 8B', 'Llama 8B, best of 3 drafts', 'GPT-4o-mini'],
-    rows: [
-      ['First draft passed', '47%', '33%', '28%', '19%'],
-      ['Passed after the loop', { text: '100%', best: true }, '78%', '78%', '78%'],
-      ['Words above the level (after loop)', { text: '0.7%', best: true }, '1.9%', '2.1%', '2.0%'],
-      ['Words (aim: about 80)', { text: '87', best: true }, '135', '142', '109'],
-      ['Target words used 5+ times', { text: '0.28', best: true }, '0.5', '0.94', '0.44'],
-      ['Seconds per dialogue', '73', { text: '6', best: true }, '13', '19'],
-      ['Cost per dialogue (USD)', '0.0095', { text: '0.0003', best: true }, '0.0010', '0.0012'],
-    ],
-    note: "DeepSeek's planner placed all target words correctly in 36/36 dialogues (GPT-4o-mini: 4/36). Reported experimental results, not independently validated benchmarks.",
-    facts: [
-      'Since then (24 Nov): reasoning switched off → median 63.5 s → 8.7 s, USD 0.0095 → 0.0010 per dialogue; 114–115 of 120 still pass.',
-    ],
-    notes: `[≈ 45 s] Which model should write the dialogues? We ran 36 dialogues per model through the same loop.
-DeepSeek passed all 36, with the fewest words above the level and closest to the target length. Llama is the fastest and cheapest, but passed 78 percent, and taking the best of three drafts did not help.
-Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
-These are our own experiments, not independent benchmarks. So the tool works technically. But does it help learners? That is Part 4.
+The evidence for each change is in the appendix.
+So the tool works technically. But does it help learners? That is Part 4.
 ▶ NEXT`,
   },
 
@@ -589,11 +563,82 @@ Study 5: interviews with parents and teachers for the children's group, then chi
 To sum up: we built a tool for a gap we lived ourselves. It works technically, and we know exactly how to test whether it helps learners.
 Leaving your country and your family is brave enough; we want to make arriving a little easier.
 Danke, merci, grazie. We look forward to your questions.
-(For Q&A: the backup slides come after this one. Option+O opens the overview to jump to any slide.)`,
+(For Q&A: the appendix comes after this slide; the demo video is Appendix 1. Option+O opens the overview to jump to any slide.)`,
   },
 
-  // ═══ BACKUP: shown after the end slide, numbered "Backup n" (for Q&A) ═══
+  // ═══ APPENDIX (`backup: true`): shown after the end slide, numbered "Appendix n" (for Q&A) ═══
   // Remove `backup: true` from a slide and move it up to put it back in the main deck.
+
+  {
+    type: 'video',
+    backup: true,
+    title: 'Demo: registering at the Gemeinde, A1 and A2',
+    src: '/demo.mp4',
+    placeholder: 'Demo video (60–90 s) goes here. Save it as react-deck/public/demo.mp4: choose situation and level → dialogue with Swiss words → one exercise → vocabulary review.',
+    caption: 'Screen recording of the prototype (43 s).',
+    notes: `[≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
+(0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words: anmelden, Formular, ausfüllen, Adresse, unterschreiben. Then: generate.
+(5–12 s) Instead of a spinner, the learner sees each step: plan, write, check. The checker finds problems and the repairer rewrites the flagged lines. Done in about 14 seconds.
+(12–18 s) The metrics report: 0 percent words above the level, readability 86, 72 words, no grammar errors.
+(18–28 s) Then the exercises: sentence order and comprehension questions.
+(28–43 s) And the same situation at A2, with new target words like Ausweis, Kopie and Familienstand: a longer dialogue with longer sentences.
+▶ NEXT`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    title: 'Prompting techniques we use',
+    size: 'small',
+    columns: ['Technique', 'Purpose'],
+    rows: [
+      ['Role prompting', 'Tells the model what role it plays'],
+      ['CEFR descriptions', 'Gives the model clear language-level requirements'],
+      ['Few-shot prompting', 'Provides an example dialogue to guide output'],
+      ['Prompt chaining', 'Splits planning, writing and repairing into separate tasks'],
+      ['Structured JSON', 'Makes output easier for Python to process'],
+      ['Target word placement', 'Tells the planner where the words should occur'],
+      ['Automated feedback', 'Sends failures back to the model for correction'],
+    ],
+    notes: `[≈ 40 s] These are the prompting techniques we use: role prompting; CEFR descriptions spelled out in the prompt; one checked example dialogue per level as a few-shot example; prompt chaining; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback that sends failures back to the model.
+The three that mattered most for quality were chaining, placement and feedback.
+▶ NEXT`,
+  },
+
+  {
+    type: 'benchmark',
+    backup: true,
+    title: 'Which model? 36 dialogues each',
+    question: 'Results for 36 dialogues per model using the full loop',
+    chartLabel: 'Passed after the loop',
+    unit: '%',
+    data: [
+      { label: 'DeepSeek V4.1 Flash', value: 100, highlight: true },
+      { label: 'Llama 8B', value: 78 },
+      { label: 'Llama 8B, best of 3', value: 78 },
+      { label: 'GPT-4o-mini', value: 78 },
+    ],
+    // { text, best: true } shows a value in bold green
+    columns: ['', 'DeepSeek V4.1 Flash', 'Llama 8B', 'Llama 8B, best of 3 drafts', 'GPT-4o-mini'],
+    rows: [
+      ['First draft passed', '47%', '33%', '28%', '19%'],
+      ['Passed after the loop', { text: '100%', best: true }, '78%', '78%', '78%'],
+      ['Words above the level (after loop)', { text: '0.7%', best: true }, '1.9%', '2.1%', '2.0%'],
+      ['Words (aim: about 80)', { text: '87', best: true }, '135', '142', '109'],
+      ['Target words used 5+ times', { text: '0.28', best: true }, '0.5', '0.94', '0.44'],
+      ['Seconds per dialogue', '73', { text: '6', best: true }, '13', '19'],
+      ['Cost per dialogue (USD)', '0.0095', { text: '0.0003', best: true }, '0.0010', '0.0012'],
+    ],
+    note: "DeepSeek's planner placed all target words correctly in 36/36 dialogues (GPT-4o-mini: 4/36). Reported experimental results, not independently validated benchmarks.",
+    facts: [
+      'Since then (24 Nov): reasoning switched off → median 63.5 s → 8.7 s, USD 0.0095 → 0.0010 per dialogue; 114–115 of 120 still pass.',
+    ],
+    notes: `[≈ 45 s] Which model should write the dialogues? We ran 36 dialogues per model through the same loop.
+DeepSeek passed all 36, with the fewest words above the level and closest to the target length. Llama is the fastest and cheapest, but passed 78 percent, and taking the best of three drafts did not help.
+Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
+These are our own experiments, not independent benchmarks. So the tool works technically. But does it help learners? That is Part 4.
+▶ NEXT`,
+  },
 
   {
     type: 'split',

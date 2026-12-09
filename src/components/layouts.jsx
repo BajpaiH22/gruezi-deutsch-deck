@@ -832,13 +832,22 @@ function StepsSlide({ title, question, input, group, steps = [], output, loop, n
 }
 
 /** Bar chart on the left, numbers table on the right. */
-function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], columns = [], rows = [], note, facts = [] }) {
+function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], columns = [], rows = [], note, facts = [], list }) {
   const max = Math.max(...data.map((d) => d.value), 1);
   return (
     <Stage>
       <Title>{title}</Title>
       <Question>{question}</Question>
-      <div className="bench">
+      <div className={`bench ${list ? 'with-list' : ''}`}>
+        {list && (
+          <motion.div className="bench-list" variants={fadeUp}>
+            <p className="bench-chart-label">{list.heading}</p>
+            {list.items.map((it, n) => (
+              <div key={n} className="bench-list-item"><strong>{it.name}</strong><span>{it.text}</span></div>
+            ))}
+          </motion.div>
+        )}
+        <div className="bench-right">
         <div className="bench-left">
         {chartLabel && <motion.p className="bench-chart-label" variants={fadeUp}>{chartLabel}</motion.p>}
         <div className="bench-chart">
@@ -873,6 +882,7 @@ function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], col
             ))}</tbody>
           </table>
         </motion.div>
+        </div>
       </div>
       {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
       {facts.length > 0 && (

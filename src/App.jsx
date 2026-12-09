@@ -29,7 +29,7 @@ export default function App() {
             {part && <PhaseTracker phase={part} labels={partLabels} />}
             {!part && phase && <PhaseTracker phase={phase} labels={phaseLabels} />}
             <div className="page-number">
-              {isBackup ? `Backup ${i - main.length + 1} / ${backup.length}` : `${i + 1} / ${main.length}`}
+              {isBackup ? `Appendix ${i - main.length + 1} / ${backup.length}` : `${i + 1} / ${main.length}`}
             </div>
             {notes && (
               <Notes>

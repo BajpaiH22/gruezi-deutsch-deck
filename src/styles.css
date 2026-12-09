@@ -479,3 +479,15 @@ body { margin: 0; background: #0f172a; }
 .cm-hrow .cm-scale { color: #94a3b8; }
 .cm-hrow .cm-type { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; }
 .cm-hrow.on { border-color: var(--highlight); box-shadow: 0 0 0 3px rgba(20,184,166,.25); }
+
+/* benchmark with a list column (prompting techniques + model choice) */
+.bench-right { display: contents; }
+.bench.with-list { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 2rem; align-items: start; }
+.bench.with-list .bench-right { display: flex; flex-direction: column; gap: .8rem; }
+.bench.with-list .bench-left .bench-chart { height: 210px; }
+.bench.with-list .bench-table { align-self: stretch; }
+.bench.with-list .bench-table .deck-table { font-size: 13px; }
+.bench-list { display: flex; flex-direction: column; gap: .4rem; }
+.bench-list-item { display: flex; flex-direction: column; background: var(--panel); border-left: 4px solid var(--highlight); border-radius: 8px; padding: .35em .7em; }
+.bench-list-item strong { font-size: 17px; color: #e2e8f0; }
+.bench-list-item span { font-size: 14px; color: #94a3b8; }

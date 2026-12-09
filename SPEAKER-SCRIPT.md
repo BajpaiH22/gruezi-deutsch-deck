@@ -1,13 +1,13 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-19 slides · about 2319 words · about 18 minutes at a calm pace.
+17 slides · about 2198 words · about 17 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
 1. **Audience window:** open https://bajpaih22.github.io/gruezi-deutsch-deck/ on the projector screen and make it full screen (the icon bottom left, or Ctrl+Cmd+F on a Mac).
 2. **Presenter window:** in the same browser, open https://bajpaih22.github.io/gruezi-deutsch-deck/?presenterMode=true on your laptop. It shows the notes, a timer, the current and the next slide. Both windows stay in sync.
-3. Use the presenter window to move: → or Space for next, ← for back. Option+O shows an overview of all slides (also the backup slides after the end).
+3. Use the presenter window to move: → or Space for next, ← for back. Option+O shows an overview of all slides (also the appendix after the end; the demo video is Appendix 1).
 4. One screen only: press Option+P (Alt+P on Windows) to switch between the slide and the presenter view.
 5. On a Mac, set the projector to **extended display** (System Settings → Displays), not mirroring, so the notes stay on your laptop.
 
@@ -168,7 +168,7 @@ Now, Part 3: the tool.
 
 ### 11 · Architecture: one job, four steps
 
-PART 3 · THE TOOL (≈ 6 min)
+PART 3 · THE TOOL (≈ 5 min)
 
 [≈ 70 s] This is the architecture. The learner chooses a situation, a level and target words.
 
@@ -182,11 +182,17 @@ This is a conceptual view: not every box is a separate agent in the code.
 
 **▶ NEXT**
 
-### 12 · Prompting techniques we use
+### 12 · Prompting techniques and model choice
 
-[≈ 40 s] These are the prompting techniques we use: role prompting; CEFR descriptions spelled out in the prompt; one checked example dialogue per level as a few-shot example; prompt chaining; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback that sends failures back to the model.
+[≈ 75 s] Two engineering choices make the dialogues good: how we prompt, and which model writes.
 
-The three that mattered most for quality were chaining, placement and feedback.
+On the left, our prompting techniques: role prompting; the CEFR level described in the prompt; one checked example dialogue per level; prompt chaining, so planning, writing and repairing are separate calls; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback, which sends failed checks back to the model. Chaining, placement and feedback mattered most.
+
+On the right, the model. We ran 36 dialogues per model through the same loop. DeepSeek passed all 36, with the fewest words above the level. Llama is the fastest and cheapest but passed 78 percent, and taking the best of three drafts did not help.
+
+Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
+
+These are our own experiments, not independent benchmarks.
 
 **▶ NEXT**
 
@@ -210,35 +216,9 @@ The model: DeepSeek, because 36 of 36 dialogues passed. Reasoning switched off: 
 
 Temperature 0.7 for writing, so dialogues vary, and 0.3 for repairs, so fixes are repeatable. Token caps and a timeout stop runaway calls. At most three repair loops, with a safety net. The thresholds come from the coverage research, and the length targets per level exist because one limit for all levels failed at B1.
 
-The evidence for each change is in the backup slides.
+The evidence for each change is in the appendix.
 
-**▶ NEXT**
-
-### 15 · Demo: registering at the Gemeinde, A1 and A2
-
-[≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
-
-(0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words: anmelden, Formular, ausfüllen, Adresse, unterschreiben. Then: generate.
-
-(5–12 s) Instead of a spinner, the learner sees each step: plan, write, check. The checker finds problems and the repairer rewrites the flagged lines. Done in about 14 seconds.
-
-(12–18 s) The metrics report: 0 percent words above the level, readability 86, 72 words, no grammar errors.
-
-(18–28 s) Then the exercises: sentence order and comprehension questions.
-
-(28–43 s) And the same situation at A2, with new target words like Ausweis, Kopie and Familienstand: a longer dialogue with longer sentences.
-
-**▶ NEXT**
-
-### 16 · Which model? 36 dialogues each
-
-[≈ 45 s] Which model should write the dialogues? We ran 36 dialogues per model through the same loop.
-
-DeepSeek passed all 36, with the fewest words above the level and closest to the target length. Llama is the fastest and cheapest, but passed 78 percent, and taking the best of three drafts did not help.
-
-Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
-
-These are our own experiments, not independent benchmarks. So the tool works technically. But does it help learners? That is Part 4.
+So the tool works technically. But does it help learners? That is Part 4.
 
 **▶ NEXT**
 
@@ -247,7 +227,7 @@ These are our own experiments, not independent benchmarks. So the tool works tec
 
 ## Part 4 · Next steps
 
-### 17 · Future work: how the study grows
+### 15 · Future work: how the study grows
 
 PART 4 · NEXT STEPS (≈ 3 min)
 
@@ -263,7 +243,7 @@ The order follows the FEDS framework: from cheap, artificial tests towards real 
 
 **▶ NEXT**
 
-### 18 · Five studies, and how to run them
+### 16 · Five studies, and how to run them
 
 [≈ 60 s] And this is how to run each study.
 
@@ -279,7 +259,7 @@ Study 5: interviews with parents and teachers for the children's group, then chi
 
 **▶ NEXT**
 
-### 19 · Danke · Merci · Grazie
+### 17 · Danke · Merci · Grazie
 
 CLOSING (≈ 20 s)
 
@@ -289,5 +269,5 @@ Leaving your country and your family is brave enough; we want to make arriving a
 
 Danke, merci, grazie. We look forward to your questions.
 
-(For Q&A: the backup slides come after this one. Option+O opens the overview to jump to any slide.)
+(For Q&A: the appendix comes after this slide; the demo video is Appendix 1. Option+O opens the overview to jump to any slide.)
 
