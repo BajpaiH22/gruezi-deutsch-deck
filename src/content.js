@@ -82,19 +82,19 @@ We will go through four parts: why we built it, the literature and our research 
     cards: [
       {
         heading: 'Where it came from',
-        text: 'We are newcomers: we came to study and work, and the Hochdeutsch around us differed from our courses.',
+        text: 'We are newcomers: we assumed Swiss Hochdeutsch was the same as German Hochdeutsch —some of us even took classes at German institutes.',
       },
       {
         heading: 'Why we chose it',
-        text: 'Other newcomers said the same. Courses and ChatGPT teach German-German.',
+        text: 'Other newcomers said the same. ChatGPT taught often German-Hochdeutsch.',
       },
       {
         heading: 'Why we kept going',
         text: 'The need was confirmed, an A1–B1 prototype fits one semester, and a second user group appeared.',
       },
     ],
-    footnote: 'Interviews in the appendix. A1–B1 is the range of the Swiss fide tests for migrants.',
-    notes: `PART 1 · WHY (≈ 5 min)
+    footnote: 'Interviews in the appendix.',
+    notes: `PART 1 · Need (≈ 5 min)
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
 And we noticed something: the Hochdeutsch at the station, at the Gemeinde or at the doctor's is not exactly the Hochdeutsch of our courses.
 Why did we choose this idea? We asked other newcomers: more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews. They told us the same thing, and the tools they use, courses, textbooks and ChatGPT, all teach German as it is spoken in Germany.
@@ -146,16 +146,16 @@ On the left, Hochdeutsch: the standard German of courses and textbooks, for exam
     title: 'Scope',
     author: 'Herbert Simon: we decide within limits of time, information and brainpower',
     constraints: [
-      { icon: '⏱', label: 'Limited time (one semester)' },
-      { icon: '📚', label: 'Limited information (user interviews, course & AI knowldege)' },
-      { icon: '🧠', label: 'Limited brainpower (4 people)' },
+      {label: 'Time = one semester' },
+      {label: "Information = user interviews, course & AI knowldege' },
+      {label: 'Brainpower = 4 people' },
     ],
     from: 'Schweizerdeutsch',
     to: 'Swiss Hochdeutsch',
     example: {
       from: '„Wo isch de Perron 3?“',
       to: '„Wo ist der Perron 3?“',
-      note: 'We keep the Swiss words (Perron) but not the dialect. Dialects differ by region and have no standard spelling.',
+      note: 'We keep the Swiss words (Perron) but not the dialect. Dialects differ by region and is out of scope for this prototype.',
     },
     levels: {
       label: 'Levels in the app:',
@@ -230,7 +230,7 @@ That brings us to Part 2: what already exists.
     type: 'table',
     part: 2,
     size: 'small',
-    title: 'What exists, and what is missing for Lena',
+    title: 'What exists, and what is missing',
     columns: ['Existing approach', 'What it does well', 'What is missing'],
     rows: [
       ['ChatGPT and other general AI', 'Fluent answers on any topic', 'No reliable level control; German-German words; nothing checks the output'],
@@ -255,7 +255,7 @@ Nobody we found generates level-checked practice dialogues in Swiss Standard Ger
     type: 'table',
     part: 2,
     size: 'small',
-    title: 'Literature behind the design',
+    title: 'Literature',
     columns: ['Finding', 'Source', 'What it means in our tool'],
     rows: [
       ['Learners need about 95% known words to understand a text', 'Laufer (1989); Hu & Nation (2000)', '≤ 5% words above the level (≤ 3% at A1)'],
@@ -268,7 +268,7 @@ Nobody we found generates level-checked practice dialogues in Swiss Standard Ger
       ['German is pluricentric: Swiss Standard German is a standard of its own', 'Ammon et al. (2016), Variantenwörterbuch', 'Helvetism list; ss instead of ß'],
       ['Designed AI tutors help weaker learners more than open GenAI', 'Lin & Lin (2026)', 'A tool built around the learner, not an open chat'],
     ],
-    note: 'Check volume and page numbers before citing in the report.',
+   
     notes: `[≈ 60 s] Every design decision rests on research. Three examples.
 First: learners need about 95 percent known words to understand a text. So at most 5 percent of the words may be above the learner's level, and at A1 we are stricter, 3 percent.
 Second: new words need repeated encounters. So every target word appears at least twice, and the app schedules spaced reviews.
