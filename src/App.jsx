@@ -1,5 +1,5 @@
 import { Deck, Slide, Notes, DefaultTemplate, fadeTransition } from 'spectacle';
-import { slides, deckTitle, phaseLabels } from './content.js';
+import { slides, deckTitle, phaseLabels, partLabels } from './content.js';
 import { layouts, PhaseTracker } from './components/layouts.jsx';
 import { theme } from './theme.js';
 
@@ -17,7 +17,7 @@ export default function App() {
       transition={fadeTransition}
     >
       {shown.map((s, i) => {
-        const { type, notes, background, phase, hidden, backup: isBackup, ...props } = s;
+        const { type, notes, background, phase, part, hidden, backup: isBackup, ...props } = s;
         const Layout = layouts[type];
         return (
           <Slide key={i} backgroundColor={background || 'tertiary'}>
@@ -26,7 +26,8 @@ export default function App() {
             ) : (
               <p className="error">Unknown slide type: “{type}”</p>
             )}
-            {phase && <PhaseTracker phase={phase} labels={phaseLabels} />}
+            {part && <PhaseTracker phase={part} labels={partLabels} />}
+            {!part && phase && <PhaseTracker phase={phase} labels={phaseLabels} />}
             <div className="page-number">
               {isBackup ? `Backup ${i - main.length + 1} / ${backup.length}` : `${i + 1} / ${main.length}`}
             </div>
