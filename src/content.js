@@ -63,7 +63,11 @@ export const slides = [
     kicker: 'DPE project · Grüezi Deutsch',
     title: 'Grüezi Deutsch',
     subtitle: 'Helping newcomers practise the German Switzerland actually speaks',
-    notes: 'Our goal: help newcomers integrate in Switzerland better and faster.',
+    notes: `OPENING (≈ 30 s)
+Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app that helps newcomers practise the German that Switzerland actually speaks.
+Our big goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
+We will go through four parts: why we built it, the literature and our research design, the tool itself, and what comes next.
+▶ NEXT`,
   },
 
   {
@@ -90,10 +94,12 @@ export const slides = [
       },
     ],
     footnote: 'Interviews in the appendix. A1–B1 is the range of the Swiss fide tests for migrants.',
-    notes: `Why did we have this idea? Because we are the users. We are a group of newcomers who came to Switzerland to study and work, and we started learning German. While learning, we noticed that the Hochdeutsch around us, at the station, at the Gemeinde, at the doctor's, is not exactly the Hochdeutsch of our courses: Velo instead of Fahrrad, Perron instead of Bahnsteig, no ß.
-Why did we choose it? We asked other newcomers: more than 50 informal conversations, more than 10 group discussions and 6 recorded interviews. They told us the same, and the tools they use, courses and ChatGPT, teach German-German.
-Why did we continue? The interviews confirmed the need; a first prototype for the levels A1 to B1 was feasible in one semester; and one interview showed us a second user group, which we present in a moment.
-Why A1 to B1: the Swiss fide language tests for migrants cover A1 to B1, and naturalisation usually requires about B1 spoken and A2 written, although cantons differ.`,
+    notes: `PART 1 · WHY (≈ 5 min)
+[≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
+And we noticed something: the Hochdeutsch at the station, at the Gemeinde or at the doctor's is not exactly the Hochdeutsch of our courses.
+Why did we choose this idea? We asked other newcomers: more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews. They told us the same thing, and the tools they use, courses, textbooks and ChatGPT, all teach German as it is spoken in Germany.
+Why did we keep going? The interviews confirmed the need, a first prototype for the levels A1 to B1 fits into one semester, and one interview showed us a second user group. I will come back to that in a moment.
+▶ NEXT`,
   },
 
   {
@@ -126,11 +132,12 @@ Why A1 to B1: the Swiss fide language tests for migrants cover A1 to B1, and nat
       examples: ['„Der Zug fährt ab Perron 3.“', '„Mein Velo ist weg.“', 'Strasse (ss, never ß)', '„Grüezi“'],
     },
     caption: 'Click a circle or the overlap to see examples. Grüezi Deutsch works in the overlap.',
-    notes:
-      'CH stands for Confoederatio Helvetica, the Latin name of the Swiss Confederation. ' +
-      'From Helvetica comes “Helvetism”: a word or usage that is typically Swiss, like Velo or Perron. ' +
-      'Left: Hochdeutsch, the standard language. Right: Helvetisms, Swiss-specific features, many from French. ' +
-      'The overlap is Swiss High German: standard German with Swiss vocabulary and conventions. That is what newcomers actually meet.',
+    notes: `[≈ 60 s] Let me show you the difference. Why is Switzerland "CH"? It stands for Confoederatio Helvetica, the Latin name of the country. From Helvetica comes the word Helvetism: a word or usage that is typical of Switzerland.
+▶ NEXT (the diagram appears)
+On the left, Hochdeutsch: the standard German of courses and textbooks, for example Fahrrad or Bahnsteig.
+▶ CLICK the right circle: Helvetisms, Swiss words like Velo, Perron or Billett. Many came from French.
+▶ CLICK the overlap: Swiss Standard German. Standard grammar, but Swiss words, Swiss conventions, and never an ß. This overlap is what newcomers actually meet every day, and this is where our app works.
+▶ NEXT`,
   },
 
   {
@@ -158,10 +165,11 @@ Why A1 to B1: the Swiss fide language tests for migrants cover A1 to B1, and nat
         { code: 'B1', name: 'Intermediate' },
       ],
     },
-    notes:
-      'Following Herbert Simon’s bounded rationality, we cannot solve everything with our limited time, information and brainpower. ' +
-      'So we narrowed the scope from Swiss German dialect to Swiss High German. Click the phrase to replay the change. ' +
-      'The app covers the CEFR levels A1, A2 and B1.',
+    notes: `[≈ 45 s] We could not do everything, so we set limits on purpose. Herbert Simon calls this bounded rationality: we decide within limits of time, information and brainpower. For us: one semester, interviews plus course knowledge, and four people.
+(The phrase changes by itself; click it to replay.)
+So we did not choose Schweizerdeutsch, the dialect. It differs from region to region and has no standard spelling. We chose Swiss Standard German: "Wo isch de Perron 3?" becomes "Wo ist der Perron 3?". We keep the Swiss word Perron, but not the dialect.
+And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss fide language tests for migrants.
+▶ NEXT`,
   },
 
   {
@@ -186,10 +194,11 @@ Why A1 to B1: the Swiss fide language tests for migrants cover A1 to B1, and nat
       ],
     },
     note: 'Emerging: one interview so far. The same design can be reused with children’s word lists and school situations (see backup: reuse table).',
-    notes: `In one of our interviews we found a user group we had not planned for.
-A mother told us the family moved from the French-speaking part of Switzerland to the German-speaking part. Her son is in grade 3 and learns German at school. Children around him speak Schweizerdeutsch, and the parents do not know the language, so they cannot help him practise.
-Children like him need a digital tool that is very easy to use and does not need a big vocabulary, because they can be in grade 1, 2 or 3.
-It is one interview, so we call it an emerging finding. But it shows that the same design, with children's word lists and school situations, could serve a second group.`,
+    notes: `[≈ 50 s] In one of our interviews we found a user group we had not planned for.
+A mother told us that her family moved from the French-speaking part of Switzerland to the German-speaking part. Her son is in grade 3. At school and with his friends he meets Schweizerdeutsch and Swiss Standard German. The parents do not know the language, so they cannot help him practise.
+Children like him need a digital tool that is very easy to use and that needs only a small vocabulary, because they can be in grade 1, 2 or 3.
+It is one interview, so we call it an emerging finding, not a result. But the same design, with children's word lists and school situations, could serve this second group.
+▶ NEXT`,
   },
 
   {
@@ -209,10 +218,12 @@ It is one interview, so we call it an emerging finding. But it shows that the sa
     statement: 'Both groups are small, and no tool we found serves either of them. We carry known techniques (prompt chains, CEFR word lists, spaced repetition) with deterministic checks and targeted repair into these new problems.',
     insight: 'The strength is not just multiple agents: it is LLM generation, deterministic checks, targeted repair and Swiss language resources working together.',
     citation: 'Gregor, S., & Hevner, A. R. (2013). Positioning and presenting design science research for maximum impact. MIS Quarterly, 37(2), 337–355.',
-    notes: `Why is this innovative? Gregor and Hevner sort design research into four boxes, by whether the problem and the solution are known or new.
-Our techniques are known: prompt chains, CEFR word lists, spaced repetition. The problems are new: level-checked practice in Swiss Standard German for newcomers, and, as the interview showed, for children who move from the French- or Italian-speaking part.
-Yes, these are small groups. But carrying a known solution into a problem nobody has served is exactly what Gregor and Hevner call exaptation, and it is a recognised research contribution.
-Our key insight: it is not the number of agents that makes it work, but LLM generation, deterministic checks, targeted repair and Swiss language resources together.`,
+    notes: `[≈ 60 s] So why is this innovative? Gregor and Hevner sort design research into four boxes, by whether the problem is known or new, and whether the solution is known or new.
+Our techniques are known: prompt chains, CEFR word lists, spaced repetition. Our problems are new: level-checked practice in Swiss Standard German for newcomers, and for children who move between language regions.
+That box, bottom right, is called exaptation: carrying a known solution into a new problem. Yes, both groups are small. But no tool we found serves either of them, and exaptation is a recognised research contribution.
+And our key insight: it is not the number of agents that makes it work. It is LLM generation, deterministic checks, targeted repair and Swiss language resources working together.
+That brings us to Part 2: what already exists.
+▶ NEXT`,
   },
 
   {
@@ -230,12 +241,14 @@ Our key insight: it is not the number of agents that makes it work, but LLM gene
       ['Grüezi Deutsch', 'Level-checked dialogues in Swiss Standard German', '→ the gap we fill'],
     ],
     note: 'To our knowledge, from a first literature search, not yet a systematic review. CEFR prompting alone does not hold the level (Malik et al., 2024).',
-    notes: `Before building, we asked what already exists.
-ChatGPT is fluent but gives German-German words and does not keep a level reliably; research shows that just asking for a CEFR level is not enough.
-Courses teach a structured progression, but the Swiss variety is rarely in the textbooks.
-fide is the official Swiss framework for migrants, with everyday scenarios from A1 to B1, but it is a framework and a test, not a practice tool.
-EduBot (SIGDIAL 2024) builds a chat partner from a textbook, for English, without automatic checks. Lin and Lin (2026) showed that a designed tutor beats plain ChatGPT, also for English.
-Nobody we found generates level-checked practice dialogues in Swiss Standard German. That is our gap.`,
+    notes: `PART 2 · LITERATURE & RESEARCH DESIGN (≈ 5 min)
+[≈ 50 s] Before building, we looked at what exists.
+ChatGPT is fluent, but it gives German-German words, and research shows that simply asking it for a CEFR level does not keep the level.
+Courses and textbooks teach a clean progression, but the Swiss variety is rarely in them.
+fide, the Swiss framework for migrants, has exactly the right everyday scenarios from A1 to B1, but it is a framework and a test, not a practice tool.
+EduBot, presented at SIGDIAL 2024, builds a chat partner from a textbook, but in English and without automatic checks. And Lin and Lin showed in 2026 that a designed tutor beats plain ChatGPT, also in English.
+Nobody we found generates level-checked practice dialogues in Swiss Standard German. That is our gap.
+▶ NEXT`,
   },
 
   {
@@ -256,10 +269,12 @@ Nobody we found generates level-checked practice dialogues in Swiss Standard Ger
       ['Designed AI tutors help weaker learners more than open GenAI', 'Lin & Lin (2026)', 'A tool built around the learner, not an open chat'],
     ],
     note: 'Check volume and page numbers before citing in the report.',
-    notes: `Each design decision rests on a finding from the literature.
-The 5% limit comes from reading research: learners need about 95% known words to understand a text. Repeating each target word follows Webb; the spaced review follows the distributed-practice research.
-On the AI side, Malik and colleagues showed that just asking an LLM for a CEFR level does not keep it there, and Huang and colleagues that LLMs struggle to fix their own mistakes without outside feedback. That is why we check with Python and tell the repairer exactly what is wrong.
-And the Variantenwörterbuch documents Swiss Standard German as a standard variety of its own, which justifies treating it separately.`,
+    notes: `[≈ 60 s] Every design decision rests on research. Three examples.
+First: learners need about 95 percent known words to understand a text. So at most 5 percent of the words may be above the learner's level, and at A1 we are stricter, 3 percent.
+Second: new words need repeated encounters. So every target word appears at least twice, and the app schedules spaced reviews.
+Third, on the AI side: asking a model for a level is not enough, and models struggle to correct their own mistakes without outside feedback. That is why Python checks every dialogue and tells the repairer exactly what is wrong.
+And German is pluricentric: Swiss Standard German is a standard of its own, which is why we treat it separately.
+▶ NEXT`,
   },
 
   {
@@ -291,9 +306,10 @@ And the Variantenwörterbuch documents Swiss Standard German as a standard varie
     ],
     hint: 'Six DSR activities (Peffers) with three cycles around them (Hevner). Click any block.',
     citation: 'Sources: Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A Design Science Research Methodology for Information Systems Research. Journal of Management Information Systems, 24(3), 45–77. · Hevner, A. R. (2007). A Three Cycle View of Design Science Research. Scandinavian Journal of Information Systems, 19(2), 87–92.',
-    notes: `We follow Design Science Research. The six blocks are the Peffers process: problem identification, objectives, design and development, demonstration, evaluation and communication.
-Around them are three cycles. The relevance cycle connects us to real users and the Swiss context. The rigor cycle brings in CEFR, literature and existing knowledge. The design cycle is our build, test, refine loop: evaluation results go back into design and development.
-Click a cycle to highlight the activities it feeds.`,
+    notes: `[≈ 45 s] Our method is Design Science Research. The six blocks are the Peffers process: problem identification, objectives, design and development, demonstration, evaluation and communication.
+Around them are Hevner's three cycles. ▶ CLICK the relevance cycle: it connects us to real users and the Swiss context. ▶ CLICK the rigor cycle: CEFR and the literature. ▶ CLICK the design cycle: our build, test, refine loop.
+Today we stand between demonstration and evaluation.
+▶ NEXT`,
   },
 
   {
@@ -328,11 +344,11 @@ Click a cycle to highlight the activities it feeds.`,
       },
     ],
     note: 'Our original question, “to what extent and under which conditions”, split into effect (RQ1), conditions (RQ2) and mechanism (RQ3). Phases 1–2 are done; Phase 3 answers these questions.',
-    notes: `Our original research question asked to what extent, and under which conditions, our tool helps newcomers more than ChatGPT. To test it, we split it in three.
-RQ1 is the effect: the independent variable is the tool, Grüezi Deutsch or ChatGPT. The dependent variables are perceived usefulness, self-efficacy for the practised situations, and vocabulary recall.
-RQ2 is the "under which conditions" part: does the effect depend on the CEFR level or on how anxious the learner is? Those are moderators, tested as an interaction.
-RQ3 is the mechanism: does the tool make people want to use it because they find it useful? That is a mediation, taken from the Technology Acceptance Model.
-Every variable comes from a published scale, shown on the next two slides.`,
+    notes: `[≈ 50 s] Our research question asks: to what extent, and under which conditions, does our tool help newcomers more than ChatGPT? To test it, we split it into three.
+RQ1 is the effect: does practising with our tool lead to higher perceived usefulness, self-efficacy and vocabulary recall than ChatGPT?
+RQ2 is the conditions: does that depend on the learner's CEFR level, or on how anxious the learner is?
+RQ3 is the mechanism: do people want to use the tool because they find it useful?
+▶ NEXT`,
   },
 
   {
@@ -373,12 +389,13 @@ Every variable comes from a published scale, shown on the next two slides.`,
     ],
     hint: 'Solid lines: effects of the tool. Dashed purple: moderators change how strong an effect is. Click H1–H7 to see what each hypothesis tests.',
     note: 'Dashed chips = exploratory. Moderation and mediation need about 70–100 learners (Fritz & MacKinnon, 2007); a first study will have 12–24.',
-    notes: `This is our research model. On the left, the independent variable: the tool, Grüezi Deutsch or ChatGPT. Each learner uses both, in counterbalanced order.
-On the right, the dependent variables: intention to use, self-efficacy for the practised situations, and vocabulary recall a week later.
-In the middle, perceived usefulness is the mediator from the Technology Acceptance Model: we expect the tool to feel more useful, and that to drive the intention to use it.
-At the bottom, the moderators: the CEFR level and the learner's speaking anxiety. Lin and Lin found exactly such an interaction: a designed tutor helped anxious learners more than plain ChatGPT.
-Level fit is measured on the dialogues themselves, so H5 can be tested now with hundreds of generated dialogues, without learners.
-Click through H1 to H7 to show what each hypothesis tests.`,
+    notes: `[≈ 60 s] Here are the variables behind these questions.
+On the left, the independent variable: the tool, ours or ChatGPT. Every learner uses both.
+On the right, the dependent variables: intention to use, self-efficacy, and vocabulary recall after a week.
+In the middle, perceived usefulness: the mediator from the Technology Acceptance Model.
+At the bottom, the moderators: CEFR level and speaking anxiety.
+▶ CLICK H1: the tool should feel more useful. ▶ CLICK H6: Lin and Lin found that a designed tutor helped anxious learners more than ChatGPT; we test the same interaction. ▶ CLICK H6 again to clear.
+▶ NEXT`,
   },
 
   {
@@ -397,10 +414,10 @@ Click through H1 to H7 to show what each hypothesis tests.`,
       ['H7', 'Usefulness explains the effect on intention to use', 'Tool → usefulness → intention', 'TAM2 intention (Venkatesh & Davis, 2000)', 'Exploratory'],
     ],
     note: 'Within-subjects design: every learner uses both tools in counterbalanced order. The interview finding (the problem) and the new user group are qualitative results, not hypotheses.',
-    notes: `Each hypothesis names a prediction, the variables and a published scale.
-H1 to H4 are the main effects of the tool, measured with the Technology Acceptance Model, the System Usability Scale, a self-efficacy scale built after Bandura, and the Vocabulary Knowledge Scale before, after and one week later.
-H5 is a moderation by CEFR level. We test it on the dialogues themselves: off-level words and teacher ratings, at A1, A2 and B1, for both tools.
-H6 and H7 are exploratory: an interaction with speaking anxiety, and the TAM mediation through usefulness. They need more learners than a first study will have, so we report them as first indications, not proof.`,
+    notes: `[≈ 45 s] Each hypothesis has a prediction, its variables and a published scale: the Technology Acceptance Model for usefulness and intention, SUS for usability, a self-efficacy scale built after Bandura, the Vocabulary Knowledge Scale, and Woodrow's speaking-anxiety scale.
+H1 to H5 are confirmatory. H6 and H7 need more learners than a first study will have, so we will honestly report them as exploratory.
+Now, Part 3: the tool.
+▶ NEXT`,
   },
 
   {
@@ -429,9 +446,11 @@ H6 and H7 are exploratory: an interaction with speaking anxiety, and the TAM med
       ],
     },
     note: 'Why 5%: learners need about 95% known words to understand a text (Laufer, 1989; Hu & Nation, 2000). This mapping is our design hypothesis, not yet validated by teachers.',
-    notes: `We started from what a good teacher does and turned each part into part of the system: word lists for vocabulary knowledge, a Helvetism list for Swiss expressions, Python checks for judging the level, and a checker with targeted repair for correction.
-On the right is what "a good dialogue" means in numbers the code can check. The 5% limit is not arbitrary: reading research shows learners need about 95% known words to understand a text, so at most 5% may be above their level; at A1 we are stricter with 3%.
-The last two criteria cannot be measured by code: teachers and learners have to judge them, which is Phase 3.`,
+    notes: `PART 3 · THE TOOL (≈ 7 min)
+[≈ 45 s] We started from what a good teacher does. A teacher knows the words for each level, knows Swiss expressions, judges the level, corrects mistakes and prepares material.
+Each of these became part of the system: word lists, a Helvetism list, Python level checks, a checker with targeted repair, and dialogues with exercises.
+On the right is what "a good dialogue" means in numbers the code can check. The last two points, naturalness and learning, cannot be measured by code: teachers and learners have to judge them. That is Part 4.
+▶ NEXT`,
   },
 
   {
@@ -452,9 +471,12 @@ The last two criteria cannot be measured by code: teachers and learners have to 
     ],
     output: 'Dialogue + Swiss vocabulary explanations',
     note: 'Conceptual view: some functions are grouped into layers. Not every box is a separate agent in the code.',
-    notes:
-      'The orchestrator, pipeline.py, runs Planner, Writer, the deterministic checker and the Repairer. ' +
-      'If the checker finds issues, the Repairer fixes only the flagged lines, at most 3 times. Then the output goes to the learner with exercises.',
+    notes: `[≈ 50 s] This is the architecture.
+The learner chooses a situation, a level and target words. The orchestrator, pipeline.py, runs four roles: a planner, a writer, a deterministic checker and a repairer.
+If the checker finds a problem, the repairer fixes only the lines it flagged, at most three times. Then the output controller adds exercises and comprehension questions.
+Underneath: the language resources, SQLite memory for each learner's progress, and logging for evaluation.
+To be honest: this is a conceptual view. Not every box is a separate agent in the code.
+▶ NEXT`,
   },
 
   {
@@ -476,9 +498,10 @@ The last two criteria cannot be measured by code: teachers and learners have to 
       'Temperature 0.3 for repairs makes fixes repeatable.',
       'Without an output-token limit, one DeepSeek call took 9 minutes, so every call is now capped (src/config.py).',
     ],
-    notes: `We do not ask the AI to do everything in one prompt.
-The planner decides the turns and where each target word goes, the writer writes, Python checks, and the repairer fixes only what was flagged.
-Two settings matter: repairs run at temperature 0.3 so fixes are repeatable, and every call has an output-token limit, because without it one DeepSeek call took 9 minutes.`,
+    notes: `[≈ 45 s] Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control.
+The planner decides the turns and where each target word goes. The writer writes from that plan. Python checks. The repairer fixes only what was flagged.
+Two settings matter: repairs run at temperature 0.3, so fixes are repeatable, and every call has a token limit. Without one, a single call once took nine minutes.
+▶ NEXT`,
   },
 
   {
@@ -496,7 +519,9 @@ Two settings matter: repairs run at temperature 0.3 so fixes are repeatable, and
       ['Target word placement', 'Tells the planner where the words should occur'],
       ['Automated feedback', 'Sends failures back to the model for correction'],
     ],
-    notes: 'Seven techniques. The most important ones for quality were prompt chaining, target word placement and automated feedback.',
+    notes: `[≈ 40 s] These are the prompting techniques we use: role prompting; CEFR descriptions spelled out in the prompt; one checked example dialogue per level as a few-shot example; prompt chaining; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback that sends failures back to the model.
+The three that mattered most for quality were chaining, placement and feedback.
+▶ NEXT`,
   },
 
   {
@@ -518,9 +543,11 @@ Two settings matter: repairs run at temperature 0.3 so fixes are repeatable, and
       ['Run: pass rate, loops, time, cost', 'Call log per step and provider', '≤ 3 repair loops', 'Benchmark page'],
     ],
     note: 'Swiss spelling is applied before every check: ß becomes ss. A dialogue passes when every blocking check passes.',
-    notes: `This is what "good" means for the code. Seven checks block a dialogue and send it to repair: words above the level, sentence length, subordinate clauses, readability, target words, grammar and spelling, and length. The thresholds rise from A1 to B1.
-Two checks only advise: German-German words that have a Swiss counterpart, and overused or repeated target words.
-For every run we also log the pass rate, the number of repair loops, the time and the cost, per step and per provider. That is what the benchmark page shows.`,
+    notes: `[≈ 60 s] How do we know a dialogue is good? Seven checks can block it and send it to repair.
+Words above the level, measured with spaCy against the Goethe and Hueber word lists: at most 3 percent at A1, 5 percent at A2 and B1. Sentence length. Subordinate clauses. Readability. Every target word at least twice. Grammar and spelling, with LanguageTool in its Swiss variant. And the right length for the level.
+Two checks only give advice: German-German words that have a Swiss counterpart, and overused target words.
+For every run we also log the pass rate, the repair loops, the time and the cost. That is our benchmark page.
+▶ NEXT`,
   },
 
   {
@@ -542,25 +569,27 @@ For every run we also log the pass rate, the number of repair loops, the time an
       ['Drafts per plan', '1', 'Best of 3 drafts did not raise Llama’s pass rate'],
     ],
     note: 'Each setting was changed one at a time and tested on the same inputs against the release before it was kept.',
-    notes: `Everything we tuned is one line in src/config.py, and every setting is backed by a test.
-The biggest wins: DeepSeek for quality, reasoning off for speed and cost, and skipping one provider that ignored the setting.
-Temperature is 0.7 for writing, so dialogues vary, and 0.3 for repairs, so fixes are repeatable. Token caps and a timeout stop runaway calls.
-The level thresholds come from the coverage research, and the length targets from what failed at B1.
-The six iteration slides in the backup show the evidence for each change.`,
+    notes: `[≈ 60 s] Everything we tuned is one line in config.py, and every setting was tested on the same inputs before we kept it.
+The model: DeepSeek, because 36 of 36 dialogues passed. Reasoning switched off: from 63.5 to 8.7 seconds, at a tenth of the cost. One provider ignored that setting, so we skip it.
+Temperature 0.7 for writing, so dialogues vary, and 0.3 for repairs, so fixes are repeatable. Token caps and a timeout stop runaway calls. At most three repair loops, with a safety net. The thresholds come from the coverage research, and the length targets per level exist because one limit for all levels failed at B1.
+The evidence for each change is in the backup slides.
+▶ NEXT`,
   },
 
   {
     type: 'video',
     part: 3,
-    title: 'Demo: at the post office, level A1',
+    title: 'Demo: registering at the Gemeinde, A1 and A2',
     src: '/demo.mp4',
     placeholder: 'Demo video (60–90 s) goes here. Save it as react-deck/public/demo.mp4: choose situation and level → dialogue with Swiss words → one exercise → vocabulary review.',
-    caption: 'Screen recording of the prototype; the waiting time is cut.',
-    notes: `Talk over the video live; it plays muted.
-1. The learner picks a situation, the post office, and the level A1.
-2. The dialogue appears; Swiss words such as Billett or Natel are explained.
-3. One exercise: a gap fill with the target words.
-4. The vocabulary review with spaced repetition.`,
+    caption: 'Screen recording of the prototype (43 s).',
+    notes: `[≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
+(0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words: anmelden, Formular, ausfüllen, Adresse, unterschreiben. Then: generate.
+(5–12 s) Instead of a spinner, the learner sees each step: plan, write, check. The checker finds problems and the repairer rewrites the flagged lines. Done in about 14 seconds.
+(12–18 s) The metrics report: 0 percent words above the level, readability 86, 72 words, no grammar errors.
+(18–28 s) Then the exercises: sentence order and comprehension questions.
+(28–43 s) And the same situation at A2, with new target words like Ausweis, Kopie and Familienstand: a longer dialogue with longer sentences.
+▶ NEXT`,
   },
 
   {
@@ -591,8 +620,11 @@ The six iteration slides in the backup show the evidence for each change.`,
     facts: [
       'Since then (24 Nov): reasoning switched off → median 63.5 s → 8.7 s, USD 0.0095 → 0.0010 per dialogue; 114–115 of 120 still pass.',
     ],
-    notes: `DeepSeek V4.1 Flash passed every dialogue after the loop, stayed closest to the 80-word aim and had the fewest words above the level, but it is the slowest. Llama 8B is fastest and cheapest but passes 78%; taking the best of 3 Llama drafts did not raise the pass rate. GPT-4o-mini had the weakest first drafts.
-This is evidence from our experiment, not proof that DeepSeek is better in general.`,
+    notes: `[≈ 45 s] Which model should write the dialogues? We ran 36 dialogues per model through the same loop.
+DeepSeek passed all 36, with the fewest words above the level and closest to the target length. Llama is the fastest and cheapest, but passed 78 percent, and taking the best of three drafts did not help.
+Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
+These are our own experiments, not independent benchmarks. So the tool works technically. But does it help learners? That is Part 4.
+▶ NEXT`,
   },
 
   {
@@ -612,13 +644,11 @@ This is evidence from our experiment, not proof that DeepSeek is better in gener
       'Still to decide: the ChatGPT app (copy and paste) or the API?',
       'Still to decide: does “better” mean meeting the criteria, beating ChatGPT, or both?',
     ],
-    notes: `This is how we will answer RQ1 with evidence, not opinion. We follow the FEDS framework: start with cheap, artificial lab tests and move step by step to realistic use.
-Both tools get exactly the same inputs: situation, level and target words. Our tool runs its normal pipeline; ChatGPT gets the prompt a learner would type.
-Step 1, lab metrics: both are scored with the same automatic checks. This is done for our tool. Because our tool is tuned to these checks, a win here is partly built in.
-Step 2, expert review: two German teachers rate about 20 dialogue pairs without knowing which tool wrote them, on a 1 to 5 scale for naturalness, level fit, Swissness and usefulness. We report how well they agree, with the intraclass correlation.
-Step 3, user study: learners practise with both tools in counterbalanced order. We measure the variables of H1 to H7: usefulness and intention to use with TAM, usability with SUS, self-efficacy before and after, and the words they remember a week later.
-Step 4, field study: weeks of real use. That is future work.
-A paired test per input, such as the Wilcoxon test, shows whether the difference is real; the effect size shows how large it is, separately for A1, A2 and B1.`,
+    notes: `PART 4 · NEXT STEPS (≈ 3 min)
+[≈ 50 s] For the evaluation we follow the FEDS framework: start with cheap lab tests, then move step by step to real use.
+Step 1, lab metrics: both tools through the same automatic checks. That is done for our tool. But our tool is tuned to these checks, so a win there is partly built in.
+That is why steps 2 to 4 are the independent evidence: a blind review by teachers, a study with learners, and later a field study over several weeks.
+▶ NEXT`,
   },
 
   {
@@ -635,11 +665,13 @@ A paired test per input, such as the Wilcoxon test, shows whether the difference
       ['5 · New user group', 'Parents, primary teachers, children grades 1–3', 'More interviews; then children’s word lists and the same benchmark', 'Needs; pass rate with the children’s lists'],
     ],
     note: 'Studies 3 and 4 run together with the same learners; the next slide shows the procedure.',
-    notes: `We have done the first study, the qualitative interviews. Four more follow.
-Study 2: two German teachers rate twenty pairs of dialogues, ours and ChatGPT's, without knowing which is which, on a 1 to 5 rubric. We report how well they agree with the intraclass correlation.
-Study 3: does the tool make newcomers want to use it? We compare it with ChatGPT in the same way Lin and Lin compared a designed tutor with ChatGPT, and measure usefulness, ease of use and intention with the Technology Acceptance Model, plus usability with SUS.
-Study 4: does it lower language barriers? With the same learners, we measure self-efficacy for the situations, speaking anxiety as Lin and Lin did, and the words they know, before, after and a week later.
-Study 5: more interviews with parents and teachers for the children's group, then we swap in children's word lists and rerun the same benchmark.`,
+    notes: `[≈ 60 s] Concretely, five studies.
+Study 1, the qualitative interviews, is done.
+Study 2: two German teachers rate twenty pairs of dialogues, ours and ChatGPT's, without knowing which is which, on a 1-to-5 rubric. We report how well they agree.
+Study 3, intention to use: learners use both tools, compared the way Lin and Lin compared a tutor with ChatGPT, and we measure usefulness, ease of use and intention with the Technology Acceptance Model, plus usability with SUS.
+Study 4, self-efficacy and language barriers: self-efficacy, speaking anxiety and word knowledge, before, after and one week later.
+Study 5: more interviews for the children's group, then children's word lists and the same benchmark.
+▶ NEXT`,
   },
 
   {
@@ -659,11 +691,11 @@ Study 5: more interviews with parents and teachers for the children's group, the
       'Analysis: paired tests per DV with effect sizes (H1, H3, H4), one-sample SUS test (H2); tool × anxiety (H6) and the TAM mediation (H7) are exploratory.',
       'Ethics: informed consent and anonymised data, as in Lin & Lin (2026).',
     ],
-    notes: `This is how studies 3 and 4 run in practice.
-In week 0 the learner gives consent and takes the pre-test: self-efficacy for the situations, speaking anxiety and a word-knowledge test.
-Then two sessions: three situations with one tool, three matched situations with the other. Half the learners start with our tool and half with ChatGPT, so the order does not decide the result.
-Right after each tool, they answer the TAM questions, SUS and self-efficacy. One week later, a delayed word test shows what they remembered.
-We analyse each hypothesis with a paired test and an effect size; the anxiety interaction and the mediation are exploratory with this many learners.`,
+    notes: `[≈ 50 s] This is how studies 3 and 4 run with the same learners.
+Week 0: consent and a pre-test. Session A: three situations with one tool. Session B: three matched situations with the other tool. Half of the learners start with ours and half with ChatGPT, so the order cannot decide the result.
+Right after each tool: the TAM questions, SUS and self-efficacy. One week later: a word test.
+We analyse each hypothesis with a paired test and an effect size, and we follow the same ethics as Lin and Lin: informed consent and anonymised data.
+▶ NEXT`,
   },
 
   {
@@ -671,6 +703,11 @@ We analyse each hypothesis with a paired test and an effect size; the anxiety in
     title: 'Danke · Merci · Grazie',
     subtitle: 'Questions?',
     contact: 'Grüezi Deutsch · DPE project, BFH',
+    notes: `CLOSING (≈ 20 s)
+To sum up: we built a tool for a gap we lived ourselves. It works technically, and we know exactly how to test whether it helps learners.
+Leaving your country and your family is brave enough; we want to make arriving a little easier.
+Danke, merci, grazie. We look forward to your questions.
+(For Q&A: the backup slides come after this one. Option+O opens the overview to jump to any slide.)`,
   },
 
   // ═══ BACKUP: shown after the end slide, numbered "Backup n" (for Q&A) ═══

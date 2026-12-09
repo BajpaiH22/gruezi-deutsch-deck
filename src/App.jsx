@@ -31,7 +31,12 @@ export default function App() {
             <div className="page-number">
               {isBackup ? `Backup ${i - main.length + 1} / ${backup.length}` : `${i + 1} / ${main.length}`}
             </div>
-            {notes && <Notes>{notes}</Notes>}
+            {notes && (
+              <Notes>
+                {/* one paragraph per line, so the script stays readable in presenter view */}
+                {String(notes).split('\n').filter((line) => line.trim()).map((line, n) => <p key={n}>{line}</p>)}
+              </Notes>
+            )}
           </Slide>
         );
       })}
