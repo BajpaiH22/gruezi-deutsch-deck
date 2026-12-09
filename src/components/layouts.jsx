@@ -1217,6 +1217,58 @@ function QuadrantSlide({ title, xLabel, yLabel, columns = [], rows = [], cells =
   );
 }
 
+/** Conceptual research model: boxes (IV, mediator, DVs, moderators) joined by paths.
+ *  Clicking a hypothesis chip highlights the boxes and paths it tests. */
+function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [], hypotheses = [], hint, note }) {
+  const [focus, setFocus] = useState(null);
+  const h = hypotheses.find((x) => x.id === focus);
+  const litNode = (id) => !h || h.nodes.includes(id);
+  const litEdge = (id) => !h || h.edges.includes(id);
+  const colors = { iv: '#14b8a6', m: '#f0a65a', dv: '#60a5fa', w: '#c4b5fd', check: '#4ade80', bench: '#94a3b8' };
+  const draw = (d) => ({ hidden: { pathLength: 0, opacity: 0 }, show: { pathLength: 1, opacity: 1, transition: { duration: 0.7, delay: d } } });
+  return (
+    <Stage className="stage model-stage" variants={stagger(0.08, 0.2)}>
+      <Title>{title}</Title>
+      <div className="cm" style={{ width, height }}>
+        <svg className="cm-lines" viewBox={`0 0 ${width} ${height}`} width={width} height={height}>
+          <defs>
+            {Object.entries(colors).map(([k, c]) => (
+              <marker key={k} id={`cm-arrow-${k}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill={c} />
+              </marker>
+            ))}
+          </defs>
+          {edges.map((e, i) => (
+            <motion.path key={e.id} d={e.d} fill="none" stroke={colors[e.kind] || '#94a3b8'}
+              strokeWidth={h && litEdge(e.id) ? 3.5 : 2} strokeDasharray={e.kind === 'w' || e.kind === 'bench' ? '6 5' : undefined}
+              markerEnd={e.noArrow ? undefined : `url(#cm-arrow-${e.kind})`}
+              style={{ opacity: litEdge(e.id) ? 1 : 0.12, transition: 'opacity .3s' }}
+              variants={draw(0.9 + i * 0.08)} />
+          ))}
+        </svg>
+        {nodes.map((n) => (
+          <motion.div key={n.id} className={`cm-node ${n.kind}`} variants={pop}
+            style={{ left: n.x, top: n.y, width: n.w, height: n.h, opacity: litNode(n.id) ? 1 : 0.25 }}>
+            {n.tag && <span className="cm-tag">{n.tag}</span>}
+            <strong>{n.heading}</strong>
+            {n.sub && <span>{n.sub}</span>}
+          </motion.div>
+        ))}
+      </div>
+      <motion.div className="cm-chips" variants={fadeUp}>
+        {hypotheses.map((x) => (
+          <button type="button" key={x.id} className={`cm-chip ${focus === x.id ? 'on' : ''} ${x.type === 'Exploratory' ? 'expl' : ''}`}
+            onClick={() => setFocus(focus === x.id ? null : x.id)}>{x.id}</button>
+        ))}
+      </motion.div>
+      <motion.div className="phase-detail cm-detail" variants={fadeUp}>
+        {h ? <><strong>{h.id} · {h.type}:</strong> {h.text}</> : <span className="muted">{hint}</span>}
+      </motion.div>
+      {note && <motion.p className="citation" variants={fadeUp}>{note}</motion.p>}
+    </Stage>
+  );
+}
+
 /** Small 1–5 phase tracker shown in the corner of process slides. */
 export function PhaseTracker({ phase, labels = [] }) {
   return (
@@ -1259,4 +1311,5 @@ export const layouts = {
   rangedots: RangeDotsSlide,
   video: VideoSlide,
   quadrant: QuadrantSlide,
+  model: ModelSlide,
 };

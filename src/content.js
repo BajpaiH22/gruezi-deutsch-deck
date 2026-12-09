@@ -30,6 +30,7 @@
 //    providers    request route + one tile per provider; `bad: true` turns a tile red
 //    rangedots    rows on one scale: accepted band, target tick, before dot → after dot
 //  Research-question type:
+//    model        conceptual research model: nodes (IV, M, DV, W) + paths; H chips highlight a path
 //    questions    one card per RQ (or phase): tag, label, text, how[] under howLabel
 //                 (default "How we answer it") and status[{text, tone}]; size: 'small' for 3 cards;
 //                 principle: {label, text} adds a callout under the cards
@@ -50,7 +51,7 @@ export const deckTitle = 'Grüezi Deutsch — How the app works';
 export const phaseLabels = ['Understand', 'Engineer', 'Evaluate', 'Refine', 'Deploy'];
 
 export const slides = [
-  // ═══ MAIN DECK: 16 slides (restructured 9 Dec 2026) ═══════════════
+  // ═══ MAIN DECK: 17 slides (restructured 9 Dec 2026) ═══════════════
 
   {
     type: 'title',
@@ -176,46 +177,106 @@ Nobody we found generates level-checked practice dialogues in Swiss Standard Ger
 
   {
     type: 'questions',
-    title: 'Our research question',
+    size: 'small',
+    title: 'Research questions',
     items: [
       {
         tag: 'RQ1',
-        label: 'How much better, and when?',
-        text: 'To what extent, and under which conditions, can a CEFR-level-adaptive generative AI practice tool improve newcomers’ ability to practise everyday communication situations in Swiss Standard German compared to general-purpose AI tools such as ChatGPT?',
-        how: [
-          'Phase 1 · Interview newcomers',
-          'Phase 2 · Build: the LLM writes, spaCy measures, Python decides',
-          'Phase 3 · Our tool vs ChatGPT on the same inputs, with learners',
-        ],
-        status: [
-          { text: 'Phases 1–2: done', tone: 'green' },
-          { text: 'Phase 3: not started', tone: 'orange' },
-        ],
+        label: 'Effect',
+        text: 'Compared with ChatGPT, does practising with a CEFR-level-controlled tool for Swiss Standard German lead to higher perceived usefulness, self-efficacy and vocabulary recall?',
+        howLabel: 'Variables',
+        how: ['IV: tool (Grüezi Deutsch vs ChatGPT)', 'DV: usefulness · self-efficacy · recall', 'Tested by H1–H4'],
+        status: [{ text: 'Confirmatory', tone: 'green' }],
+      },
+      {
+        tag: 'RQ2',
+        label: 'Conditions',
+        text: 'Does this effect depend on the learner’s CEFR level and baseline speaking anxiety?',
+        howLabel: 'Variables',
+        how: ['Moderators (W): CEFR level, anxiety', 'Interaction: tool × W', 'Tested by H5, H6'],
+        status: [{ text: 'H5 on dialogues: confirmatory', tone: 'green' }, { text: 'H6: exploratory', tone: 'orange' }],
+      },
+      {
+        tag: 'RQ3',
+        label: 'Mechanism',
+        text: 'Is the effect on the intention to use the tool explained by its perceived usefulness?',
+        howLabel: 'Variables',
+        how: ['Mediator (M): perceived usefulness', 'Tool → usefulness → intention (TAM)', 'Tested by H7'],
+        status: [{ text: 'Exploratory', tone: 'orange' }],
       },
     ],
-    note: 'Our first question, which steps the LLM, spaCy or Python should do, is now the design part of RQ1 (Phase 2). A possible new user group came up later as an emergent finding (end of the deck).',
-    notes: `RQ1 is the main claim: our tool helps newcomers practise better than simply asking ChatGPT. We ask how much better, and for which levels and situations, and we want to show it with data, not opinion.
-Phase 1, the interviews, is done. Phase 2, the tool, is built: 114 to 115 of 120 dialogues pass every check. Phase 3, the comparison with ChatGPT, has not run yet.
-The new user group, children moving from French- to German-speaking Switzerland, is not a research question: it is an emergent finding from the evaluation interviews, shown at the end.`,
+    note: 'Our original question, “to what extent and under which conditions”, split into effect (RQ1), conditions (RQ2) and mechanism (RQ3). Phases 1–2 are done; Phase 3 answers these questions.',
+    notes: `Our original research question asked to what extent, and under which conditions, our tool helps newcomers more than ChatGPT. To test it, we split it in three.
+RQ1 is the effect: the independent variable is the tool, Grüezi Deutsch or ChatGPT. The dependent variables are perceived usefulness, self-efficacy for the practised situations, and vocabulary recall.
+RQ2 is the "under which conditions" part: does the effect depend on the CEFR level or on how anxious the learner is? Those are moderators, tested as an interaction.
+RQ3 is the mechanism: does the tool make people want to use it because they find it useful? That is a mediation, taken from the Technology Acceptance Model.
+Every variable comes from a published scale, shown on the next two slides.`,
+  },
+
+  {
+    type: 'model',
+    title: 'Conceptual model',
+    width: 1180,
+    height: 450,
+    // kind: iv (independent) · m (mediator) · dv (dependent) · w (moderator) · check · bench
+    nodes: [
+      { id: 'iv', kind: 'iv', tag: 'IV', x: 0, y: 150, w: 220, h: 90, heading: 'Tool', sub: 'Grüezi Deutsch vs ChatGPT, each learner uses both' },
+      { id: 'sus', kind: 'bench', tag: 'BENCHMARK', x: 0, y: 300, w: 220, h: 80, heading: 'Usability (SUS)', sub: 'Grüezi Deutsch vs average 68' },
+      { id: 'm', kind: 'm', tag: 'M', x: 420, y: 10, w: 280, h: 70, heading: 'Perceived usefulness', sub: 'TAM (Davis, 1989)' },
+      { id: 'fit', kind: 'check', tag: 'DIALOGUE LEVEL', x: 420, y: 110, w: 280, h: 70, heading: 'Level fit of the dialogues', sub: 'Off-level words · teacher rating' },
+      { id: 'dv1', kind: 'dv', tag: 'DV', x: 900, y: 10, w: 280, h: 70, heading: 'Intention to use', sub: 'TAM2 (Venkatesh & Davis, 2000)' },
+      { id: 'se', kind: 'dv', tag: 'DV', x: 900, y: 210, w: 280, h: 70, heading: 'Self-efficacy, pre → post', sub: 'Situation items (Bandura, 2006)' },
+      { id: 'voc', kind: 'dv', tag: 'DV', x: 900, y: 310, w: 280, h: 70, heading: 'Vocabulary recall, +1 week', sub: 'VKS (Wesche & Paribakht, 1996)' },
+      { id: 'w', kind: 'w', tag: 'W', x: 420, y: 380, w: 300, h: 66, heading: 'Moderators', sub: 'CEFR level · speaking anxiety (Woodrow, 2006)' },
+    ],
+    edges: [
+      { id: 'iv-m', kind: 'iv', d: 'M220 195 H300 V45 H416' },
+      { id: 'iv-fit', kind: 'iv', d: 'M220 195 H300 V145 H416' },
+      { id: 'iv-se', kind: 'iv', d: 'M220 195 H300 V245 H896' },
+      { id: 'iv-voc', kind: 'iv', d: 'M220 195 H300 V345 H896' },
+      { id: 'm-dv1', kind: 'm', d: 'M700 45 H896' },
+      { id: 'iv-sus', kind: 'bench', d: 'M110 240 V296' },
+      { id: 'w-fit', kind: 'w', d: 'M360 380 V150' },
+      { id: 'w-se', kind: 'w', d: 'M680 380 V250' },
+    ],
+    hypotheses: [
+      { id: 'H1', type: 'Confirmatory', nodes: ['iv', 'm'], edges: ['iv-m'], text: 'Learners rate Grüezi Deutsch as more useful than ChatGPT.' },
+      { id: 'H2', type: 'Confirmatory', nodes: ['iv', 'sus'], edges: ['iv-sus'], text: 'Grüezi Deutsch’s usability is above the SUS average of 68.' },
+      { id: 'H3', type: 'Confirmatory', nodes: ['iv', 'se'], edges: ['iv-se'], text: 'Self-efficacy for the practised situations rises more with Grüezi Deutsch.' },
+      { id: 'H4', type: 'Confirmatory', nodes: ['iv', 'voc'], edges: ['iv-voc'], text: 'Learners recall more target words one week later.' },
+      { id: 'H5', type: 'Confirmatory', nodes: ['iv', 'fit', 'w'], edges: ['iv-fit', 'w-fit'], text: 'The level-fit advantage over ChatGPT is larger at A1 than at B1 (tool × level, tested on dialogues).' },
+      { id: 'H6', type: 'Exploratory', nodes: ['iv', 'se', 'w'], edges: ['iv-se', 'w-se'], text: 'Learners with higher speaking anxiety gain more self-efficacy with Grüezi Deutsch (tool × anxiety).' },
+      { id: 'H7', type: 'Exploratory', nodes: ['iv', 'm', 'dv1'], edges: ['iv-m', 'm-dv1'], text: 'The effect of the tool on the intention to use it runs through perceived usefulness (mediation).' },
+    ],
+    hint: 'Solid lines: effects of the tool. Dashed purple: moderators change how strong an effect is. Click H1–H7 to see what each hypothesis tests.',
+    note: 'Dashed chips = exploratory. Moderation and mediation need about 70–100 learners (Fritz & MacKinnon, 2007); a first study will have 12–24.',
+    notes: `This is our research model. On the left, the independent variable: the tool, Grüezi Deutsch or ChatGPT. Each learner uses both, in counterbalanced order.
+On the right, the dependent variables: intention to use, self-efficacy for the practised situations, and vocabulary recall a week later.
+In the middle, perceived usefulness is the mediator from the Technology Acceptance Model: we expect the tool to feel more useful, and that to drive the intention to use it.
+At the bottom, the moderators: the CEFR level and the learner's speaking anxiety. Lin and Lin found exactly such an interaction: a designed tutor helped anxious learners more than plain ChatGPT.
+Level fit is measured on the dialogues themselves, so H5 can be tested now with hundreds of generated dialogues, without learners.
+Click through H1 to H7 to show what each hypothesis tests.`,
   },
 
   {
     type: 'table',
     size: 'small',
-    title: 'From RQ1 to testable hypotheses',
-    columns: ['', 'Hypothesis', 'How we test it', 'Status'],
+    title: 'Hypotheses, variables and scales',
+    columns: ['', 'Prediction', 'Variables', 'Scale (source)', 'Type'],
     rows: [
-      ['H1', 'Newcomers struggle with Swiss Standard German in everyday situations', 'Interviews (Phase 1)', 'Supported (qualitative)'],
-      ['H2', 'General AI tools do not give level-appropriate Swiss practice', 'Same inputs and checks: ChatGPT vs our tool', 'Not yet tested'],
-      ['H3', 'Learners and teachers rate our dialogues as more natural and useful', 'Blind A/B rating, 1–5 scale', 'Not yet tested'],
-      ['H4', 'The app is usable and learners intend to use it', 'SUS (≥ 68) and TAM questionnaire', 'Not yet tested'],
-      ['H5', 'Practice improves recall of Swiss everyday words and confidence', 'Word test before, after, +1 week; confidence scale', 'Not yet tested'],
-      ['H6', 'Children moving between language regions are a further user group', 'More interviews with parents and teachers', 'Emerging (1 interview)'],
+      ['H1', 'Grüezi Deutsch is rated more useful than ChatGPT', 'Tool → usefulness', 'TAM usefulness (Davis, 1989)', 'Confirmatory'],
+      ['H2', 'Its usability is above average', 'Usability', 'SUS > 68 (Brooke, 1996; Sauro & Lewis, 2016)', 'Confirmatory'],
+      ['H3', 'Self-efficacy for the practised situations rises more', 'Tool → self-efficacy (pre → post)', 'Situation items 0–100 (Bandura, 2006)', 'Confirmatory'],
+      ['H4', 'More target words are recalled a week later', 'Tool → vocabulary recall', 'VKS (Wesche & Paribakht, 1996)', 'Confirmatory'],
+      ['H5', 'The level-fit advantage is larger at A1 than at B1', 'Tool × CEFR level → level fit', 'Off-level words (Laufer, 1989); teacher rating 1–5', 'Confirmatory (dialogues)'],
+      ['H6', 'Anxious learners gain more self-efficacy with our tool', 'Tool × anxiety → self-efficacy', 'Speaking anxiety (Woodrow, 2006)', 'Exploratory'],
+      ['H7', 'Usefulness explains the effect on intention to use', 'Tool → usefulness → intention', 'TAM2 intention (Venkatesh & Davis, 2000)', 'Exploratory'],
     ],
-    note: 'H2–H5 are the measurable parts of RQ1. H6 came up as an emergent finding.',
-    notes: `RQ1 is broad, so we split it into hypotheses we can test one by one.
-H1, the problem, is supported by our interviews. H2 to H5 are tested in Phase 3: first with the same checks for both tools, then with blind ratings by teachers and learners, then usability with SUS and acceptance with TAM, and a word test.
-H6 is new: it came from an evaluation interview and needs more interviews before we can call it validated.`,
+    note: 'Within-subjects design: every learner uses both tools in counterbalanced order. The interview finding (the problem) and the new user group are qualitative results, not hypotheses.',
+    notes: `Each hypothesis names a prediction, the variables and a published scale.
+H1 to H4 are the main effects of the tool, measured with the Technology Acceptance Model, the System Usability Scale, a self-efficacy scale built after Bandura, and the Vocabulary Knowledge Scale before, after and one week later.
+H5 is a moderation by CEFR level. We test it on the dialogues themselves: off-level words and teacher ratings, at A1, A2 and B1, for both tools.
+H6 and H7 are exploratory: an interaction with speaking anxiety, and the TAM mediation through usefulness. They need more learners than a first study will have, so we report them as first indications, not proof.`,
   },
 
   {
@@ -356,7 +417,7 @@ This is evidence from our experiment, not proof that DeepSeek is better in gener
     steps: [
       { heading: '1 · Lab metrics', sub: 'Same automatic checks for both. Done for our tool', tone: 'green' },
       { heading: '2 · Expert review', sub: '2 teachers rate 20 dialogue pairs blind, 1–5 scale, agreement (ICC)' },
-      { heading: '3 · User study', sub: '12–24 learners · blind A/B · SUS + TAM · word test' },
+      { heading: '3 · User study', sub: 'Learners use both tools · TAM · SUS · self-efficacy · word test' },
       { heading: '4 · Field study', sub: 'Weeks of real use. Future work', tone: 'orange' },
     ],
     note: 'Evaluation strategy after FEDS (Venable, Pries-Heje & Baskerville, 2016). Our tool is tuned to the checks, so steps 2–4 are the independent evidence.',
@@ -368,7 +429,7 @@ This is evidence from our experiment, not proof that DeepSeek is better in gener
 Both tools get exactly the same inputs: situation, level and target words. Our tool runs its normal pipeline; ChatGPT gets the prompt a learner would type.
 Step 1, lab metrics: both are scored with the same automatic checks. This is done for our tool. Because our tool is tuned to these checks, a win here is partly built in.
 Step 2, expert review: two German teachers rate about 20 dialogue pairs without knowing which tool wrote them, on a 1 to 5 scale for naturalness, level fit, Swissness and usefulness. We report how well they agree, with the intraclass correlation.
-Step 3, user study: 12 to 24 learners practise with both tools in random order. We measure usability with SUS, acceptance with TAM, and the words they remember.
+Step 3, user study: learners practise with both tools in counterbalanced order. We measure the variables of H1 to H7: usefulness and intention to use with TAM, usability with SUS, self-efficacy before and after, and the words they remember a week later.
 Step 4, field study: weeks of real use. That is future work.
 A paired test per input, such as the Wilcoxon test, shows whether the difference is real; the effect size shows how large it is, separately for A1, A2 and B1.`,
   },
@@ -416,6 +477,52 @@ And our key insight: it is not the number of agents that makes it work, but the 
 
   // ═══ BACKUP: shown after the end slide, numbered "Backup n" (for Q&A) ═══
   // Remove `backup: true` from a slide and move it up to put it back in the main deck.
+
+  {
+    type: 'questions',
+    backup: true,
+    title: 'Our research question',
+    items: [
+      {
+        tag: 'RQ1',
+        label: 'How much better, and when?',
+        text: 'To what extent, and under which conditions, can a CEFR-level-adaptive generative AI practice tool improve newcomers’ ability to practise everyday communication situations in Swiss Standard German compared to general-purpose AI tools such as ChatGPT?',
+        how: [
+          'Phase 1 · Interview newcomers',
+          'Phase 2 · Build: the LLM writes, spaCy measures, Python decides',
+          'Phase 3 · Our tool vs ChatGPT on the same inputs, with learners',
+        ],
+        status: [
+          { text: 'Phases 1–2: done', tone: 'green' },
+          { text: 'Phase 3: not started', tone: 'orange' },
+        ],
+      },
+    ],
+    note: 'Our first question, which steps the LLM, spaCy or Python should do, is now the design part of RQ1 (Phase 2). A possible new user group came up later as an emergent finding (end of the deck).',
+    notes: `RQ1 is the main claim: our tool helps newcomers practise better than simply asking ChatGPT. We ask how much better, and for which levels and situations, and we want to show it with data, not opinion.
+Phase 1, the interviews, is done. Phase 2, the tool, is built: 114 to 115 of 120 dialogues pass every check. Phase 3, the comparison with ChatGPT, has not run yet.
+The new user group, children moving from French- to German-speaking Switzerland, is not a research question: it is an emergent finding from the evaluation interviews, shown at the end.`,
+  },
+
+  {
+    type: 'table',
+    backup: true,
+    size: 'small',
+    title: 'From RQ1 to testable hypotheses',
+    columns: ['', 'Hypothesis', 'How we test it', 'Status'],
+    rows: [
+      ['H1', 'Newcomers struggle with Swiss Standard German in everyday situations', 'Interviews (Phase 1)', 'Supported (qualitative)'],
+      ['H2', 'General AI tools do not give level-appropriate Swiss practice', 'Same inputs and checks: ChatGPT vs our tool', 'Not yet tested'],
+      ['H3', 'Learners and teachers rate our dialogues as more natural and useful', 'Blind A/B rating, 1–5 scale', 'Not yet tested'],
+      ['H4', 'The app is usable and learners intend to use it', 'SUS (≥ 68) and TAM questionnaire', 'Not yet tested'],
+      ['H5', 'Practice improves recall of Swiss everyday words and confidence', 'Word test before, after, +1 week; confidence scale', 'Not yet tested'],
+      ['H6', 'Children moving between language regions are a further user group', 'More interviews with parents and teachers', 'Emerging (1 interview)'],
+    ],
+    note: 'H2–H5 are the measurable parts of RQ1. H6 came up as an emergent finding.',
+    notes: `RQ1 is broad, so we split it into hypotheses we can test one by one.
+H1, the problem, is supported by our interviews. H2 to H5 are tested in Phase 3: first with the same checks for both tools, then with blind ratings by teachers and learners, then usability with SUS and acceptance with TAM, and a word test.
+H6 is new: it came from an evaluation interview and needs more interviews before we can call it validated.`,
+  },
 
   {
     type: 'split',
