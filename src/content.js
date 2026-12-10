@@ -467,7 +467,7 @@ This is a conceptual view: not every box is a separate agent in the code.
       ],
     },
     chartLabel: 'Which model? Passed after the loop · 36 dialogues each',
-    guess: 'Which model passes the most dialogues? Hands up!', // bars stay hidden until the next click, then race
+    guess: 'Which model passes the most dialogues?', // bars stay hidden until the next click, then race
     unit: '%',
     data: [
       { label: 'DeepSeek V4.1 Flash', value: 100, highlight: true },
