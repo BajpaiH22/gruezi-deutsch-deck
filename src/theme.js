@@ -1,18 +1,20 @@
 // ─────────────────────────────────────────────────────────────
 //  THEME — change colours and fonts for the whole deck here.
+//  Swiss poster palette: paper, black ink, one Swiss red.
+//  Keep in sync with the :root variables in styles.css.
 // ─────────────────────────────────────────────────────────────
 export const theme = {
   colors: {
-    primary: '#f8fafc',     // main text
-    secondary: '#a5b4fc',   // headings accent
-    tertiary: '#0f172a',    // slide background
-    quaternary: '#14b8a6',  // highlights / bars
-    quinary: '#334155',     // subtle panels
-    muted: '#94a3b8',
+    primary: '#111111',     // main text (ink)
+    secondary: '#111111',   // headings
+    tertiary: '#F7F5F0',    // slide background (paper)
+    quaternary: '#DA291C',  // highlights: Swiss red
+    quinary: '#ECE9E2',     // subtle panels
+    muted: '#6B6A64',
   },
   fonts: {
-    header: '"Inter", "Segoe UI", system-ui, sans-serif',
-    text: '"Inter", "Segoe UI", system-ui, sans-serif',
+    header: '"Inter", "Helvetica Neue", Helvetica, Arial, sans-serif',
+    text: '"Inter", "Helvetica Neue", Helvetica, Arial, sans-serif',
     monospace: '"JetBrains Mono", "Fira Code", Menlo, monospace',
   },
   fontSizes: {

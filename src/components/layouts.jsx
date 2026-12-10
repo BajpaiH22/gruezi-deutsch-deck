@@ -6,6 +6,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { motion, animate } from 'motion/react';
 import { SlideContext, Appear, CodePane, useSteps } from 'spectacle';
+import QRCode from 'qrcode';
 
 /** True while this slide is on screen — used to (re)start animations. */
 export function useIsActive() {
@@ -46,7 +47,81 @@ const Title = ({ children }) => (
 
 /* Layouts -------------------------------------------------------------- */
 
-function TitleSlide({ kicker, title, subtitle }) {
+/** Letters flip like a railway departure board, then settle on the real text (replays on each visit). */
+const FLAP_UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const FLAP_LOWER = 'abcdefghijklmnopqrstuvwxyz';
+function FlapText({ text, delay = 0 }) {
+  const active = useIsActive();
+  const [shown, setShown] = useState(text);
+  useEffect(() => {
+    if (!active) { setShown(text); return undefined; }
+    let frame = -Math.round(delay / 45);
+    const settleAt = (i) => i * 2 + 8;
+    const id = setInterval(() => {
+      frame += 1;
+      if (frame < 0) return;
+      setShown(text.split('').map((ch, i) => {
+        if (!/[A-Za-zÄÖÜäöüß]/.test(ch) || frame > settleAt(i)) return ch;
+        const set = ch === ch.toUpperCase() ? FLAP_UPPER : FLAP_LOWER;
+        return set[Math.floor(Math.random() * set.length)];
+      }).join(''));
+      if (frame > settleAt(text.length)) clearInterval(id);
+    }, 45);
+    return () => clearInterval(id);
+  }, [active, text, delay]);
+  // each letter keeps the width of the final letter, so the line does not jump while flipping
+  return (
+    <span className="flap" aria-label={text}>
+      {text.split('').map((ch, i) => (
+        <span key={i} className="flap-ch" aria-hidden="true">
+          <span className="flap-ghost">{ch}</span>
+          <span className="flap-cur">{shown[i]}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** QR code for a link (drawn in the browser from the URL in content.js). */
+function QrCode({ url, size = 140 }) {
+  const [svg, setSvg] = useState('');
+  useEffect(() => {
+    let alive = true;
+    QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#111111', light: '#0000' } })
+      .then((s) => { if (alive) setSvg(s); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [url]);
+  return <div className="qr" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
+function QrBox({ qr, size, className = '' }) {
+  return (
+    <motion.div className={`qr-box ${className}`} variants={fadeUp}>
+      <QrCode url={qr.url} size={size} />
+      <span>{qr.label}</span>
+    </motion.div>
+  );
+}
+
+function TitleSlide({ kicker, title, subtitle, poster, agenda, qr }) {
+  if (poster) {
+    return (
+      <Stage className="stage poster" variants={stagger(0.15, 0.1)}>
+        {kicker && <motion.p className="kicker poster-kicker" variants={fadeUp}>{kicker}</motion.p>}
+        <h1 className="hero poster-hero">
+          {title.split(' ').map((w, i) => <span key={i} className="poster-line"><FlapText text={w} delay={i * 250} /></span>)}
+        </h1>
+        <motion.div className="accent-line poster-line-red" style={{ originX: 0 }}
+          variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.8, delay: 0.9 } } }} />
+        {subtitle && <motion.p className="subtitle poster-sub" variants={fadeUp}>{subtitle}</motion.p>}
+        <div className="poster-foot">
+          {agenda && <motion.div className="poster-agenda" variants={fadeUp}><RouteLine labels={agenda} big /></motion.div>}
+          {qr && <QrBox qr={qr} size={118} />}
+        </div>
+      </Stage>
+    );
+  }
   return (
     <Stage className="stage center" variants={stagger(0.2, 0.1)}>
       {kicker && <motion.p className="kicker" variants={fadeUp}>{kicker}</motion.p>}
@@ -272,7 +347,32 @@ function QuoteSlide({ text, author }) {
   );
 }
 
-function EndSlide({ title, subtitle, contact }) {
+function EndSlide({ title, subtitle, contact, qr }) {
+  if (qr) {
+    // poster version: one word per line, QR code to the live deck on the right
+    const words = title.split(' · ');
+    return (
+      <Stage className="stage poster end" variants={stagger(0.2, 0.1)}>
+        <div className="end-grid">
+          <div>
+            <h1 className="hero poster-hero end-hero">
+              {words.map((w, i) => (
+                <span key={i} className="poster-line">
+                  <FlapText text={w} delay={i * 300} />
+                  {i < words.length - 1 && <span className="end-dot">·</span>}
+                </span>
+              ))}
+            </h1>
+            <motion.div className="accent-line poster-line-red" style={{ originX: 0 }}
+              variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.8, delay: 1 } } }} />
+            {subtitle && <motion.p className="end-question" variants={fadeUp}>{subtitle}</motion.p>}
+            {contact && <motion.p className="contact poster-contact" variants={fadeUp}>{contact}</motion.p>}
+          </div>
+          <QrBox qr={qr} size={250} className="big" />
+        </div>
+      </Stage>
+    );
+  }
   return (
     <Stage className="stage center" variants={stagger(0.25, 0.1)}>
       <motion.h1
@@ -345,12 +445,25 @@ function StepReveal({ children, className = '' }) {
 /** Venn of three kinds of German: two overlapping circles; click a region to see its examples.
  *  Optional `origin` {letters, expansion, result, note} adds a compact "CH = Confoederatio Helvetica →
  *  Helvetism" strip above it and shrinks the circles to fit. reveal: 'click' shows the Venn on the next click. */
-function VennSlide({ title, left, right, overlap, caption, origin, reveal = 'auto' }) {
+/** A card that flips on click: German word in front, the Swiss word behind. */
+function FlipCard({ front, back, tag }) {
+  const [on, setOn] = useState(false);
+  return (
+    <button type="button" className={`flip ${on ? 'on' : ''}`} onClick={() => setOn((v) => !v)}>
+      <motion.span className="flip-inner" initial={false} animate={{ rotateY: on ? 180 : 0 }} transition={{ duration: 0.5 }}>
+        <span className="flip-face front"><b>{front}</b><small>Swiss word?</small></span>
+        <span className="flip-face back"><b>{back}</b>{tag && <small>{tag}</small>}</span>
+      </motion.span>
+    </button>
+  );
+}
+
+function VennSlide({ title, left, right, overlap, caption, origin, reveal = 'auto', quiz }) {
   const [focus, setFocus] = useState('overlap');
   const active = useIsActive();
   useEffect(() => { if (!active) setFocus('overlap'); }, [active]);
   const regions = { left, overlap, right };
-  const current = regions[focus];
+  const current = regions[focus] || overlap;
   const circle = (side, from) => (
     <motion.div
       className={`venn-circle ${side} ${focus === side ? 'focused' : ''}`}
@@ -381,13 +494,30 @@ function VennSlide({ title, left, right, overlap, caption, origin, reveal = 'aut
             <span>{overlap.sub}</span>
           </motion.button>
         </div>
-        <motion.div className={`venn-detail ${focus}`} variants={fadeUp} key={focus}>
-          <h3>{current.heading}</h3>
-          <p>{current.text}</p>
-          <div className="chips">
-            {current.examples.map((e, i) => <span key={i} className="chip">{e}</span>)}
-          </div>
-        </motion.div>
+        <div className="venn-side">
+          {focus === 'quiz' && quiz ? (
+            <motion.div className="venn-detail quiz" key="quiz" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+              <h3>{quiz.heading}</h3>
+              <div className="flip-grid">
+                {quiz.pairs.map((p, i) => <FlipCard key={i} front={p.de} back={p.ch} tag={p.origin} />)}
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div className={`venn-detail ${focus}`} variants={fadeUp} key={focus}>
+              <h3>{current.heading}</h3>
+              <p>{current.text}</p>
+              <div className="chips">
+                {current.examples.map((e, i) => <span key={i} className="chip">{e}</span>)}
+              </div>
+            </motion.div>
+          )}
+          {quiz && (
+            <button type="button" className={`quiz-btn ${focus === 'quiz' ? 'on' : ''}`}
+              onClick={() => setFocus(focus === 'quiz' ? 'overlap' : 'quiz')}>
+              {focus === 'quiz' ? '← Back to the diagram' : `▶ ${quiz.button}`}
+            </button>
+          )}
+        </div>
       </div>
       {caption && <motion.p className="caption" variants={fadeUp}>{caption}</motion.p>}
     </>
@@ -442,6 +572,59 @@ function EvidenceSlide({ title, stats = [], cards = [], footnote }) {
   );
 }
 
+/** Before/after slider: drag from the dialect sentence to the standard one. Words that change cross-fade;
+ *  words listed in `keep` (Swiss words such as Perron) stay and are marked red. */
+function DialectSlider({ from, to, keep = [], fromLabel, toLabel, run }) {
+  const [v, setV] = useState(0);
+  const track = useRef(null);
+  const dragging = useRef(false);
+  const auto = useRef(null);
+  useEffect(() => {
+    if (!run) { setV(0); return undefined; }
+    auto.current = animate(0, 1, { duration: 1.6, delay: 0.9, ease: 'easeInOut', onUpdate: setV });
+    return () => auto.current?.stop();
+  }, [run]);
+  const setFromX = (x) => {
+    const r = track.current.getBoundingClientRect();
+    setV(Math.min(1, Math.max(0, (x - r.left) / r.width)));
+  };
+  const a = from.split(' ');
+  const b = to.split(' ');
+  const aligned = a.length === b.length;
+  const isKept = (w) => keep.some((k) => w.includes(k));
+  return (
+    <div className="ds">
+      <div className="ds-sentence">
+        {aligned ? a.map((w, i) => (w === b[i] ? (
+          <span key={i} className={`ds-word ${isKept(w) ? 'kept' : ''}`}>{w}</span>
+        ) : (
+          <span key={i} className="ds-word swap">
+            <span className="ds-from" style={{ opacity: 1 - v }}>{w}</span>
+            <span className="ds-to" style={{ opacity: v }}>{b[i]}</span>
+          </span>
+        ))) : (
+          <span className="ds-word swap">
+            <span className="ds-from" style={{ opacity: 1 - v }}>{from}</span>
+            <span className="ds-to" style={{ opacity: v }}>{to}</span>
+          </span>
+        )}
+      </div>
+      <div className="ds-control">
+        <span className={`ds-end ${v < 0.5 ? 'on' : ''}`}>{fromLabel}</span>
+        <div className="ds-track" ref={track}
+          onPointerDown={(e) => { e.stopPropagation(); auto.current?.stop(); dragging.current = true; e.currentTarget.setPointerCapture?.(e.pointerId); setFromX(e.clientX); }}
+          onPointerMove={(e) => { if (dragging.current) setFromX(e.clientX); }}
+          onPointerUp={() => { dragging.current = false; }}
+          onPointerCancel={() => { dragging.current = false; }}>
+          <div className="ds-fill" style={{ width: `${v * 100}%` }} />
+          <div className="ds-handle" style={{ left: `${v * 100}%` }} />
+        </div>
+        <span className={`ds-end right ${v >= 0.5 ? 'on' : ''}`}>{toLabel}</span>
+      </div>
+    </div>
+  );
+}
+
 /** Bounded rationality: constraints narrow the scope; the "from" phrase morphs into "to". */
 function ScopeSlide({ title, author, constraints = [], from, to, example, levels }) {
   const active = useIsActive();
@@ -487,10 +670,8 @@ function ScopeSlide({ title, author, constraints = [], from, to, example, levels
         </motion.span>
       </motion.div>
       {example && (
-        <motion.div className="scope-example" animate={{ opacity: switched ? 1 : 0, y: switched ? 0 : 20 }} transition={{ duration: 0.6, delay: 0.3 }}>
-          <span className="dialect">{example.from}</span>
-          <span className="scope-arrow small">→</span>
-          <span className="standard">{example.to}</span>
+        <motion.div className="scope-example slider" animate={{ opacity: switched ? 1 : 0, y: switched ? 0 : 20 }} transition={{ duration: 0.6, delay: 0.3 }}>
+          <DialectSlider from={example.from} to={example.to} keep={example.keep} fromLabel={from} toLabel={to} run={switched} />
           {example.note && <em>{example.note}</em>}
         </motion.div>
       )}
@@ -557,7 +738,19 @@ function TableSlide({ title, columns = [], rows = [], note, size = 'normal' }) {
 }
 
 /** Conceptual agent-system diagram with a repair loop. */
-function AgentFlowSlide({ title, systemLabel, learner, goal, chain = [], loop, controller, outputs = [], resources = [], output, note, facts = [] }) {
+function AgentFlowSlide({ title, systemLabel, learner, goal, chain = [], loop, controller, outputs = [], resources = [], output, note, facts = [], run }) {
+  // `run`: a button that walks one dialogue through the pipeline, one step every `delay` ms
+  const active = useIsActive();
+  const [step, setStep] = useState(-1);
+  const steps = run?.steps || [];
+  useEffect(() => { if (!active) setStep(-1); }, [active]);
+  useEffect(() => {
+    if (step < 0 || step >= steps.length - 1) return undefined;
+    const t = setTimeout(() => setStep((s) => s + 1), run?.delay || 1800);
+    return () => clearTimeout(t);
+  }, [step, steps.length, run]);
+  const cur = step >= 0 ? steps[step] : null;
+  const runCls = (key) => (cur && cur.at === key ? ` run-${cur.state || 'active'}` : '');
   const node = (text, cls = '') => (
     <motion.div className={`flow-node ${cls}`} variants={pop}>{text}</motion.div>
   );
@@ -571,22 +764,31 @@ function AgentFlowSlide({ title, systemLabel, learner, goal, chain = [], loop, c
           {node(goal, 'goal')}
         </div>
         <motion.div className="flow-system" variants={stagger(0.12, 0.1)}>
-          <motion.div className="flow-system-label" variants={fadeUp}>{systemLabel}</motion.div>
+          <motion.div className="flow-system-label" variants={fadeUp}>
+            {systemLabel}
+            {run && (
+              <button type="button" className="run-btn" onClick={() => setStep(0)}>
+                {step === steps.length - 1 ? '↺ Run again' : step >= 0 ? `Step ${step + 1} / ${steps.length}` : `▶ ${run.button}`}
+              </button>
+            )}
+          </motion.div>
           <div className="flow-row">
             {chain.map((c, i) => (
               <span key={i} className="flow-step">
-                {node(c, c.includes('Checker') ? 'checker' : 'agent')}
+                {node(c, (c.includes('Checker') ? 'checker' : 'agent') + runCls(i))}
                 {i < chain.length - 1 && <motion.span className="flow-arrow" variants={fadeUp}>→</motion.span>}
               </span>
             ))}
             <motion.span className="flow-arrow" variants={fadeUp}>→</motion.span>
-            {node(controller, 'controller')}
+            {node(controller, 'controller' + runCls('controller'))}
           </div>
           {loop && (
-            <motion.div className="flow-loop" variants={fadeUp}>↺ {loop}</motion.div>
+            <motion.div className={`flow-loop ${cur ? 'running' : ''}`} variants={fadeUp}>
+              {cur ? <><b>{step + 1} / {steps.length}</b> {cur.text}</> : <>↺ {loop}</>}
+            </motion.div>
           )}
           <div className="flow-row small">
-            {outputs.map((o, i) => <span key={i}>{node(o, 'mini')}</span>)}
+            {outputs.map((o, i) => <span key={i}>{node(o, 'mini' + runCls('outputs'))}</span>)}
           </div>
           <div className="flow-row side">
             {resources.map((r, i) => <span key={i}>{node(r, 'resource')}</span>)}
@@ -1093,19 +1295,19 @@ const dsrX = (i) => i * (DSR_BOX.w + DSR_BOX.gap);
 const dsrCx = (i) => dsrX(i) + DSR_BOX.w / 2;
 const DSR_BOTTOM = DSR_BOX.y + DSR_BOX.h;
 const DSR_CYCLES = {
-  relevance: { x: 380, y: 0, w: 480, h: 66, color: '#4ade80',
+  relevance: { x: 380, y: 0, w: 480, h: 66, color: '#DA291C',
     paths: [
       `M440 66 V112 H${dsrCx(0)} V${DSR_BOX.y - 4}`,
       `M${dsrCx(3)} 66 V${DSR_BOX.y - 4}`,
       `M800 66 V112 H${dsrCx(4)} V${DSR_BOX.y - 4}`,
     ] },
-  rigor: { x: 0, y: 372, w: 400, h: 66, color: '#c4b5fd',
+  rigor: { x: 0, y: 372, w: 400, h: 66, color: '#111111',
     paths: [
       `M${dsrCx(1)} 372 V${DSR_BOTTOM + 4}`,
       `M350 372 V338 H${dsrCx(2) - 20} V${DSR_BOTTOM + 4}`,
       `M400 405 H600 V318 H${dsrCx(4) - 22} V${DSR_BOTTOM + 4}`,
     ] },
-  design: { x: 700, y: 372, w: 420, h: 66, color: '#60a5fa',
+  design: { x: 700, y: 372, w: 420, h: 66, color: '#2F5D9E',
     paths: [
       `M${dsrCx(4) + 22} ${DSR_BOTTOM + 2} V368`,
       `M760 372 V350 H${dsrCx(2) + 20} V${DSR_BOTTOM + 4}`,
@@ -1133,7 +1335,7 @@ function DsrSlide({ title, activities = [], cycles = [], hint, citation }) {
       <div className="dsr">
         <svg className="dsr-lines" viewBox="0 0 1236 438" width="1236" height="438">
           <defs>
-            {['#94a3b8', '#4ade80', '#c4b5fd', '#60a5fa'].map((c) => (
+            {['#8A877F', '#DA291C', '#111111', '#2F5D9E'].map((c) => (
               <marker key={c} id={`dsr-arrow-${c.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0 0 L10 5 L0 10 z" fill={c} />
               </marker>
@@ -1141,7 +1343,7 @@ function DsrSlide({ title, activities = [], cycles = [], hint, citation }) {
           </defs>
           {activities.slice(0, -1).map((_, i) => (
             <motion.path key={i} d={`M${dsrX(i) + DSR_BOX.w + 2} ${DSR_BOX.y + DSR_BOX.h / 2} H${dsrX(i + 1) - 3}`}
-              stroke="#94a3b8" strokeWidth="2" fill="none" markerEnd="url(#dsr-arrow-94a3b8)"
+              stroke="#8A877F" strokeWidth="2" fill="none" markerEnd="url(#dsr-arrow-8A877F)"
               variants={draw(0.35 + i * 0.15)} />
           ))}
           {cycles.map((c, ci) => {
@@ -1262,7 +1464,7 @@ function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [],
   const h = hypotheses.find((x) => x.id === focus);
   const litNode = (id) => !h || h.nodes.includes(id);
   const litEdge = (id) => !h || h.edges.includes(id);
-  const colors = { iv: '#14b8a6', m: '#f0a65a', dv: '#60a5fa', w: '#c4b5fd', check: '#4ade80', bench: '#94a3b8' };
+  const colors = { iv: '#DA291C', m: '#111111', dv: '#111111', w: '#8A877F', check: '#2E7D4F', bench: '#6B6A64' };
   const draw = (d) => ({ hidden: { pathLength: 0, opacity: 0 }, show: { pathLength: 1, opacity: 1, transition: { duration: 0.7, delay: d } } });
   return (
     <Stage className="stage model-stage" variants={stagger(0.08, 0.2)}>
@@ -1277,7 +1479,7 @@ function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [],
             ))}
           </defs>
           {edges.map((e, i) => (
-            <motion.path key={e.id} d={e.d} fill="none" stroke={colors[e.kind] || '#94a3b8'}
+            <motion.path key={e.id} d={e.d} fill="none" stroke={colors[e.kind] || '#6B6A64'}
               strokeWidth={h && litEdge(e.id) ? 3.5 : 2} strokeDasharray={e.future || e.kind === 'w' || e.kind === 'bench' ? '6 5' : undefined}
               markerEnd={e.noArrow ? undefined : `url(#cm-arrow-${e.kind})`}
               style={{ opacity: !litEdge(e.id) ? 0.12 : e.future ? 0.35 : 1, transition: 'opacity .3s' }}
@@ -1363,25 +1565,45 @@ function RoadmapSlide({ title, question, stages = [], growth, note }) {
   );
 }
 
-/** Two (or more) compact tables side by side, each with its own heading. */
-function TablesSlide({ title, tables = [], note }) {
+/** Two (or more) compact tables side by side, each with its own heading.
+ *  Optional `levels` {label, items: ['A1', …]} adds a switch; cells (and headers) with `byLevel: [...]`
+ *  then show only the chosen level's value. */
+function TablesSlide({ title, tables = [], note, levels }) {
+  const active = useIsActive();
+  const [lv, setLv] = useState(-1);
+  useEffect(() => { if (!active) setLv(-1); }, [active]);
+  const show = (c) => {
+    if (!c || typeof c !== 'object') return c;
+    if (c.byLevel && lv >= 0) return <motion.span key={lv} className="lv-val" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>{c.byLevel[lv]}</motion.span>;
+    return c.reveal ? <RevealText>{c.text}</RevealText> : c.text;
+  };
   return (
     <Stage>
-      <Title>{title}</Title>
+      {levels ? (
+        <div className="title-row">
+          <Title>{title}</Title>
+          <motion.div className="lv-switch" variants={fadeUp}>
+            <span>{levels.label}</span>
+            {['All', ...levels.items].map((name, i) => (
+              <button type="button" key={name} className={lv === i - 1 ? 'on' : ''} onClick={() => setLv(i - 1)}>{name}</button>
+            ))}
+          </motion.div>
+        </div>
+      ) : <Title>{title}</Title>}
       <div className="tables-grid" style={{ gridTemplateColumns: tables.map((t) => `${t.width || 1}fr`).join(' ') }}>
         {tables.map((t, k) => (
           <motion.div key={k} className={`table-wrap small tables-cell ${t.wrap ? 'wrap' : ''}`} variants={fadeUp}>
             <p className="bench-chart-label">{t.heading}</p>
             <table className="deck-table">
-              <thead><tr>{t.columns.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
+              <thead><tr>{t.columns.map((c, i) => <th key={i}>{show(c)}</th>)}</tr></thead>
               <tbody>
                 {t.rows.map((r, i) => (
                   <tr key={i} className={r.muted ? 'muted-row' : ''}>
                     {(r.cells || r).map((c, j) => {
                       const obj = c && typeof c === 'object';
                       return (
-                        <td key={j} className={obj && c.best ? 'best' : ''}>
-                          {obj ? (c.reveal ? <RevealText>{c.text}</RevealText> : c.text) : c}
+                        <td key={j} className={`${obj && c.best ? 'best' : ''} ${obj && c.byLevel && lv >= 0 ? 'lv-on' : ''}`}>
+                          {show(c)}
                         </td>
                       );
                     })}
@@ -1394,6 +1616,40 @@ function TablesSlide({ title, tables = [], note }) {
       </div>
       {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
     </Stage>
+  );
+}
+
+/** Route line: the deck's parts as stations on a railway line. `part` (1-based) is the current station;
+ *  the line runs in from the last station each time the slide opens. `big` is the agenda on the title slide. */
+export function RouteLine({ part = 0, labels = [], big = false }) {
+  const active = useIsActive();
+  const n = labels.length;
+  const pct = (i) => (n > 1 ? (Math.max(0, i) / (n - 1)) * 100 : 0);
+  const cur = part - 1;
+  const doneTo = big ? 100 : pct(cur);
+  const doneFrom = big ? 0 : pct(cur - 0.55);
+  return (
+    <div className={`route ${big ? 'big' : ''}`}>
+      <div className="route-track">
+        <div className="route-rail" />
+        <motion.div className="route-done" initial={false}
+          animate={active ? { width: [`${doneFrom}%`, `${doneTo}%`] } : { width: `${doneFrom}%` }}
+          transition={{ duration: big ? 1.4 : 0.9, delay: big ? 0.8 : 0.2, ease: 'easeInOut' }} />
+        {labels.map((l, i) => {
+          const state = big ? '' : i < cur ? 'past' : i === cur ? 'on' : '';
+          return (
+            <motion.span key={i} className={`route-stop ${state}`} style={{ left: `${pct(i)}%` }} initial={false}
+              animate={active && (state === 'on' || big) ? { scale: [0.4, 1.35, 1] } : { scale: 1 }}
+              transition={{ duration: 0.6, delay: big ? 0.9 + i * 0.3 : 0.9 }}>
+              {big && <b>{i + 1}</b>}
+            </motion.span>
+          );
+        })}
+        {labels.map((l, i) => (
+          <span key={`l${i}`} className={`route-label ${!big && i === cur ? 'on' : ''}`} style={{ left: `${pct(i)}%` }}>{l}</span>
+        ))}
+      </div>
+    </div>
   );
 }
 

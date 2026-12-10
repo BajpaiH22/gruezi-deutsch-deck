@@ -54,6 +54,9 @@ export const phaseLabels = ['Understand', 'Engineer', 'Evaluate', 'Refine', 'Dep
 // The four parts of the talk, shown top right on main slides with `part: 1…4`.
 export const partLabels = ['Why', 'Literature & design', 'The tool', 'Next steps'];
 
+// Public link of this deck: shown as a QR code on the title and end slides.
+const deckLink = { url: 'https://bajpaih22.github.io/gruezi-deutsch-deck/', label: 'Open the slides on your phone' };
+
 export const slides = [
   // ═══ MAIN DECK: 15 slides in four parts (9 Dec 2026) ═══════════════
   // Part 1 · Why · Part 2 · Literature & design · Part 3 · The tool · Part 4 · Next steps
@@ -63,9 +66,13 @@ export const slides = [
     kicker: 'DPE project · Grüezi Deutsch',
     title: 'Grüezi Deutsch',
     subtitle: 'Helping newcomers practise the German Switzerland actually speaks',
+    poster: true,       // big left-aligned poster title; letters flip like a departure board
+    agenda: partLabels, // the four parts as stations of a route
+    qr: deckLink,
     notes: `OPENING (≈ 30 s)
 Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app that helps newcomers practise the High German of Switzerland.
-Our  goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
+Our goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
+(Optional) The QR code opens these slides on your phone.
 ▶ NEXT`,
   },
 
@@ -95,9 +102,9 @@ Our  goal is simple: help people integrate in Switzerland better and faster. Lea
     footnote: 'Interviews in the appendix.',
     notes: `PART 1 · Need (≈ 5 min)
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
-We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes. 
-to verify the problem - we did more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews. 
-
+We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes.
+To verify the problem, we did more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
+▶ NEXT`,
   },
 
   {
@@ -130,11 +137,24 @@ to verify the problem - we did more than 50 informal conversations, more than 10
       examples: ['„Der Zug fährt ab Perron 3.“', '„Mein Velo ist weg.“', 'Strasse (ss, never ß)', '„Grüezi“'],
     },
     caption: 'Click a circle or the overlap to see examples. Grüezi Deutsch works in the overlap.',
+    // quiz: the audience guesses the Swiss word, a click flips the card (words from the examples above)
+    quiz: {
+      button: 'Quiz: what do the Swiss say?',
+      heading: 'What do the Swiss say?',
+      pairs: [
+        { de: 'Fahrrad', ch: 'Velo', origin: 'from French: vélo' },
+        { de: 'Bahnsteig', ch: 'Perron', origin: 'from French' },
+        { de: 'Fahrkarte', ch: 'Billett', origin: 'from French: billet' },
+        { de: 'Bürgersteig', ch: 'Trottoir', origin: 'from French' },
+        { de: 'Straße', ch: 'Strasse', origin: 'ss, never ß' },
+      ],
+    },
     notes: `[≈ 60 s] Let me show you the difference. Why is Switzerland "CH"? It stands for Confoederatio Helvetica, the Latin name of the country. From Helvetica comes the word Helvetism: a word or usage that is typical of Switzerland.
 ▶ NEXT (the diagram appears)
 On the left, Hochdeutsch: the standard German of courses and textbooks, for example Fahrrad or Bahnsteig.
 ▶ CLICK the right circle: Helvetisms, Swiss words like Velo, Perron or Billett. Many came from French.
 ▶ CLICK the overlap: Swiss Standard German. Standard grammar, but Swiss words, Swiss conventions, and never an ß. This overlap is what newcomers actually meet every day, and this is where our app works.
+▶ CLICK "Quiz" (optional, ≈ 30 s): read the German word, ask the room for the Swiss word, then click the card to flip it. Velo, Perron, Billett: most came from French.
 ▶ NEXT`,
   },
 
@@ -154,6 +174,7 @@ On the left, Hochdeutsch: the standard German of courses and textbooks, for exam
       from: '„Wo isch de Perron 3?“',
       to: '„Wo ist der Perron 3?“',
       note: 'We keep the Swiss words (Perron) but not the dialect. Dialects differ by region and are out of scope for this prototype.',
+      keep: ['Perron'], // marked red in the slider: the Swiss word stays
     },
     levels: {
       label: 'Levels in the app:',
@@ -166,6 +187,7 @@ On the left, Hochdeutsch: the standard German of courses and textbooks, for exam
     notes: `[≈ 45 s] We could not do everything, so we set limits on purpose. Herbert Simon calls this bounded rationality: we decide within limits of time, information and brainpower. For us: one semester, interviews plus course knowledge, and four people.
 (The phrase changes by itself; click it to replay.)
 So we did not choose Schweizerdeutsch, the dialect. It differs from region to region and has no standard spelling. We chose Swiss Standard German: "Wo isch de Perron 3?" becomes "Wo ist der Perron 3?". We keep the Swiss word Perron, but not the dialect.
+▶ DRAG the red handle back and forth: "isch" and "de" change, the red word Perron stays.
 And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss fide language tests for migrants.
 ▶ NEXT`,
   },
@@ -372,6 +394,20 @@ Now, Part 3: the tool.
     ],
     output: 'Dialogue + Swiss vocabulary explanations',
     note: 'Conceptual view.',
+    // "Run one dialogue": walks one dialogue through the pipeline, one step every `delay` ms
+    run: {
+      button: 'Run one dialogue',
+      delay: 1900,
+      steps: [
+        { at: 0, text: 'Planner: decides the turns and where each target word goes' },
+        { at: 1, text: 'Writer: writes the dialogue from the plan' },
+        { at: 2, state: 'fail', text: 'Checker: measures the dialogue in Python and flags the lines that break a rule' },
+        { at: 3, text: 'Repairer: fixes only the flagged lines (loop 1 of at most 3)' },
+        { at: 2, state: 'pass', text: 'Checker: every check passes' },
+        { at: 'controller', text: 'Output Controller: adds exercises and comprehension questions' },
+        { at: 'outputs', state: 'pass', text: 'Ready: dialogue, exercises and questions for the learner' },
+      ],
+    },
     facts: [
       'Not one big prompt: plan the target words → write → check in Python → repair only the flagged lines.',
       'Repairs at temperature 0.3, so fixes repeat; every call has a token cap (one uncapped call took 9 minutes).',
@@ -379,6 +415,7 @@ Now, Part 3: the tool.
     notes: `PART 3 · THE TOOL (≈ 4 min)
 [≈ 70 s] This is the architecture. The learner chooses a situation, a level and target words.
 Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control. So the orchestrator, pipeline.py, runs four roles: the planner decides the turns and where each target word goes; the writer writes from that plan; a deterministic checker, in Python, measures the dialogue; and the repairer fixes only the lines the checker flagged, at most three times.
+▶ CLICK "Run one dialogue" (top right of the box) and narrate as it runs: plan, write, the checker turns red, repair, the checker turns green, output. About 13 seconds.
 Then the output controller adds exercises and comprehension questions. Underneath: the language resources, SQLite memory for each learner's progress, and logging for evaluation.
 Two settings matter: repairs run at temperature 0.3, so fixes are repeatable, and every call has a token limit. Without one, a single call once took nine minutes.
 This is a conceptual view: not every box is a separate agent in the code.
@@ -433,19 +470,21 @@ These are our own experiments, not independent benchmarks.
     type: 'tables',
     part: 3,
     title: 'How we measure and tune the tool',
+    // level switch: cells with byLevel show only the chosen level's value
+    levels: { label: 'Show level', items: ['A1', 'A2', 'B1'] },
     tables: [
       {
         heading: 'How we measure a dialogue (fail → repair)',
         width: 1,
-        columns: ['Check', 'A1 / A2 / B1'],
+        columns: ['Check', { text: 'A1 / A2 / B1', byLevel: ['A1', 'A2', 'B1'] }],
         rows: [
-          ['Words above the level (spaCy vs Goethe / Hueber lists)', '≤ 3% / 5% / 5%'],
-          ['Average sentence length', '≤ 8 / 10 / 14 words'],
-          ['Subordinate clauses per sentence', '≤ 0.1 / 0.3 / 0.6'],
-          ['Readability (Flesch, German)', '≥ 80 / 70 / 55'],
+          ['Words above the level (spaCy vs Goethe / Hueber lists)', { text: '≤ 3% / 5% / 5%', byLevel: ['≤ 3%', '≤ 5%', '≤ 5%'] }],
+          ['Average sentence length', { text: '≤ 8 / 10 / 14 words', byLevel: ['≤ 8 words', '≤ 10 words', '≤ 14 words'] }],
+          ['Subordinate clauses per sentence', { text: '≤ 0.1 / 0.3 / 0.6', byLevel: ['≤ 0.1', '≤ 0.3', '≤ 0.6'] }],
+          ['Readability (Flesch, German)', { text: '≥ 80 / 70 / 55', byLevel: ['≥ 80', '≥ 70', '≥ 55'] }],
           ['Every target word', '≥ 2 uses'],
           ['Grammar and spelling (LanguageTool de-CH)', '0 errors'],
-          ['Dialogue length', '80 / 85 / 100 words, +20'],
+          ['Dialogue length', { text: '80 / 85 / 100 words, +20', byLevel: ['80 words, +20', '85 words, +20', '100 words, +20'] }],
           { muted: true, cells: ['Advice only: German-German words, overused target words', '—'] },
           { muted: true, cells: ['Logged per run: pass rate, loops, time, cost', 'benchmark'] },
         ],
@@ -461,14 +500,14 @@ These are our own experiments, not independent benchmarks.
           ['Temperature', '0.7 write · 0.3 repair', 'Varied dialogues, repeatable fixes'],
           ['Token cap · timeout', '16–24k · 240 s', 'One uncapped call ran 524 s'],
           ['Repair loops', 'Max 3 + fallback', 'Stops repairs going in circles'],
-          ['Length target', '80 / 85 / 100 words', 'One limit for all failed at B1'],
+          ['Length target', { text: '80 / 85 / 100 words', byLevel: ['80 words', '85 words', '100 words'] }, 'One limit for all failed at B1'],
           ['Target-word uses', '2–3, never more', '“At least 3” caused overuse'],
           ['Drafts per plan', '1', 'Best of 3 did not help'],
         ],
       },
     ],
     note: 'ß becomes ss before checking. Every setting was tested on the same inputs before it was kept.',
-    notes: `[≈ 90 s] On the left: how we know a dialogue is good. Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
+    notes: `[≈ 90 s] On the left: how we know a dialogue is good. (▶ CLICK A1, then B1, top right: the limits get looser as the level rises.) Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
 On the right: what we can tune. Each setting is one line in config.py and was tested on the same inputs before we kept it. DeepSeek for quality. Reasoning off: from 63.5 to 8.7 seconds and 90 percent cheaper. One provider ignored that setting, so we skip it. Temperature 0.7 for writing, 0.3 for repairs. Token caps, at most three repair loops, length targets per level, and two to three uses per target word.
 The evidence for each change is in the appendix.
 So the tool works technically. But does it help learners? That is Part 4.
@@ -542,10 +581,11 @@ Study 5: interviews with parents and teachers for the children's group, then chi
     title: 'Danke · Merci · Grazie',
     subtitle: 'Questions?',
     contact: 'Grüezi Deutsch · DPE project, BFH',
+    qr: deckLink, // poster end slide with a big QR code
     notes: `CLOSING (≈ 20 s)
 To sum up: we built a tool for a gap we lived ourselves. It works technically, and we know exactly how to test whether it helps learners.
 Leaving your country and your family is brave enough; we want to make arriving a little easier.
-Danke, merci, grazie. We look forward to your questions.
+Danke, merci, grazie. We look forward to your questions. The QR code opens these slides on your phone.
 (For Q&A: the appendix comes after this slide; the demo video is Appendix 1. Option+O opens the overview to jump to any slide.)`,
   },
 

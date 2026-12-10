@@ -1,6 +1,6 @@
-import { Deck, Slide, Notes, DefaultTemplate, fadeTransition } from 'spectacle';
+import { Deck, Slide, Notes, FlexBox, Box, FullScreen, fadeTransition } from 'spectacle';
 import { slides, deckTitle, phaseLabels, partLabels } from './content.js';
-import { layouts, PhaseTracker } from './components/layouts.jsx';
+import { layouts, PhaseTracker, RouteLine } from './components/layouts.jsx';
 import { theme } from './theme.js';
 
 export default function App() {
@@ -13,7 +13,12 @@ export default function App() {
   return (
     <Deck
       theme={theme}
-      template={() => <DefaultTemplate color="#94a3b8" />}
+      template={() => (
+        // only the full-screen button: the route line (bottom right) and page number replace the progress dots
+        <FlexBox justifyContent="space-between" position="absolute" bottom={0} width={1}>
+          <Box padding="0 1em"><FullScreen color="#6B6A64" /></Box>
+        </FlexBox>
+      )}
       transition={fadeTransition}
     >
       {shown.map((s, i) => {
@@ -26,7 +31,7 @@ export default function App() {
             ) : (
               <p className="error">Unknown slide type: “{type}”</p>
             )}
-            {part && <PhaseTracker phase={part} labels={partLabels} />}
+            {part && <RouteLine part={part} labels={partLabels} />}
             {!part && phase && <PhaseTracker phase={phase} labels={phaseLabels} />}
             <div className="page-number">
               {isBackup ? `Appendix ${i - main.length + 1} / ${backup.length}` : `${i + 1} / ${main.length}`}
