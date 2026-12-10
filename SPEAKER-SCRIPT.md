@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-15 slides · about 2081 words · about 16 minutes at a calm pace.
+15 slides · about 2077 words · about 16 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -17,11 +17,11 @@ Cues in the script: **▶ NEXT** = press → · **▶ CLICK** = click on the sli
 
 OPENING (≈ 30 s)
 
-Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app that helps newcomers practise the German that Switzerland actually speaks.
+Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app that helps newcomers practise the High German of Switzerland.
 
-Our big goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
+Our goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
 
-We will go through four parts: why we built it, the literature and our research design, the tool itself, and what comes next.
+(Optional) The QR code opens these slides on your phone.
 
 **▶ NEXT**
 
@@ -36,11 +36,9 @@ PART 1 · Need (≈ 5 min)
 
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
 
-We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes. Then we noticed: the Hochdeutsch at the station, at the Gemeinde or at the doctor's is not exactly the Hochdeutsch of our courses.
+We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes.
 
-Why did we choose this idea? We asked other newcomers: more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews. They told us the same thing, and the tools they use, courses, textbooks and ChatGPT, all teach German as it is spoken in Germany.
-
-Why did we keep going? The interviews confirmed the need, a first prototype for the levels A1 to B1 fits into one semester, and one interview showed us a second user group. I will come back to that in a moment.
+To verify the problem, we did more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
 
 **▶ NEXT**
 
@@ -56,6 +54,8 @@ On the left, Hochdeutsch: the standard German of courses and textbooks, for exam
 
 **▶ CLICK** the overlap: Swiss Standard German. Standard grammar, but Swiss words, Swiss conventions, and never an ß. This overlap is what newcomers actually meet every day, and this is where our app works.
 
+**▶ CLICK** "Quiz" (optional, ≈ 30 s): read the German word, ask the room for the Swiss word, then click the card to flip it. Velo, Perron, Billett: most came from French.
+
 **▶ NEXT**
 
 ### 4 · Scope
@@ -65,6 +65,8 @@ On the left, Hochdeutsch: the standard German of courses and textbooks, for exam
 (The phrase changes by itself; click it to replay.)
 
 So we did not choose Schweizerdeutsch, the dialect. It differs from region to region and has no standard spelling. We chose Swiss Standard German: "Wo isch de Perron 3?" becomes "Wo ist der Perron 3?". We keep the Swiss word Perron, but not the dialect.
+
+▶ DRAG the red handle back and forth: "isch" and "de" change, the red word Perron stays.
 
 And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss fide language tests for migrants.
 
@@ -154,6 +156,8 @@ PART 3 · THE TOOL (≈ 4 min)
 
 Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control. So the orchestrator, pipeline.py, runs four roles: the planner decides the turns and where each target word goes; the writer writes from that plan; a deterministic checker, in Python, measures the dialogue; and the repairer fixes only the lines the checker flagged, at most three times.
 
+**▶ CLICK** "Run one dialogue" (top right of the box) and narrate as it runs: plan, write, the checker turns red, repair, the checker turns green, output. About 13 seconds.
+
 Then the output controller adds exercises and comprehension questions. Underneath: the language resources, SQLite memory for each learner's progress, and logging for evaluation.
 
 Two settings matter: repairs run at temperature 0.3, so fixes are repeatable, and every call has a token limit. Without one, a single call once took nine minutes.
@@ -178,7 +182,7 @@ These are our own experiments, not independent benchmarks.
 
 ### 12 · How we measure and tune the tool
 
-[≈ 90 s] On the left: how we know a dialogue is good. Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
+[≈ 90 s] On the left: how we know a dialogue is good. (**▶ CLICK** A1, then B1, top right: the limits get looser as the level rises.) Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
 
 On the right: what we can tune. Each setting is one line in config.py and was tested on the same inputs before we kept it. DeepSeek for quality. Reasoning off: from 63.5 to 8.7 seconds and 90 percent cheaper. One provider ignored that setting, so we skip it. Temperature 0.7 for writing, 0.3 for repairs. Token caps, at most three repair loops, length targets per level, and two to three uses per target word.
 
@@ -233,7 +237,7 @@ To sum up: we built a tool for a gap we lived ourselves. It works technically, a
 
 Leaving your country and your family is brave enough; we want to make arriving a little easier.
 
-Danke, merci, grazie. We look forward to your questions.
+Danke, merci, grazie. We look forward to your questions. The QR code opens these slides on your phone.
 
 (For Q&A: the appendix comes after this slide; the demo video is Appendix 1. Option+O opens the overview to jump to any slide.)
 

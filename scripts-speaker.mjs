@@ -33,5 +33,5 @@ main.forEach((s, i) => {
   md += String(s.notes || '').split('\n').filter((l) => l.trim())
     .map((l) => l.replace(/▶ (NEXT|CLICK)/g, '**▶ $1**')).join('\n\n') + '\n\n';
 });
-writeFileSync('SPEAKER-SCRIPT.md', md);
+writeFileSync(new URL('./SPEAKER-SCRIPT.md', import.meta.url), md); // always next to this script
 console.log(`SPEAKER-SCRIPT.md: ${main.length} slides, ${total} words`);
