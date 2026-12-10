@@ -17,6 +17,12 @@ acknowledgement, interviews) are in [`src/content.js`](src/content.js); the back
 
 If the Actions run turns red, a quote or comma is probably missing; open the run to see the line.
 
+## PowerPoint and PDF versions
+
+- **PowerPoint (editable):** `npm install`, then `node scripts-pptx.mjs` writes `Gruezi-Deutsch-slides.pptx` from `src/content.js`
+  (main slides + appendix, speaker notes, the demo video from `public/demo 1.mp4`). Interactions become static.
+- **PDF:** open the deck with `?exportMode=true` (no animation, all content shown) and print to PDF with background graphics.
+
 ## Edit locally
 
 ```bash
