@@ -16,7 +16,7 @@ ${main.length} slides · about ${total} words · about ${Math.round(total / 130)
 
 1. **Audience window:** open https://bajpaih22.github.io/gruezi-deutsch-deck/ on the projector screen and make it full screen (the icon bottom left, or Ctrl+Cmd+F on a Mac).
 2. **Presenter window:** in the same browser, open https://bajpaih22.github.io/gruezi-deutsch-deck/?presenterMode=true on your laptop. It shows the notes, a timer, the current and the next slide. Both windows stay in sync.
-3. Use the presenter window to move: → or Space for next, ← for back. Option+O shows an overview of all slides (also the appendix after the end; the demo video is Appendix 1).
+3. Use the presenter window to move: → or Space for next, ← for back. Option+O shows an overview of all slides, including the appendix after the end slide (references, resources, design links, acknowledgement and the six interviews). The demo video is slide 10. The older backup slides are a separate deck: https://bajpaih22.github.io/gruezi-deutsch-deck/backup.html
 4. One screen only: press Option+P (Alt+P on Windows) to switch between the slide and the presenter view.
 5. On a Mac, set the projector to **extended display** (System Settings → Displays), not mirroring, so the notes stay on your laptop.
 

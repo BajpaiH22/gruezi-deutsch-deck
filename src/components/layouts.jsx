@@ -1705,7 +1705,7 @@ function FlipList({ rows = [], allLabel = 'Show all', hideLabel = 'Hide all' }) 
 /** Two (or more) compact tables side by side, each with its own heading.
  *  Optional `levels` {label, items: ['A1', …]} adds a switch; cells (and headers) with `byLevel: [...]`
  *  then show only the chosen level's value. */
-function TablesSlide({ title, tables = [], note, levels }) {
+function TablesSlide({ title, tables = [], note, levels, size }) {
   const active = useIsActive();
   const [lv, setLv] = useState(-1);
   useEffect(() => { if (!active) setLv(-1); }, [active]);
@@ -1729,7 +1729,7 @@ function TablesSlide({ title, tables = [], note, levels }) {
       ) : <Title>{title}</Title>}
       <div className="tables-grid" style={{ gridTemplateColumns: tables.map((t) => `${t.width || 1}fr`).join(' ') }}>
         {tables.map((t, k) => (
-          <motion.div key={k} className={`table-wrap small tables-cell ${t.wrap ? 'wrap' : ''}`} variants={fadeUp}>
+          <motion.div key={k} className={`table-wrap small tables-cell ${t.wrap ? 'wrap' : ''} ${size === 'xsmall' ? 'xsmall' : ''}`} variants={fadeUp}>
             <p className="bench-chart-label">{t.heading}</p>
             {t.flip ? <FlipList rows={t.rows} allLabel={t.flip.all} hideLabel={t.flip.hide} /> : (
             <table className="deck-table">
@@ -1792,6 +1792,42 @@ export function RouteLine({ part = 0, labels = [], big = false }) {
   );
 }
 
+/** One reference or link: text, then a clickable DOI (https://doi.org/…) or URL. */
+function RefItem({ it }) {
+  const href = it.doi ? `https://doi.org/${it.doi}` : it.url;
+  const shown = it.doi ? href : href && href.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  return (
+    <li className="ref-item">
+      {it.text}{href && <>{' '}<a href={href} target="_blank" rel="noopener noreferrer">{shown}</a></>}
+    </li>
+  );
+}
+
+/** References or link lists. `items` [{text, doi?, url?}] flow in `columns`; or `groups` [{heading, items}] side by side. */
+function ReferencesSlide({ title, items = [], groups = [], note, columns = 2 }) {
+  return (
+    <Stage variants={stagger(0.08, 0.1)}>
+      <Title>{title}</Title>
+      {items.length > 0 && (
+        <motion.ul className="refs" style={{ columnCount: columns }} variants={fadeUp}>
+          {items.map((it, i) => <RefItem key={i} it={it} />)}
+        </motion.ul>
+      )}
+      {groups.length > 0 && (
+        <div className="ref-groups" style={{ gridTemplateColumns: `repeat(${Math.min(columns, groups.length)}, minmax(0, 1fr))` }}>
+          {groups.map((g, k) => (
+            <motion.div key={k} className="ref-group" variants={fadeUp}>
+              <p className="bench-chart-label">{g.heading}</p>
+              <ul className="refs links">{g.items.map((it, i) => <RefItem key={i} it={it} />)}</ul>
+            </motion.div>
+          ))}
+        </div>
+      )}
+      {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
+    </Stage>
+  );
+}
+
 /** Small 1–5 phase tracker shown in the corner of process slides. */
 export function PhaseTracker({ phase, labels = [] }) {
   return (
@@ -1837,4 +1873,5 @@ export const layouts = {
   model: ModelSlide,
   roadmap: RoadmapSlide,
   tables: TablesSlide,
+  references: ReferencesSlide,
 };

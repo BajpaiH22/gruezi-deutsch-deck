@@ -3,12 +3,14 @@ import { slides, deckTitle, phaseLabels, partLabels } from './content.js';
 import { layouts, PhaseTracker, RouteLine } from './components/layouts.jsx';
 import { theme } from './theme.js';
 
-export default function App() {
-  document.title = deckTitle;
-  // `hidden: true` keeps a slide in content.js without showing it.
-  // `backup: true` moves a slide to the backup section after the main deck (for Q&A).
-  const main = slides.filter((s) => !s.hidden && !s.backup);
-  const backup = slides.filter((s) => !s.hidden && s.backup);
+// `deck`: the slide list; kind 'backup' = the separate backup deck (backup.html), numbered "Backup n / N".
+export default function App({ deck = slides, title = deckTitle, kind = 'main' }) {
+  document.title = title;
+  // `hidden: true` keeps a slide in the file without showing it.
+  // `backup: true` moves a slide to the appendix after the end slide (main deck only).
+  const visible = deck.filter((s) => !s.hidden);
+  const main = kind === 'backup' ? visible : visible.filter((s) => !s.backup);
+  const backup = kind === 'backup' ? [] : visible.filter((s) => s.backup);
   const shown = [...main, ...backup];
   return (
     <Deck
@@ -34,7 +36,8 @@ export default function App() {
             {part && <RouteLine part={part} labels={partLabels} />}
             {!part && phase && <PhaseTracker phase={phase} labels={phaseLabels} />}
             <div className="page-number">
-              {isBackup ? `Appendix ${i - main.length + 1} / ${backup.length}` : `${i + 1} / ${main.length}`}
+              {kind === 'backup' ? `Backup ${i + 1} / ${main.length}`
+                : isBackup ? `Appendix ${i - main.length + 1} / ${backup.length}` : `${i + 1} / ${main.length}`}
             </div>
             {notes && (
               <Notes>

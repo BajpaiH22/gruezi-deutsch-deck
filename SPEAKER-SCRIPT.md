@@ -1,13 +1,13 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-15 slides · about 2153 words · about 17 minutes at a calm pace.
+16 slides · about 2312 words · about 18 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
 1. **Audience window:** open https://bajpaih22.github.io/gruezi-deutsch-deck/ on the projector screen and make it full screen (the icon bottom left, or Ctrl+Cmd+F on a Mac).
 2. **Presenter window:** in the same browser, open https://bajpaih22.github.io/gruezi-deutsch-deck/?presenterMode=true on your laptop. It shows the notes, a timer, the current and the next slide. Both windows stay in sync.
-3. Use the presenter window to move: → or Space for next, ← for back. Option+O shows an overview of all slides (also the appendix after the end; the demo video is Appendix 1).
+3. Use the presenter window to move: → or Space for next, ← for back. Option+O shows an overview of all slides, including the appendix after the end slide (references, resources, design links, acknowledgement and the six interviews). The demo video is slide 10. The older backup slides are a separate deck: https://bajpaih22.github.io/gruezi-deutsch-deck/backup.html
 4. One screen only: press Option+P (Alt+P on Windows) to switch between the slide and the presenter view.
 5. On a Mac, set the projector to **extended display** (System Settings → Displays), not mirroring, so the notes stay on your laptop.
 
@@ -21,7 +21,7 @@ Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app th
 
 Our goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
 
-(Optional) Two QR codes: the left one opens the app, the right one these slides.
+(Optional) The QR code opens these slides on your phone.
 
 **▶ NEXT**
 
@@ -150,11 +150,29 @@ Now, Part 3: the tool.
 
 ## Part 3 · The tool
 
-### 10 · Architecture: one job, four steps
+### 10 · Demo: registering at the Gemeinde, A1 and A2
 
-PART 3 · THE TOOL (≈ 4 min)
+PART 3 · THE TOOL (≈ 5 min)
 
-[≈ 70 s] This is the architecture. The learner chooses a situation, a level and target words.
+[≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
+
+(0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words. Then: generate. Instead of a spinner, the learner sees each step: plan, write, check.
+
+(10–21 s) The A1 dialogue and its metrics: it passed after one repair loop, with 0 percent words above the level, readability 86 and 72 words.
+
+(21–24 s) Below the dialogue: the exercises, such as sentence order and comprehension questions.
+
+(24–27 s) "Wörter wiederholen": the target words come back for spaced review.
+
+(27–39 s) The same situation at A2, with new target words like Ausweis, Kopie and Familienstand: ready in about 6.5 seconds, a longer dialogue, and its metrics.
+
+(39–43 s) The benchmark page: every dialogue is logged and checked. Here, two dialogues, both passed within three loops, 9.9 seconds on average.
+
+**▶ NEXT**
+
+### 11 · Architecture: one job, four steps
+
+[≈ 70 s] Behind what you just saw: this is the architecture. The learner chooses a situation, a level and target words.
 
 Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control. So the orchestrator, pipeline.py, runs four roles: the planner decides the turns and where each target word goes; the writer writes from that plan; a deterministic checker, in Python, measures the dialogue; and the repairer fixes only the lines the checker flagged, at most three times.
 
@@ -168,7 +186,7 @@ This is a conceptual view: not every box is a separate agent in the code.
 
 **▶ NEXT**
 
-### 11 · Prompting techniques and model choice
+### 12 · Prompting techniques and model choice
 
 [≈ 75 s] Two engineering choices make the dialogues good: how we prompt, and which model writes.
 
@@ -182,13 +200,13 @@ These are our own experiments, not independent benchmarks.
 
 **▶ NEXT**
 
-### 12 · How we measure and tune the tool
+### 13 · How we measure and tune the tool
 
 [≈ 90 s] On the left: how we know a dialogue is good. (**▶ CLICK** A1, then B1, top right: the limits get looser as the level rises.) Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
 
 On the right: what we can tune. Each setting is one line in config.py and was tested on the same inputs before we kept it. DeepSeek for quality. Reasoning off: from 63.5 to 8.7 seconds and 90 percent cheaper. One provider ignored that setting, so we skip it. Temperature 0.7 for writing, 0.3 for repairs. Token caps, at most three repair loops, length targets per level, and two to three uses per target word.
 
-The evidence for each change is in the appendix.
+The evidence for each change is in the backup slides.
 
 So the tool works technically. But does it help learners? That is Part 4.
 
@@ -199,7 +217,7 @@ So the tool works technically. But does it help learners? That is Part 4.
 
 ## Part 4 · Next steps
 
-### 13 · Future work: how the study grows
+### 14 · Future work: how the study grows
 
 PART 4 · NEXT STEPS (≈ 3 min)
 
@@ -215,7 +233,7 @@ The order follows the FEDS framework: from cheap, artificial tests towards real 
 
 **▶ NEXT**
 
-### 14 · Five studies, and how to run them
+### 15 · Five studies, and how to run them
 
 [≈ 60 s] And this is how to run each study.
 
@@ -233,7 +251,7 @@ Study 5: interviews with parents and teachers for the children's group, then chi
 
 **▶ NEXT**
 
-### 15 · Danke · Merci · Grazie
+### 16 · Danke · Merci · Grazie
 
 CLOSING (≈ 20 s)
 
@@ -241,7 +259,7 @@ To sum up: we built a tool for a gap we lived ourselves. It works technically, a
 
 Leaving your country and your family is brave enough; we want to make arriving a little easier.
 
-Danke, merci, grazie. We look forward to your questions. The QR codes open the app and these slides on your phone.
+Danke, merci, grazie. We look forward to your questions. The QR code opens the app: try it yourself.
 
-(For Q&A: the appendix comes after this slide; the demo video is Appendix 1. Option+O opens the overview to jump to any slide.)
+(For Q&A: the appendix after this slide has the references, resources, design links, acknowledgement and the six interviews. The older backup slides are a separate deck: backup.html. Option+O opens the overview.)
 
