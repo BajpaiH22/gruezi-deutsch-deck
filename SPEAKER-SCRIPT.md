@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-15 slides · about 2077 words · about 16 minutes at a calm pace.
+15 slides · about 2145 words · about 17 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -37,6 +37,8 @@ PART 1 · Need (≈ 5 min)
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
 
 We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes.
+
+▶ ASK the room: how many newcomers do you think we talked to? **▶ NEXT**: the numbers count up.
 
 To verify the problem, we did more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
 
@@ -111,7 +113,7 @@ PART 2 · LITERATURE & RESEARCH DESIGN (≈ 3 min)
 
 **▶ NEXT** (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
 
-On the right, what we did in the tool, and why, with the literature behind each decision. At most 5 percent of words above the level, because learners need about 95 percent known words to understand a text. Every target word at least twice, because new words need repeated encounters, plus spaced review. Python checks the level after writing, because asking a model for a level is not enough, and models struggle to fix their own mistakes without outside feedback; so the checker tells the repairer exactly what is wrong. And a Helvetism list, because Swiss Standard German is a standard variety of its own.
+On the right, what we did in the tool, and why, with the literature behind each decision. (**▶ CLICK** a card to turn it over, or "Show all reasons".) At most 5 percent of words above the level, because learners need about 95 percent known words to understand a text. Every target word at least twice, because new words need repeated encounters, plus spaced review. Python checks the level after writing, because asking a model for a level is not enough, and models struggle to fix their own mistakes without outside feedback; so the checker tells the repairer exactly what is wrong. And a Helvetism list, because Swiss Standard German is a standard variety of its own.
 
 **▶ NEXT**
 
@@ -172,7 +174,7 @@ This is a conceptual view: not every box is a separate agent in the code.
 
 On the left, our prompting techniques: role prompting; the CEFR level described in the prompt; one checked example dialogue per level; prompt chaining, so planning, writing and repairing are separate calls; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback, which sends failed checks back to the model. Chaining, placement and feedback mattered most.
 
-On the right, the model. We ran 36 dialogues per model through the same loop. DeepSeek passed all 36, with the fewest words above the level. Llama is the fastest and cheapest but passed 78 percent, and taking the best of three drafts did not help.
+On the right, the model. ▶ ASK: which model passes the most dialogues? Hands up for DeepSeek, Llama, GPT-4o-mini. **▶ NEXT**: the bars race. We ran 36 dialogues per model through the same loop. DeepSeek passed all 36, with the fewest words above the level. Llama is the fastest and cheapest but passed 78 percent, and taking the best of three drafts did not help.
 
 Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
 
@@ -218,6 +220,8 @@ The order follows the FEDS framework: from cheap, artificial tests towards real 
 [≈ 60 s] And this is how to run each study.
 
 Study 1, the interviews, is done.
+
+(Study 2 is highlighted; click another row to focus it, or click the highlighted row to show all.)
 
 Study 2 tests this prototype, RQ1: newcomers use both tools in counterbalanced order, compared the way Lin and Lin compared a tutor with ChatGPT. We measure usefulness and ease of use with the Technology Acceptance Model, and usability with SUS.
 

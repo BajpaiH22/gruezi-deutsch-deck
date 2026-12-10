@@ -80,6 +80,7 @@ Our goal is simple: help people integrate in Switzerland better and faster. Leav
     type: 'evidence',
     part: 1,
     title: 'Why we had this idea',
+    guess: 'Guess first: how many newcomers did we talk to?', // numbers show "?" until the next click
     stats: [
       { value: 50, suffix: '+', label: 'informal conversations (not recorded)' },
       { value: 10, suffix: '+', label: 'group discussions' },
@@ -103,6 +104,7 @@ Our goal is simple: help people integrate in Switzerland better and faster. Leav
     notes: `PART 1 · Need (≈ 5 min)
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
 We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes.
+▶ ASK the room: how many newcomers do you think we talked to? ▶ NEXT: the numbers count up.
 To verify the problem, we did more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
 ▶ NEXT`,
   },
@@ -197,6 +199,15 @@ And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss 
     part: 1,
     size: 'small',
     title: 'A second user group, found in an interview',
+    // families move from French- or Italian-speaking cantons to German-speaking Switzerland
+    move: {
+      label: 'families move',
+      regions: [
+        { code: 'FR', name: 'French-speaking cantons' },
+        { code: 'DE', name: 'German-speaking Switzerland', target: true },
+        { code: 'IT', name: 'Italian-speaking cantons' },
+      ],
+    },
     left: {
       heading: 'Who they are',
       items: [
@@ -229,6 +240,7 @@ It is one interview, so we call it an emerging finding, not a result. But the sa
     yLabel: 'Solution',
     columns: ['Known problem', 'New problem'],
     rows: ['New solution', 'Known solution'],
+    carry: 'Known techniques', // a chip moves from "known problem" into the new-problem box, then Exaptation lights up
     cells: [
       { label: 'Improvement', text: 'new solution for a known problem' },
       { label: 'Invention', text: 'new solution for a new problem' },
@@ -269,6 +281,7 @@ That brings us to Part 2: what already exists.
         heading: 'What we did in the tool → why (literature)',
         width: 1.25,
         wrap: true,
+        flip: { all: 'Show all reasons', hide: 'Hide the reasons' }, // cards: front = what we did, back = why
         columns: ['What we did', 'Why: literature support'],
         rows: [
           ['≤ 5% words above the level (≤ 3% at A1)', 'Learners need about 95% known words to understand a text (Laufer, 1989; Hu & Nation, 2000)'],
@@ -285,7 +298,7 @@ That brings us to Part 2: what already exists.
     notes: `PART 2 · LITERATURE & RESEARCH DESIGN (≈ 3 min)
 [≈ 90 s] On the left, what already exists. ChatGPT is fluent, but it gives German-German words, and research shows that asking it for a CEFR level does not keep the level. Courses teach a clean progression, but rarely the Swiss variety. fide, the Swiss framework for migrants, has the right everyday scenarios from A1 to B1, but it is not a practice tool. EduBot and Lin and Lin's pedagogical agent are designed tools, but for English.
 ▶ NEXT (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
-On the right, what we did in the tool, and why, with the literature behind each decision. At most 5 percent of words above the level, because learners need about 95 percent known words to understand a text. Every target word at least twice, because new words need repeated encounters, plus spaced review. Python checks the level after writing, because asking a model for a level is not enough, and models struggle to fix their own mistakes without outside feedback; so the checker tells the repairer exactly what is wrong. And a Helvetism list, because Swiss Standard German is a standard variety of its own.
+On the right, what we did in the tool, and why, with the literature behind each decision. (▶ CLICK a card to turn it over, or "Show all reasons".) At most 5 percent of words above the level, because learners need about 95 percent known words to understand a text. Every target word at least twice, because new words need repeated encounters, plus spaced review. Python checks the level after writing, because asking a model for a level is not enough, and models struggle to fix their own mistakes without outside feedback; so the checker tells the repairer exactly what is wrong. And a Helvetism list, because Swiss Standard German is a standard variety of its own.
 ▶ NEXT`,
   },
 
@@ -317,6 +330,7 @@ On the right, what we did in the tool, and why, with the literature behind each 
         detail: 'Build, evaluate and iteratively refine the prototype.' },
     ],
     hint: 'Six DSR activities (Peffers) with three cycles around them (Hevner). Click any block.',
+    here: { after: 4, label: 'We are here' }, // pin between activity 4 (Demonstration) and 5 (Evaluation)
     citation: 'Sources: Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A Design Science Research Methodology for Information Systems Research. Journal of Management Information Systems, 24(3), 45–77. · Hevner, A. R. (2007). A Three Cycle View of Design Science Research. Scandinavian Journal of Information Systems, 19(2), 87–92.',
     notes: `[≈ 45 s] Our method is Design Science Research. The six blocks are the Peffers process: problem identification, objectives, design and development, demonstration, evaluation and communication.
 Around them are Hevner's three cycles. ▶ CLICK the relevance cycle: it connects us to real users and the Swiss context. ▶ CLICK the rigor cycle: CEFR and the literature. ▶ CLICK the design cycle: our build, test, refine loop.
@@ -432,13 +446,14 @@ This is a conceptual view: not every box is a separate agent in the code.
         { name: 'Role prompting', text: 'tells the model what role it plays' },
         { name: 'CEFR descriptions', text: 'clear level requirements in the prompt' },
         { name: 'Few-shot', text: 'one checked example dialogue per level' },
-        { name: 'Prompt chaining', text: 'plan, write and repair as separate calls' },
+        { name: 'Prompt chaining', text: 'plan, write and repair as separate calls', key: true },
         { name: 'Structured JSON', text: 'Python can read every output' },
-        { name: 'Target-word placement', text: 'the planner decides where each word goes' },
-        { name: 'Automated feedback', text: 'failed checks go back to the model' },
+        { name: 'Target-word placement', text: 'the planner decides where each word goes', key: true },
+        { name: 'Automated feedback', text: 'failed checks go back to the model', key: true },
       ],
     },
     chartLabel: 'Which model? Passed after the loop · 36 dialogues each',
+    guess: 'Which model passes the most dialogues? Hands up!', // bars stay hidden until the next click, then race
     unit: '%',
     data: [
       { label: 'DeepSeek V4.1 Flash', value: 100, highlight: true },
@@ -460,7 +475,7 @@ This is a conceptual view: not every box is a separate agent in the code.
     ],
     notes: `[≈ 75 s] Two engineering choices make the dialogues good: how we prompt, and which model writes.
 On the left, our prompting techniques: role prompting; the CEFR level described in the prompt; one checked example dialogue per level; prompt chaining, so planning, writing and repairing are separate calls; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback, which sends failed checks back to the model. Chaining, placement and feedback mattered most.
-On the right, the model. We ran 36 dialogues per model through the same loop. DeepSeek passed all 36, with the fewest words above the level. Llama is the fastest and cheapest but passed 78 percent, and taking the best of three drafts did not help.
+On the right, the model. ▶ ASK: which model passes the most dialogues? Hands up for DeepSeek, Llama, GPT-4o-mini. ▶ NEXT: the bars race. We ran 36 dialogues per model through the same loop. DeepSeek passed all 36, with the fewest words above the level. Llama is the fastest and cheapest but passed 78 percent, and taking the best of three drafts did not help.
 Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
 These are our own experiments, not independent benchmarks.
 ▶ NEXT`,
@@ -558,6 +573,7 @@ The order follows the FEDS framework: from cheap, artificial tests towards real 
     part: 4,
     size: 'small',
     title: 'Five studies, and how to run them',
+    focus: 1, // Study 2 highlighted, the others dimmed; click a row to focus it
     columns: ['Study', 'Who', 'How', 'Measures (source)'],
     rows: [
       ['1 · Interviews ✔', 'Newcomers: 50+ talks, 10+ groups, 6 recorded', 'Done: problems, needs, expectations', 'Qualitative'],
@@ -569,6 +585,7 @@ The order follows the FEDS framework: from cheap, artificial tests towards real 
     note: 'Study 2 tests this prototype version (RQ1: H1, H2); studies 3–5 cover RQ2 and further future work.',
     notes: `[≈ 60 s] And this is how to run each study.
 Study 1, the interviews, is done.
+(Study 2 is highlighted; click another row to focus it, or click the highlighted row to show all.)
 Study 2 tests this prototype, RQ1: newcomers use both tools in counterbalanced order, compared the way Lin and Lin compared a tutor with ChatGPT. We measure usefulness and ease of use with the Technology Acceptance Model, and usability with SUS.
 Study 3: two German teachers rate twenty dialogue pairs without knowing which tool wrote them, on a 1-to-5 rubric, and we report how well they agree.
 Study 4, over several weeks with 70 to 100 learners: the intention to use the tool for RQ2, plus self-efficacy, speaking anxiety as Lin and Lin measured it, and word knowledge before, after and one week later.

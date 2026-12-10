@@ -180,11 +180,11 @@ function BulletsSlide({ title, items = [], reveal = 'auto' }) {
   );
 }
 
-function CountUp({ value, decimals = 0, suffix = '', prefix = '' }) {
+function CountUp({ value, decimals = 0, suffix = '', prefix = '', run = true }) {
   const active = useIsActive();
   const [display, setDisplay] = useState(0);
   useEffect(() => {
-    if (!active) { setDisplay(0); return; }
+    if (!active || !run) { setDisplay(0); return; }
     const controls = animate(0, value, {
       duration: 1.6,
       ease: 'easeOut',
@@ -193,8 +193,8 @@ function CountUp({ value, decimals = 0, suffix = '', prefix = '' }) {
     // Fallback: always land on the final number, even if the animation is interrupted.
     const done = setTimeout(() => setDisplay(value), 1800);
     return () => { controls.stop(); clearTimeout(done); };
-  }, [active, value]);
-  return <span>{prefix}{display.toFixed(decimals)}{suffix}</span>;
+  }, [active, run, value]);
+  return <span>{run ? `${prefix}${display.toFixed(decimals)}${suffix}` : '?'}</span>;
 }
 
 function StatsSlide({ title, items = [], note }) {
@@ -241,7 +241,33 @@ function ChartSlide({ title, data = [], unit = '' }) {
   );
 }
 
-function SplitSlide({ title, left, right, note, size = 'normal' }) {
+/** Language regions in a row; arrows (with a travelling dot) show families moving to the target region. */
+function RegionMove({ label, regions = [] }) {
+  const t = regions.findIndex((r) => r.target);
+  const arrow = (dir, k) => (
+    <div className={`rg-arrow ${dir}`} key={`a${k}`}>
+      <motion.span className="rg-line" style={{ originX: dir === 'right' ? 0 : 1 }}
+        variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.6, delay: 0.7 + k * 0.3 } } }} />
+      <motion.span className="rg-dot"
+        variants={{ hidden: { opacity: 0, left: dir === 'right' ? '0%' : '100%' },
+          show: { opacity: [0, 1, 1, 0], left: dir === 'right' ? ['0%', '0%', '100%', '100%'] : ['100%', '100%', '0%', '0%'],
+            transition: { duration: 1.6, times: [0, 0.15, 0.85, 1], delay: 1.1 + k * 0.3 } } }} />
+      {label && <span className="rg-label">{label}</span>}
+    </div>
+  );
+  const out = [];
+  regions.forEach((r, i) => {
+    if (i > 0) out.push(arrow(i <= t ? 'right' : 'left', i));
+    out.push(
+      <motion.div key={r.code} className={`rg-region ${r.target ? 'target' : ''}`} variants={pop}>
+        <b>{r.code}</b><span>{r.name}</span>
+      </motion.div>,
+    );
+  });
+  return <motion.div className="rg" variants={stagger(0.15, 0.1)}>{out}</motion.div>;
+}
+
+function SplitSlide({ title, left, right, note, size = 'normal', move }) {
   const Column = ({ col, from }) => (
     <motion.div
       className="column"
@@ -257,6 +283,7 @@ function SplitSlide({ title, left, right, note, size = 'normal' }) {
   return (
     <Stage>
       <Title>{title}</Title>
+      {move && <RegionMove {...move} />}
       <div className={`split ${size}`}>
         <Column col={left} from={-80} />
         <Column col={right} from={80} />
@@ -543,20 +570,44 @@ function VennSlide({ title, left, right, overlap, caption, origin, reveal = 'aut
   );
 }
 
-/** Research numbers + two cards (user group, purpose). */
-function EvidenceSlide({ title, stats = [], cards = [], footnote }) {
+/** Render-prop click step: children(shown); `shown` becomes true on the next click (one Spectacle step). */
+function StepGate({ children }) {
+  const { isActive, placeholder } = useSteps(1);
+  const slideActive = useIsActive();
+  return <>{placeholder}{children(isActive && slideActive)}</>;
+}
+
+/** Research numbers + cards. `guess`: the numbers show "?" until the next click, then count up. */
+function EvidenceSlide({ title, stats = [], cards = [], footnote, guess }) {
+  const statsRow = (shown) => (
+    <div className="stats compact">
+      {stats.map((s, i) => (
+        <motion.div key={i} className={`stat ${shown ? '' : 'guessing'}`} variants={fadeUp}>
+          <div className="stat-value"><CountUp {...s} run={shown} /></div>
+          <div className="stat-label">{s.label}</div>
+        </motion.div>
+      ))}
+    </div>
+  );
   return (
     <Stage>
-      <Title>{title}</Title>
-      <div className="stats compact">
-        {stats.map((s, i) => (
-          <motion.div key={i} className="stat" variants={fadeUp}>
-            <div className="stat-value"><CountUp {...s} /></div>
-            <div className="stat-label">{s.label}</div>
-          </motion.div>
-        ))}
-      </div>
-      <div className="cards">
+      {guess ? (
+        <StepGate>{(shown) => (
+          <>
+            <div className="title-row">
+              <Title>{title}</Title>
+              <motion.span className={`guess-pill ${shown ? 'done' : ''}`} variants={fadeUp}>{guess}</motion.span>
+            </div>
+            {statsRow(shown)}
+          </>
+        )}</StepGate>
+      ) : (
+        <>
+          <Title>{title}</Title>
+          {statsRow(true)}
+        </>
+      )}
+      <div className={`cards ${guess ? 'path' : ''}`}>
         {cards.map((c, i) => (
           <motion.div key={i} className="card" variants={fadeUp}>
             <div className="card-num">{i + 1}</div>
@@ -704,7 +755,11 @@ function RevealText({ children }) {
 }
 
 /** Table whose rows slide in one after another. */
-function TableSlide({ title, columns = [], rows = [], note, size = 'normal' }) {
+function TableSlide({ title, columns = [], rows = [], note, size = 'normal', focus }) {
+  const active = useIsActive();
+  const [sel, setSel] = useState(focus ?? null);
+  useEffect(() => { if (!active) setSel(focus ?? null); }, [active, focus]);
+  const focusable = focus != null;
   return (
     <Stage>
       <Title>{title}</Title>
@@ -717,6 +772,9 @@ function TableSlide({ title, columns = [], rows = [], note, size = 'normal' }) {
             {rows.map((r, i) => (
               <motion.tr
                 key={i}
+                className={!focusable || sel == null ? '' : sel === i ? 'row-on' : 'row-dim'}
+                onClick={focusable ? () => setSel(sel === i ? null : i) : undefined}
+                style={focusable ? { cursor: 'pointer' } : undefined}
                 variants={{ hidden: { opacity: 0, x: -30 }, show: { opacity: 1, x: 0, transition: { duration: 0.4 } } }}
               >
                 {r.map((cell, j) => {
@@ -1034,8 +1092,36 @@ function StepsSlide({ title, question, input, group, steps = [], output, loop, n
 }
 
 /** Bar chart on the left, numbers table on the right. */
-function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], columns = [], rows = [], note, facts = [], list }) {
+function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], columns = [], rows = [], note, facts = [], list, guess }) {
   const max = Math.max(...data.map((d) => d.value), 1);
+  // gated = wait for a click (`guess`); then every bar grows at the same speed, so the longest finishes last
+  const raceTime = (v) => 0.3 + 1.8 * (v / max);
+  const chart = (gated, shown) => (
+    <div className="bench-chart">
+      {data.map((d, i) => (
+        <div key={i} className="bar-col">
+          <div className="bar-track">
+            {gated ? (
+              <motion.div className={`bar-value ${d.highlight ? 'hl' : ''}`} initial={false}
+                animate={{ opacity: shown ? 1 : 0 }} transition={{ delay: shown ? raceTime(d.value) : 0 }}>{d.value}{unit}</motion.div>
+            ) : (
+              <motion.div className={`bar-value ${d.highlight ? 'hl' : ''}`} variants={fadeUp}>{d.value}{unit}</motion.div>
+            )}
+            <motion.div
+              className="bar"
+              style={{ originY: 1, height: `${(d.value / max) * 100}%` }}
+              {...(gated
+                ? { initial: false, animate: { scaleY: shown ? 1 : 0 }, transition: { duration: shown ? raceTime(d.value) : 0.2, ease: 'linear' } }
+                : { variants: { hidden: { scaleY: 0 }, show: { scaleY: 1, transition: { duration: 0.9, delay: 0.3 + i * 0.15, ease: 'easeOut' } } } })}
+            >
+              <div className={`bar-fill ${d.highlight ? 'hl' : ''}`} style={{ height: '100%' }} />
+            </motion.div>
+          </div>
+          <div className="bar-label">{d.label}</div>
+        </div>
+      ))}
+    </div>
+  );
   return (
     <Stage>
       <Title>{title}</Title>
@@ -1045,34 +1131,22 @@ function BenchmarkSlide({ title, question, chartLabel, unit = '', data = [], col
           <motion.div className="bench-list" variants={fadeUp}>
             <p className="bench-chart-label">{list.heading}</p>
             {list.items.map((it, n) => (
-              <div key={n} className="bench-list-item"><strong>{it.name}</strong><span>{it.text}</span></div>
+              <div key={n} className={`bench-list-item ${it.key ? 'key' : ''}`}><strong>{it.name}</strong><span>{it.text}</span></div>
             ))}
           </motion.div>
         )}
         <div className="bench-right">
         <div className="bench-left">
         {chartLabel && <motion.p className="bench-chart-label" variants={fadeUp}>{chartLabel}</motion.p>}
-        <div className="bench-chart">
-          {data.map((d, i) => (
-            <div key={i} className="bar-col">
-              {/* the track has a fixed height, so each bar is exactly value / max of it */}
-              <div className="bar-track">
-                <motion.div className={`bar-value ${d.highlight ? 'hl' : ''}`} variants={fadeUp}>{d.value}{unit}</motion.div>
-                <motion.div
-                  className="bar"
-                  style={{ originY: 1, height: `${(d.value / max) * 100}%` }}
-                  variants={{
-                    hidden: { scaleY: 0 },
-                    show: { scaleY: 1, transition: { duration: 0.9, delay: 0.3 + i * 0.15, ease: 'easeOut' } },
-                  }}
-                >
-                  <div className={`bar-fill ${d.highlight ? 'hl' : ''}`} style={{ height: '100%' }} />
-                </motion.div>
-              </div>
-              <div className="bar-label">{d.label}</div>
+        {/* the track has a fixed height, so each bar is exactly value / max of it */}
+        {guess ? (
+          <StepGate>{(shown) => (
+            <div className="bench-gate">
+              {chart(true, shown)}
+              <motion.div className="bench-guess" initial={false} animate={{ opacity: shown ? 0 : 1 }}>{guess}</motion.div>
             </div>
-          ))}
-        </div>
+          )}</StepGate>
+        ) : chart(false, true)}
         </div>
         <motion.div className="table-wrap bench-table" variants={fadeUp}>
           <table className="deck-table">
@@ -1315,7 +1389,7 @@ const DSR_CYCLES = {
     label: { x: 660, y: 350, text: 'Refine' } },
 };
 
-function DsrSlide({ title, activities = [], cycles = [], hint, citation }) {
+function DsrSlide({ title, activities = [], cycles = [], hint, citation, here }) {
   const [focus, setFocus] = useState(null);
   const toggle = (id) => setFocus(focus === id ? null : id);
   const focusedCycle = cycles.find((c) => c.id === focus);
@@ -1361,6 +1435,13 @@ function DsrSlide({ title, activities = [], cycles = [], hint, citation }) {
             );
           })}
         </svg>
+        {here && (
+          // pin in the gap before activity `here.after` + 1 (e.g. between Demonstration and Evaluation)
+          <motion.div className="dsr-here" style={{ left: dsrX(here.after) - DSR_BOX.gap / 2, top: DSR_BOX.y - 42, x: '-50%' }}
+            variants={{ hidden: { opacity: 0, y: -14 }, show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 160, damping: 12, delay: 1.3 } } }}>
+            <span>{here.label}</span>
+          </motion.div>
+        )}
         {DSR_CYCLES.design.label && (
           <motion.span className="dsr-refine" style={{ left: DSR_CYCLES.design.label.x, top: DSR_CYCLES.design.label.y }}
             variants={cycleIn(2.2)}>↺ {DSR_CYCLES.design.label.text}</motion.span>
@@ -1428,7 +1509,7 @@ function VideoSlide({ title, src, poster, caption, placeholder }) {
 
 /** 2 × 2 matrix (e.g. Gregor & Hevner's knowledge-contribution framework);
  *  the cell with `on: true` is highlighted. */
-function QuadrantSlide({ title, xLabel, yLabel, columns = [], rows = [], cells = [], statement, insight, citation }) {
+function QuadrantSlide({ title, xLabel, yLabel, columns = [], rows = [], cells = [], statement, insight, citation, carry }) {
   return (
     <Stage variants={stagger(0.15, 0.2)}>
       <Title>{title}</Title>
@@ -1441,11 +1522,19 @@ function QuadrantSlide({ title, xLabel, yLabel, columns = [], rows = [], cells =
           {cells.map((c, i) => (
             <motion.div key={i} className={`quad-cell ${c.on ? 'on' : ''}`}
               style={{ gridColumn: (i % 2) + 2, gridRow: Math.floor(i / 2) + 2 }}
-              variants={c.on ? { hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 140, damping: 12, delay: 0.8 } } } : fadeUp}>
+              variants={c.on ? { hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 140, damping: 12, delay: carry ? 2.5 : 0.8 } } } : fadeUp}>
               <strong>{c.label}</strong>
               <span>{c.text}</span>
             </motion.div>
           ))}
+          {carry && (
+            // starts on "known problem · known solution", slides into the new-problem column, then fades into the cell
+            <motion.span className="quad-carry"
+              variants={{ hidden: { opacity: 0, x: 0 },
+                show: { opacity: [0, 1, 1, 0], x: [0, 0, 282, 282], transition: { duration: 2.1, times: [0, 0.2, 0.75, 1], delay: 0.7 } } }}>
+              {carry} →
+            </motion.span>
+          )}
         </div>
         <motion.div className="quad-side" variants={fadeUp}>
           {statement && <p className="quad-statement">{statement}</p>}
@@ -1534,20 +1623,29 @@ function ModelSlide({ title, width = 1180, height = 450, nodes = [], edges = [],
 /** Future-work roadmap: stages left → right; each stage lists the hypotheses it adds.
  *  status: 'done' | 'now' | 'later'. */
 function RoadmapSlide({ title, question, stages = [], growth, note }) {
+  const n = stages.length;
+  const now = Math.max(0, stages.findIndex((st) => st.status === 'now'));
   return (
     <Stage variants={stagger(0.18, 0.2)}>
       <Title>{title}</Title>
       <Question>{question}</Question>
-      <div className="roadmap">
+      <div className="roadmap rail">
+        {/* the line runs from the first station to the current one */}
+        <motion.span className="rm-rail-done" style={{ originX: 0, width: `${((now + 0.5) / n) * 100}%` }}
+          variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1, delay: 0.5 } } }} />
         {stages.map((st, i) => (
           <motion.div key={i} className={`rm-stage ${st.status || 'later'}`} variants={pop}>
+            <span className="rm-station" />
             <span className="rm-tag">{st.tag}</span>
             <strong className="rm-heading">{st.heading}</strong>
             <span className="rm-text">{st.text}</span>
             {st.adds?.length > 0 && (
               <div className="rm-adds">
-                {st.adds.map((a) => (
-                  <span key={a.id} className="rm-h"><b>{a.id}</b> {a.text}</span>
+                {st.adds.map((a, k) => (
+                  <motion.span key={a.id} className="rm-h"
+                    variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { delay: 1.1 + i * 0.3 + k * 0.12 } } }}>
+                    <b>{a.id}</b> {a.text}
+                  </motion.span>
                 ))}
               </div>
             )}
@@ -1562,6 +1660,35 @@ function RoadmapSlide({ title, question, stages = [], growth, note }) {
       )}
       {note && <motion.p className="caption left" variants={fadeUp}>{note}</motion.p>}
     </Stage>
+  );
+}
+
+/** Rows as flip cards: front = first column, back = second column. One button flips all. */
+function FlipList({ rows = [], allLabel = 'Show all', hideLabel = 'Hide all' }) {
+  const active = useIsActive();
+  const [all, setAll] = useState(false);
+  const [open, setOpen] = useState({});
+  useEffect(() => { if (!active) { setAll(false); setOpen({}); } }, [active]);
+  return (
+    <div className="flip-list">
+      <div className="flip-list-grid">
+        {rows.map((r, i) => {
+          const on = all || open[i];
+          return (
+            <button type="button" key={i} className={`flip big ${on ? 'on' : ''}`} onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}>
+              <motion.span className="flip-inner" initial={false} animate={{ rotateY: on ? 180 : 0 }}
+                transition={{ duration: 0.5, delay: all && !open[i] ? i * 0.08 : 0 }}>
+                <span className="flip-face front"><b>{r[0]}</b><small>Why?</small></span>
+                <span className="flip-face back"><span>{r[1]}</span></span>
+              </motion.span>
+            </button>
+          );
+        })}
+      </div>
+      <button type="button" className="quiz-btn flip-all" onClick={() => { setAll((v) => !v); setOpen({}); }}>
+        {all ? hideLabel : `▶ ${allLabel}`}
+      </button>
+    </div>
   );
 }
 
@@ -1594,6 +1721,7 @@ function TablesSlide({ title, tables = [], note, levels }) {
         {tables.map((t, k) => (
           <motion.div key={k} className={`table-wrap small tables-cell ${t.wrap ? 'wrap' : ''}`} variants={fadeUp}>
             <p className="bench-chart-label">{t.heading}</p>
+            {t.flip ? <FlipList rows={t.rows} allLabel={t.flip.all} hideLabel={t.flip.hide} /> : (
             <table className="deck-table">
               <thead><tr>{t.columns.map((c, i) => <th key={i}>{show(c)}</th>)}</tr></thead>
               <tbody>
@@ -1611,6 +1739,7 @@ function TablesSlide({ title, tables = [], note, levels }) {
                 ))}
               </tbody>
             </table>
+            )}
           </motion.div>
         ))}
       </div>
