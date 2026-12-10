@@ -613,7 +613,7 @@ Danke, merci, grazie. We look forward to your questions. The QR code opens these
     type: 'video',
     backup: true,
     title: 'Demo: registering at the Gemeinde, A1 and A2',
-    src: '/demo.mp4',
+    src: '/demo 1.mp4', // file in the public repo: public/demo 1.mp4
     placeholder: 'Demo video (60–90 s) goes here. Save it as react-deck/public/demo.mp4: choose situation and level → dialogue with Swiss words → one exercise → vocabulary review.',
     caption: 'Screen recording of the prototype (43 s).',
     notes: `[≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.

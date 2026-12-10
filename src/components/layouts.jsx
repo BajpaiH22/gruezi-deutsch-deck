@@ -1483,7 +1483,7 @@ function VideoSlide({ title, src, poster, caption, placeholder }) {
   const active = useIsActive();
   const ref = useRef(null);
   const [missing, setMissing] = useState(!src);
-  const url = src ? `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}` : null;
+  const url = src ? `${import.meta.env.BASE_URL}${encodeURI(src.replace(/^\//, ''))}` : null; // encodeURI: file names may contain spaces
   useEffect(() => {
     const v = ref.current;
     if (!v || missing) return;
