@@ -8,9 +8,15 @@ import { motion, animate } from 'motion/react';
 import { SlideContext, Appear, CodePane, useSteps } from 'spectacle';
 import QRCode from 'qrcode';
 
-/** True while this slide is on screen — used to (re)start animations. */
+/** Print mode (?exportMode=true, ?printMode=true or ?static=1): no animation, every slide
+ *  shows its final state with all click-revealed content visible (for PDF export). */
+export const STATIC = typeof window !== 'undefined'
+  && /[?&](exportMode=true|printMode=true|static=1)/.test(window.location.search);
+
+/** True while this slide is on screen — used to (re)start animations. Always true in print mode. */
 export function useIsActive() {
   const ctx = useContext(SlideContext);
+  if (STATIC) return true;
   return ctx?.isSlideActive ?? true;
 }
 
@@ -54,7 +60,7 @@ function FlapText({ text, delay = 0 }) {
   const active = useIsActive();
   const [shown, setShown] = useState(text);
   useEffect(() => {
-    if (!active) { setShown(text); return undefined; }
+    if (!active || STATIC) { setShown(text); return undefined; }
     let frame = -Math.round(delay / 45);
     const settleAt = (i) => i * 2 + 8;
     const id = setInterval(() => {
@@ -193,8 +199,9 @@ function BulletsSlide({ title, items = [], reveal = 'auto' }) {
 
 function CountUp({ value, decimals = 0, suffix = '', prefix = '', run = true }) {
   const active = useIsActive();
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(STATIC ? value : 0);
   useEffect(() => {
+    if (STATIC) { setDisplay(value); return; }
     if (!active || !run) { setDisplay(0); return; }
     const controls = animate(0, value, {
       duration: 1.6,
@@ -463,7 +470,7 @@ function OriginSlide({ title, letters = [], expansion = [], arrow, result, resul
 function StepReveal({ children, className = '' }) {
   const { isActive, placeholder } = useSteps(1);
   const slideActive = useIsActive();
-  const shown = isActive && slideActive;
+  const shown = STATIC || (isActive && slideActive);
   return (
     <>
       {placeholder}
@@ -585,7 +592,7 @@ function VennSlide({ title, left, right, overlap, caption, origin, reveal = 'aut
 function StepGate({ children }) {
   const { isActive, placeholder } = useSteps(1);
   const slideActive = useIsActive();
-  return <>{placeholder}{children(isActive && slideActive)}</>;
+  return <>{placeholder}{children(STATIC || (isActive && slideActive))}</>;
 }
 
 /** Research numbers + cards. `guess`: the numbers show "?" until the next click, then count up. */
@@ -654,6 +661,18 @@ function DialectSlider({ from, to, keep = [], fromLabel, toLabel, run }) {
   const b = to.split(' ');
   const aligned = a.length === b.length;
   const isKept = (w) => keep.some((k) => w.includes(k));
+  if (STATIC) {
+    return (
+      <div className="ds">
+        <div className="ds-sentence">
+          <span className="ds-from">{from}</span>
+          <span className="scope-arrow small">→</span>
+          {b.map((w, i) => <span key={i} className={`ds-word ${isKept(w) ? 'kept' : ''}`}>{w}</span>)}
+        </div>
+        <div className="ds-control"><span className="ds-end on">{fromLabel}</span><span className="ds-gap">→</span><span className="ds-end right on">{toLabel}</span></div>
+      </div>
+    );
+  }
   return (
     <div className="ds">
       <div className="ds-sentence">
@@ -690,8 +709,9 @@ function DialectSlider({ from, to, keep = [], fromLabel, toLabel, run }) {
 /** Bounded rationality: constraints narrow the scope; the "from" phrase morphs into "to". */
 function ScopeSlide({ title, author, constraints = [], from, to, example, levels }) {
   const active = useIsActive();
-  const [switched, setSwitched] = useState(false);
+  const [switched, setSwitched] = useState(STATIC);
   useEffect(() => {
+    if (STATIC) return undefined;
     if (!active) { setSwitched(false); return; }
     const t = setTimeout(() => setSwitched(true), 2200);
     return () => clearTimeout(t);
@@ -753,7 +773,7 @@ function ScopeSlide({ title, author, constraints = [], from, to, example, levels
 function RevealText({ children }) {
   const { isActive, placeholder } = useSteps(1);
   const slideActive = useIsActive();
-  const shown = isActive && slideActive;
+  const shown = STATIC || (isActive && slideActive);
   return (
     <>
       {placeholder}
@@ -768,8 +788,8 @@ function RevealText({ children }) {
 /** Table whose rows slide in one after another. */
 function TableSlide({ title, columns = [], rows = [], note, size = 'normal', focus }) {
   const active = useIsActive();
-  const [sel, setSel] = useState(focus ?? null);
-  useEffect(() => { if (!active) setSel(focus ?? null); }, [active, focus]);
+  const [sel, setSel] = useState(STATIC ? null : focus ?? null);
+  useEffect(() => { if (!active && !STATIC) setSel(focus ?? null); }, [active, focus]);
   const focusable = focus != null;
   return (
     <Stage>
@@ -1490,14 +1510,14 @@ function DsrSlide({ title, activities = [], cycles = [], hint, citation, here })
 
 /** Demo video. Plays (muted) while the slide is on screen; shows a placeholder
  *  until the file exists in public/ (e.g. src: '/demo.mp4'). */
-function VideoSlide({ title, src, poster, caption, placeholder }) {
+function VideoSlide({ title, src, poster, caption, placeholder, watch }) {
   const active = useIsActive();
   const ref = useRef(null);
   const [missing, setMissing] = useState(!src);
   const url = src ? `${import.meta.env.BASE_URL}${encodeURI(src.replace(/^\//, ''))}` : null; // encodeURI: file names may contain spaces
   useEffect(() => {
     const v = ref.current;
-    if (!v || missing) return;
+    if (!v || missing || STATIC) return;
     if (active) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); }
   }, [active, missing]);
   return (
@@ -1510,10 +1530,12 @@ function VideoSlide({ title, src, poster, caption, placeholder }) {
             <span>{placeholder || 'Demo video goes here'}</span>
           </div>
         ) : (
-          <video ref={ref} src={url} poster={poster} controls muted playsInline onError={() => setMissing(true)} />
+          <video ref={ref} src={STATIC ? `${url}#t=12` : url} poster={poster} controls={!STATIC} muted playsInline
+            preload={STATIC ? 'auto' : undefined} onError={() => setMissing(true)} />
         )}
       </motion.div>
       {caption && <motion.p className="caption" variants={fadeUp}>{caption}</motion.p>}
+      {STATIC && watch && <p className="caption static-link">Watch the video: <a href={watch}>{watch}</a></p>}
     </Stage>
   );
 }
@@ -1680,6 +1702,15 @@ function FlipList({ rows = [], allLabel = 'Show all', hideLabel = 'Hide all' }) 
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState({});
   useEffect(() => { if (!active) { setAll(false); setOpen({}); } }, [active]);
+  if (STATIC) {
+    return (
+      <div className="flip-static">
+        {rows.map((r, i) => (
+          <div key={i} className="flip-static-row"><b>{r[0]}</b><span>{r[1]}</span></div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="flip-list">
       <div className="flip-list-grid">

@@ -743,3 +743,17 @@ body { margin: 0; background: var(--paper); }
 .q-text { font-size: 16px; color: var(--ink); line-height: 1.3; }
 .q-box { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 3px; box-sizing: border-box; }
 .caption.q-note { font-size: 15px; margin-top: .6em; }
+
+/* ── print mode (?exportMode=true): static slides for the PDF ───────── */
+html.static, html.static * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html.static .quiz-btn, html.static .run-btn, html.static .lv-switch, html.static .guess-pill,
+html.static .bench-guess, html.static .dsr-here span { animation: none; }
+html.static .quiz-btn, html.static .run-btn, html.static .lv-switch, html.static .guess-pill, html.static .bench-guess { display: none; }
+html.static .rg-dot, html.static .quad-carry { display: none; }
+.flip-static { display: flex; flex-direction: column; gap: .32rem; }
+.flip-static-row { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: .8rem; align-items: start; background: #fff; border-radius: 8px; padding: .3em .6em; font-size: 12.5px; line-height: 1.3; }
+.flip-static-row b { color: var(--ink); }
+.flip-static-row span { color: var(--ink-2); }
+.ds-gap { flex: 1; text-align: center; color: var(--muted); }
+.caption.static-link { font-size: 15px; color: var(--red-ink); margin-top: .3em; }
+.caption.static-link a { color: inherit; }

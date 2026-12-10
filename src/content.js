@@ -392,12 +392,13 @@ Now, Part 3: the tool.
     part: 3,
     title: 'Demo: registering at the Gemeinde, A1 and A2',
     src: '/demo 1.mp4', // file in the public repo: public/demo 1.mp4
+    watch: 'https://bajpaih22.github.io/gruezi-deutsch-deck/demo%201.mp4', // link shown under the video in the PDF
     placeholder: 'Demo video goes here: public/demo 1.mp4 in the public deck repository.',
     caption: 'Screen recording of the prototype (43 s).',
     notes: `PART 3 · THE TOOL (≈ 5 min)
 [≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
 (0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words. Then: generate. Instead of a spinner, the learner sees each step: plan, write, check.
-(10–21 s) The A1 dialogue and its metrics: it passed after one repair loop, with 0 percent words above the level, readability 86 and 72 words.
+(10–21 s) The A1 dialogue and its metrics: it passed after two repair loops, in about 14 seconds, with 0 percent words above the level, readability 86 and 72 words.
 (21–24 s) Below the dialogue: the exercises, such as sentence order and comprehension questions.
 (24–27 s) "Wörter wiederholen": the target words come back for spaced review.
 (27–39 s) The same situation at A2, with new target words like Ausweis, Kopie and Familienstand: ready in about 6.5 seconds, a longer dialogue, and its metrics.

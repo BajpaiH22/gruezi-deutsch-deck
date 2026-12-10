@@ -1,6 +1,13 @@
 import { Deck, Slide, Notes, FlexBox, Box, FullScreen, fadeTransition } from 'spectacle';
 import { slides, deckTitle, phaseLabels, partLabels } from './content.js';
-import { layouts, PhaseTracker, RouteLine } from './components/layouts.jsx';
+import { MotionGlobalConfig } from 'motion/react';
+import { layouts, PhaseTracker, RouteLine, STATIC } from './components/layouts.jsx';
+
+// Print mode (?exportMode=true): every animation jumps to its end state, and live-only controls are hidden.
+if (STATIC) {
+  MotionGlobalConfig.skipAnimations = true;
+  document.documentElement.classList.add('static');
+}
 import { theme } from './theme.js';
 
 // `deck`: the slide list; kind 'backup' = the separate backup deck (backup.html), numbered "Backup n / N".

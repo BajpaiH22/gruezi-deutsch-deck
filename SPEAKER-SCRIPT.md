@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-16 slides · about 2103 words · about 16 minutes at a calm pace.
+16 slides · about 2107 words · about 16 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -148,7 +148,7 @@ PART 3 · THE TOOL (≈ 5 min)
 
 (0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words. Then: generate. Instead of a spinner, the learner sees each step: plan, write, check.
 
-(10–21 s) The A1 dialogue and its metrics: it passed after one repair loop, with 0 percent words above the level, readability 86 and 72 words.
+(10–21 s) The A1 dialogue and its metrics: it passed after two repair loops, in about 14 seconds, with 0 percent words above the level, readability 86 and 72 words.
 
 (21–24 s) Below the dialogue: the exercises, such as sentence order and comprehension questions.
 
