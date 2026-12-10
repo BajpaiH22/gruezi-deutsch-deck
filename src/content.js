@@ -64,9 +64,8 @@ export const slides = [
     title: 'Grüezi Deutsch',
     subtitle: 'Helping newcomers practise the German Switzerland actually speaks',
     notes: `OPENING (≈ 30 s)
-Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app that helps newcomers practise the German that Switzerland actually speaks.
-Our big goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
-We will go through four parts: why we built it, the literature and our research design, the tool itself, and what comes next.
+Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app that helps newcomers practise the High German of Switzerland.
+Our  goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
 ▶ NEXT`,
   },
 
@@ -96,10 +95,9 @@ We will go through four parts: why we built it, the literature and our research 
     footnote: 'Interviews in the appendix.',
     notes: `PART 1 · Need (≈ 5 min)
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
-We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes. Then we noticed: the Hochdeutsch at the station, at the Gemeinde or at the doctor's is not exactly the Hochdeutsch of our courses.
-Why did we choose this idea? We asked other newcomers: more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews. They told us the same thing, and the tools they use, courses, textbooks and ChatGPT, all teach German as it is spoken in Germany.
-Why did we keep going? The interviews confirmed the need, a first prototype for the levels A1 to B1 fits into one semester, and one interview showed us a second user group. I will come back to that in a moment.
-▶ NEXT`,
+We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes. 
+to verify the problem - we did more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews. 
+
   },
 
   {
