@@ -82,9 +82,9 @@ Our goal is simple: help people integrate in Switzerland better and faster. Leav
     type: 'evidence',
     part: 1,
     title: 'Why we had this idea',
-    guess: 'Guess first: how many newcomers did we talk to?', // numbers show "?" until the next click
+    guess: 'Any guesses : how many newcomers did we talk to?', // numbers show "?" until the next click
     stats: [
-      { value: 50, suffix: '+', label: 'informal conversations (not recorded)' },
+      { value: 40, suffix: '+', label: 'informal conversations (not recorded)' },
       { value: 10, suffix: '+', label: 'group discussions' },
       { value: 6, label: 'detailed recorded interviews' },
     ],
@@ -107,14 +107,14 @@ Our goal is simple: help people integrate in Switzerland better and faster. Leav
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
 We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes.
 ▶ ASK the room: how many newcomers do you think we talked to? ▶ NEXT: the numbers count up.
-To verify the problem, we did more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
+To verify the problem, we did more than 40 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
 ▶ NEXT`,
   },
 
   {
     type: 'venn',
     part: 1,
-    title: 'From “CH” to Swiss High German',
+    title: '“CH” to Swiss High German',
     reveal: 'click', // first the CH → Helvetism strip; the next click shows the Venn diagram
     origin: {
       letters: ['C', 'H'],
@@ -143,7 +143,7 @@ To verify the problem, we did more than 50 informal conversations, more than 10 
     caption: 'Click a circle or the overlap to see examples. Grüezi Deutsch works in the overlap.',
     // quiz: the audience guesses the Swiss word, a click flips the card (words from the examples above)
     quiz: {
-      button: 'Quiz: what do the Swiss say?',
+      button: 'What do the Swiss say?',
       heading: 'What do the Swiss say?',
       pairs: [
         { de: 'Fahrrad', ch: 'Velo', origin: 'from French: vélo' },
@@ -153,12 +153,13 @@ To verify the problem, we did more than 50 informal conversations, more than 10 
         { de: 'Straße', ch: 'Strasse', origin: 'ss, never ß' },
       ],
     },
-    notes: `[≈ 60 s] Let me show you the difference. Why is Switzerland "CH"? It stands for Confoederatio Helvetica, the Latin name of the country. From Helvetica comes the word Helvetism: a word or usage that is typical of Switzerland.
+    notes: `[≈ 60 s] Do you know why is Switzerland "CH"? It stands for Confoederatio Helvetica, the Latin name of the country. From Helvetica comes the word Helvetism: which is the base of our application.
+    Let me show you the difference.
 ▶ NEXT (the diagram appears)
-On the left, Hochdeutsch: the standard German of courses and textbooks, for example Fahrrad or Bahnsteig.
-▶ CLICK the right circle: Helvetisms, Swiss words like Velo, Perron or Billett. Many came from French.
-▶ CLICK the overlap: Swiss Standard German. Standard grammar, but Swiss words, Swiss conventions, and never an ß. This overlap is what newcomers actually meet every day, and this is where our app works.
-▶ CLICK "Quiz" (optional, ≈ 30 s): read the German word, ask the room for the Swiss word, then click the card to flip it. Velo, Perron, Billett: most came from French.
+On the left, you see Hochdeutsch: the standard German which has words like Fahrrad or Bahnsteig.
+▶ CLICK the right circle: next are the Helvetisms, Swiss words like Velo, Perron or Billett. Many came from French.
+▶ CLICK the overlap: Swiss Standard German.is the combination of helvitisms with Hoch Deutsch and it makes swiss hoch deutsch
+▶ CLICK 
 ▶ NEXT`,
   },
 
@@ -188,11 +189,7 @@ On the left, Hochdeutsch: the standard German of courses and textbooks, for exam
         { code: 'B1', name: 'Intermediate' },
       ],
     },
-    notes: `[≈ 45 s] We could not do everything, so we set limits on purpose. Herbert Simon calls this bounded rationality: we decide within limits of time, information and brainpower. For us: one semester, interviews plus course knowledge, and four people.
-(The phrase changes by itself; click it to replay.)
-So we did not choose Schweizerdeutsch, the dialect. It differs from region to region and has no standard spelling. We chose Swiss Standard German: "Wo isch de Perron 3?" becomes "Wo ist der Perron 3?". We keep the Swiss word Perron, but not the dialect.
-▶ DRAG the red handle back and forth: "isch" and "de" change, the red word Perron stays.
-And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss fide language tests for migrants.
+    notes: `[≈ 45 s] We decide within the boundaries the scope of the prototype we devlop , that included only written practise of dialogues  for levels - A1, A2 and B1
 ▶ NEXT`,
   },
 
@@ -200,7 +197,7 @@ And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss 
     type: 'split',
     part: 1,
     size: 'small',
-    title: 'A second user group, found in an interview',
+    title: 'New emergent user group: found',
     // families move from French- or Italian-speaking cantons to German-speaking Switzerland
     move: {
       label: 'families move',
@@ -226,11 +223,9 @@ And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss 
         'The right words and grammar, without needing a parent who speaks German',
       ],
     },
-    note: 'Emerging: one interview so far. The same design can be reused with children’s word lists and school situations (see the backup slides: reuse table).',
-    notes: `[≈ 50 s] In one of our interviews we found a user group we had not planned for.
-A mother told us that her family moved from the French-speaking part of Switzerland to the German-speaking part. Her son is in grade 3. At school and with his friends he meets Schweizerdeutsch and Swiss Standard German. The parents do not know the language, so they cannot help him practise.
-Children like him need a digital tool that is very easy to use and that needs only a small vocabulary, because they can be in grade 1, 2 or 3.
-It is one interview, so we call it an emerging finding, not a result. But the same design, with children's word lists and school situations, could serve this second group.
+    note: 'Emerging: one interview so far. The same design can be reused with children’s word lists and school situations.',
+    notes: `[≈ 50 s] In one of our interviews, while depicting the prototype , we found a user group we had not planned for.
+A mother told us that her family moved from the French-speaking part of Switzerland to the German-speaking part. Her son is in grade 3 and this tool could be useful to him. 
 ▶ NEXT`,
   },
 
@@ -271,9 +266,9 @@ That brings us to Part 2: what already exists.
         wrap: true,
         columns: ['Existing approach', 'What is missing'],
         rows: [
-          ['ChatGPT and other general AI', 'No reliable level control; German-German words; nothing checks the output'],
-          ['Courses and textbooks (DaF)', 'The Swiss variety is rarely taught'],
-          ['fide (Swiss framework for migrants)', 'Everyday scenarios A1–B1, but no practice tool'],
+          ['ChatGPT and other general AI', 'No reliable level control; German-German words; misses deterministic language checks'],
+          ['Courses and textbooks (DaF)', 'The Swiss variety'],
+          ['fide (Swiss framework for migrants)', 'Everyday scenarios A1–B1, but no situation-wise practice tool'],
           ['EduBot (Li et al., 2024)', 'English only; no automatic checks'],
           ['Pedagogical AI agent (Lin & Lin, 2026)', 'English; no Swiss variety'],
           ['Grüezi Deutsch', { text: '→ the gap we fill', reveal: true }],
@@ -296,7 +291,7 @@ That brings us to Part 2: what already exists.
         ],
       },
     ],
-    note: 'To our knowledge, from a first literature search, not yet a systematic review.',
+   
     notes: `PART 2 · LITERATURE & RESEARCH DESIGN (≈ 3 min)
 [≈ 90 s] On the left, what already exists. ChatGPT is fluent, but it gives German-German words, and research shows that asking it for a CEFR level does not keep the level. Courses teach a clean progression, but rarely the Swiss variety. fide, the Swiss framework for migrants, has the right everyday scenarios from A1 to B1, but it is not a practice tool. EduBot and Lin and Lin's pedagogical agent are designed tools, but for English.
 ▶ NEXT (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
@@ -334,7 +329,7 @@ On the right, what we did in the tool, and why, with the literature behind each 
     hint: 'Six DSR activities (Peffers) with three cycles around them (Hevner). Click any block.',
     here: { after: 4, label: 'We are here' }, // pin between activity 4 (Demonstration) and 5 (Evaluation)
     citation: 'Sources: Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A Design Science Research Methodology for Information Systems Research. Journal of Management Information Systems, 24(3), 45–77. · Hevner, A. R. (2007). A Three Cycle View of Design Science Research. Scandinavian Journal of Information Systems, 19(2), 87–92.',
-    notes: `[≈ 45 s] Our method is Design Science Research. The six blocks are the Peffers process: problem identification, objectives, design and development, demonstration, evaluation and communication.
+    notes: `[≈ 45 s] Our method is Design Science Research. The six blocks are the Peffers process: where we identify the problem , list down the objectives, design and development, demonstration, evaluation and communication.
 Around them are Hevner's three cycles. ▶ CLICK the relevance cycle: it connects us to real users and the Swiss context. ▶ CLICK the rigor cycle: CEFR and the literature. ▶ CLICK the design cycle: our build, test, refine loop.
 Today we stand between demonstration and evaluation.
 ▶ NEXT`,
