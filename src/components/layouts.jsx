@@ -104,6 +104,16 @@ function QrBox({ qr, size, className = '' }) {
   );
 }
 
+/** One or more QR codes side by side (`qr` is one {url, label} or a list of them). */
+function QrRow({ qr, size, className = '' }) {
+  const list = Array.isArray(qr) ? qr : [qr];
+  return (
+    <div className={`qr-row ${className}`}>
+      {list.map((q) => <QrBox key={q.url} qr={q} size={size} className={className} />)}
+    </div>
+  );
+}
+
 function TitleSlide({ kicker, title, subtitle, poster, agenda, qr }) {
   if (poster) {
     return (
@@ -117,7 +127,7 @@ function TitleSlide({ kicker, title, subtitle, poster, agenda, qr }) {
         {subtitle && <motion.p className="subtitle poster-sub" variants={fadeUp}>{subtitle}</motion.p>}
         <div className="poster-foot">
           {agenda && <motion.div className="poster-agenda" variants={fadeUp}><RouteLine labels={agenda} big /></motion.div>}
-          {qr && <QrBox qr={qr} size={118} />}
+          {qr && <QrRow qr={qr} size={112} />}
         </div>
       </Stage>
     );
@@ -395,7 +405,7 @@ function EndSlide({ title, subtitle, contact, qr }) {
             {subtitle && <motion.p className="end-question" variants={fadeUp}>{subtitle}</motion.p>}
             {contact && <motion.p className="contact poster-contact" variants={fadeUp}>{contact}</motion.p>}
           </div>
-          <QrBox qr={qr} size={250} className="big" />
+          <QrRow qr={qr} size={Array.isArray(qr) && qr.length > 1 ? 205 : 250} className="big" />
         </div>
       </Stage>
     );

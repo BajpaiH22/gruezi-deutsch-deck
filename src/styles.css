@@ -703,3 +703,6 @@ body { margin: 0; background: var(--paper); }
 .deck-table tr.row-dim td { opacity: .4; }
 .deck-table tr.row-on td:first-child { color: var(--red); box-shadow: inset 5px 0 0 var(--red); }
 .deck-table tr.row-on td { color: var(--ink); }
+.qr-row { display: flex; align-items: flex-start; gap: 1.6rem; }
+.qr-row.big { gap: 2.4rem; }
+.qr-box span { font-weight: 700; color: var(--ink); }

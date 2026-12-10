@@ -54,8 +54,9 @@ export const phaseLabels = ['Understand', 'Engineer', 'Evaluate', 'Refine', 'Dep
 // The four parts of the talk, shown top right on main slides with `part: 1…4`.
 export const partLabels = ['Why', 'Literature & design', 'The tool', 'Next steps'];
 
-// Public link of this deck: shown as a QR code on the title and end slides.
-const deckLink = { url: 'https://bajpaih22.github.io/gruezi-deutsch-deck/', label: 'Open the slides on your phone' };
+// QR codes on the title and end slides: the app (Streamlit) and this deck.
+const appLink = { url: 'https://gruezi-deutsch-bbqsavgpef2gthsxzqz6kn.streamlit.app/', label: 'Try the app' };
+const deckLink = { url: 'https://bajpaih22.github.io/gruezi-deutsch-deck/', label: 'Open the slides' };
 
 export const slides = [
   // ═══ MAIN DECK: 15 slides in four parts (9 Dec 2026) ═══════════════
@@ -68,11 +69,11 @@ export const slides = [
     subtitle: 'Helping newcomers practise the German Switzerland actually speaks',
     poster: true,       // big left-aligned poster title; letters flip like a departure board
     agenda: partLabels, // the four parts as stations of a route
-    qr: deckLink,
+    qr: [appLink, deckLink],
     notes: `OPENING (≈ 30 s)
 Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app that helps newcomers practise the High German of Switzerland.
 Our goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
-(Optional) The QR code opens these slides on your phone.
+(Optional) Two QR codes: the left one opens the app, the right one these slides.
 ▶ NEXT`,
   },
 
@@ -598,11 +599,11 @@ Study 5: interviews with parents and teachers for the children's group, then chi
     title: 'Danke · Merci · Grazie',
     subtitle: 'Questions?',
     contact: 'Grüezi Deutsch · DPE project, BFH',
-    qr: deckLink, // poster end slide with a big QR code
+    qr: [appLink, deckLink], // poster end slide with big QR codes
     notes: `CLOSING (≈ 20 s)
 To sum up: we built a tool for a gap we lived ourselves. It works technically, and we know exactly how to test whether it helps learners.
 Leaving your country and your family is brave enough; we want to make arriving a little easier.
-Danke, merci, grazie. We look forward to your questions. The QR code opens these slides on your phone.
+Danke, merci, grazie. We look forward to your questions. The QR codes open the app and these slides on your phone.
 (For Q&A: the appendix comes after this slide; the demo video is Appendix 1. Option+O opens the overview to jump to any slide.)`,
   },
 
@@ -614,14 +615,15 @@ Danke, merci, grazie. We look forward to your questions. The QR code opens these
     backup: true,
     title: 'Demo: registering at the Gemeinde, A1 and A2',
     src: '/demo 1.mp4', // file in the public repo: public/demo 1.mp4
-    placeholder: 'Demo video (60–90 s) goes here. Save it as react-deck/public/demo.mp4: choose situation and level → dialogue with Swiss words → one exercise → vocabulary review.',
+    placeholder: 'Demo video goes here: public/demo 1.mp4 in the public deck repository.',
     caption: 'Screen recording of the prototype (43 s).',
     notes: `[≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
-(0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words: anmelden, Formular, ausfüllen, Adresse, unterschreiben. Then: generate.
-(5–12 s) Instead of a spinner, the learner sees each step: plan, write, check. The checker finds problems and the repairer rewrites the flagged lines. Done in about 14 seconds.
-(12–18 s) The metrics report: 0 percent words above the level, readability 86, 72 words, no grammar errors.
-(18–28 s) Then the exercises: sentence order and comprehension questions.
-(28–43 s) And the same situation at A2, with new target words like Ausweis, Kopie and Familienstand: a longer dialogue with longer sentences.
+(0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words. Then: generate. Instead of a spinner, the learner sees each step: plan, write, check.
+(10–21 s) The A1 dialogue and its metrics: it passed after one repair loop, with 0 percent words above the level, readability 86 and 72 words.
+(21–24 s) Below the dialogue: the exercises, such as sentence order and comprehension questions.
+(24–27 s) "Wörter wiederholen": the target words come back for spaced review.
+(27–39 s) The same situation at A2, with new target words like Ausweis, Kopie and Familienstand: ready in about 6.5 seconds, a longer dialogue, and its metrics.
+(39–43 s) The benchmark page: every dialogue is logged and checked. Here, two dialogues, both passed within three loops, 9.9 seconds on average.
 ▶ NEXT`,
   },
 

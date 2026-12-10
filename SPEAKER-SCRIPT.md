@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-15 slides · about 2145 words · about 17 minutes at a calm pace.
+15 slides · about 2153 words · about 17 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -21,7 +21,7 @@ Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app th
 
 Our goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
 
-(Optional) The QR code opens these slides on your phone.
+(Optional) Two QR codes: the left one opens the app, the right one these slides.
 
 **▶ NEXT**
 
@@ -241,7 +241,7 @@ To sum up: we built a tool for a gap we lived ourselves. It works technically, a
 
 Leaving your country and your family is brave enough; we want to make arriving a little easier.
 
-Danke, merci, grazie. We look forward to your questions. The QR code opens these slides on your phone.
+Danke, merci, grazie. We look forward to your questions. The QR codes open the app and these slides on your phone.
 
 (For Q&A: the appendix comes after this slide; the demo video is Appendix 1. Option+O opens the overview to jump to any slide.)
 
