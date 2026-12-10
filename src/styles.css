@@ -727,3 +727,19 @@ body { margin: 0; background: var(--paper); }
 .table-wrap.xsmall .deck-table th, .tables-cell.xsmall .deck-table th { font-size: 11px; }
 .table-wrap.xsmall .deck-table td, .tables-cell.xsmall .deck-table td { padding: .42em .55em; }
 .poster-authors { margin: .9em 0 0; font-size: 17px; color: var(--muted); letter-spacing: .01em; }
+
+/* questionnaire form (SUS sample in the appendix) */
+.q-kicker { margin: 0 0 .35em; font-size: 16px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+.stage:has(.q-form) .slide-title { margin-bottom: .3em; }
+.q-intro { margin: 0 0 .7em; font-size: 16px; color: var(--ink-2); }
+.q-form { background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: .5rem 1.2rem .6rem; }
+.q-row { display: grid; grid-template-columns: 34px 1fr calc(var(--q-points) * 44px); align-items: center; gap: .6rem; padding: .28em 0; border-bottom: 1px solid #EEEBE4; }
+.q-row:last-child { border-bottom: 0; }
+.q-head, .q-nums { border-bottom: 0; padding: 0; }
+.q-ends { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.q-scale { display: grid; grid-template-columns: repeat(var(--q-points), 1fr); justify-items: center; }
+.q-nums b { font-size: 13px; color: var(--muted); }
+.q-n { font-size: 15px; font-weight: 800; color: var(--red); text-align: right; }
+.q-text { font-size: 16px; color: var(--ink); line-height: 1.3; }
+.q-box { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 3px; box-sizing: border-box; }
+.caption.q-note { font-size: 15px; margin-top: .6em; }

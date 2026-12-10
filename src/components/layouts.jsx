@@ -1829,6 +1829,40 @@ function ReferencesSlide({ title, items = [], groups = [], note, columns = 2 }) 
   );
 }
 
+/** A questionnaire as a paper form: numbered statements, each with a 1…n scale of boxes;
+ *  only the two ends are labelled (e.g. the SUS: Strongly disagree … Strongly agree). */
+function QuestionnaireSlide({ kicker, title, intro, scale = { points: 5, left: '', right: '' }, items = [], note, source }) {
+  const pts = Array.from({ length: scale.points }, (_, i) => i + 1);
+  return (
+    <Stage variants={stagger(0.05, 0.1)}>
+      {kicker && <motion.p className="q-kicker" variants={fadeUp}>{kicker}</motion.p>}
+      <Title>{title}</Title>
+      {intro && <motion.p className="q-intro" variants={fadeUp}>{intro}</motion.p>}
+      <motion.div className="q-form" variants={fadeUp} style={{ '--q-points': scale.points }}>
+        <div className="q-row q-head">
+          <span />
+          <span />
+          <span className="q-ends"><span>{scale.left}</span><span>{scale.right}</span></span>
+        </div>
+        <div className="q-row q-nums">
+          <span />
+          <span />
+          <span className="q-scale">{pts.map((p) => <b key={p}>{p}</b>)}</span>
+        </div>
+        {items.map((it, i) => (
+          <motion.div key={i} className="q-row" variants={fadeUp}>
+            <span className="q-n">{i + 1}.</span>
+            <span className="q-text">{it}</span>
+            <span className="q-scale">{pts.map((p) => <i key={p} className="q-box" />)}</span>
+          </motion.div>
+        ))}
+      </motion.div>
+      {note && <motion.p className="caption left q-note" variants={fadeUp}>{note}</motion.p>}
+      {source && <motion.p className="citation" variants={fadeUp}>{source}</motion.p>}
+    </Stage>
+  );
+}
+
 /** Small 1–5 phase tracker shown in the corner of process slides. */
 export function PhaseTracker({ phase, labels = [] }) {
   return (
@@ -1875,4 +1909,5 @@ export const layouts = {
   roadmap: RoadmapSlide,
   tables: TablesSlide,
   references: ReferencesSlide,
+  questionnaire: QuestionnaireSlide,
 };

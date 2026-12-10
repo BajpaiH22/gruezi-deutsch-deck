@@ -1,7 +1,7 @@
 # Grüezi Deutsch — speaker script
 
 Generated from the speaker notes in `src/content.js` (run `node scripts-speaker.mjs` after editing them).
-16 slides · about 2312 words · about 18 minutes at a calm pace.
+16 slides · about 2103 words · about 16 minutes at a calm pace.
 
 ## How to open the deck with speaker notes
 
@@ -40,49 +40,39 @@ We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us
 
 ▶ ASK the room: how many newcomers do you think we talked to? **▶ NEXT**: the numbers count up.
 
-To verify the problem, we did more than 50 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
+To verify the problem, we did more than 40 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
 
 **▶ NEXT**
 
-### 3 · From “CH” to Swiss High German
+### 3 · “CH” to Swiss High German
 
-[≈ 60 s] Let me show you the difference. Why is Switzerland "CH"? It stands for Confoederatio Helvetica, the Latin name of the country. From Helvetica comes the word Helvetism: a word or usage that is typical of Switzerland.
+[≈ 60 s] Do you know why is Switzerland "CH"? It stands for Confoederatio Helvetica, the Latin name of the country. From Helvetica comes the word Helvetism: which is the base of our application.
+
+    Let me show you the difference.
 
 **▶ NEXT** (the diagram appears)
 
-On the left, Hochdeutsch: the standard German of courses and textbooks, for example Fahrrad or Bahnsteig.
+On the left, you see Hochdeutsch: the standard German which has words like Fahrrad or Bahnsteig.
 
-**▶ CLICK** the right circle: Helvetisms, Swiss words like Velo, Perron or Billett. Many came from French.
+**▶ CLICK** the right circle: next are the Helvetisms, Swiss words like Velo, Perron or Billett. Many came from French.
 
-**▶ CLICK** the overlap: Swiss Standard German. Standard grammar, but Swiss words, Swiss conventions, and never an ß. This overlap is what newcomers actually meet every day, and this is where our app works.
+**▶ CLICK** the overlap: Swiss Standard German.is the combination of helvitisms with Hoch Deutsch and it makes swiss hoch deutsch
 
-**▶ CLICK** "Quiz" (optional, ≈ 30 s): read the German word, ask the room for the Swiss word, then click the card to flip it. Velo, Perron, Billett: most came from French.
+**▶ CLICK** 
 
 **▶ NEXT**
 
 ### 4 · Scope
 
-[≈ 45 s] We could not do everything, so we set limits on purpose. Herbert Simon calls this bounded rationality: we decide within limits of time, information and brainpower. For us: one semester, interviews plus course knowledge, and four people.
-
-(The phrase changes by itself; click it to replay.)
-
-So we did not choose Schweizerdeutsch, the dialect. It differs from region to region and has no standard spelling. We chose Swiss Standard German: "Wo isch de Perron 3?" becomes "Wo ist der Perron 3?". We keep the Swiss word Perron, but not the dialect.
-
-▶ DRAG the red handle back and forth: "isch" and "de" change, the red word Perron stays.
-
-And we cover the first three CEFR levels, A1, A2 and B1: the range of the Swiss fide language tests for migrants.
+[≈ 45 s] We decide within the boundaries the scope of the prototype we devlop , that included only written practise of dialogues  for levels - A1, A2 and B1
 
 **▶ NEXT**
 
-### 5 · A second user group, found in an interview
+### 5 · New emergent user group: found
 
-[≈ 50 s] In one of our interviews we found a user group we had not planned for.
+[≈ 50 s] In one of our interviews, while depicting the prototype , we found a user group we had not planned for.
 
-A mother told us that her family moved from the French-speaking part of Switzerland to the German-speaking part. Her son is in grade 3. At school and with his friends he meets Schweizerdeutsch and Swiss Standard German. The parents do not know the language, so they cannot help him practise.
-
-Children like him need a digital tool that is very easy to use and that needs only a small vocabulary, because they can be in grade 1, 2 or 3.
-
-It is one interview, so we call it an emerging finding, not a result. But the same design, with children's word lists and school situations, could serve this second group.
+A mother told us that her family moved from the French-speaking part of Switzerland to the German-speaking part. Her son is in grade 3 and this tool could be useful to him. 
 
 **▶ NEXT**
 
@@ -119,7 +109,7 @@ On the right, what we did in the tool, and why, with the literature behind each 
 
 ### 8 · How we built it: research process (DSR)
 
-[≈ 45 s] Our method is Design Science Research. The six blocks are the Peffers process: problem identification, objectives, design and development, demonstration, evaluation and communication.
+[≈ 45 s] Our method is Design Science Research. The six blocks are the Peffers process: where we identify the problem , list down the objectives, design and development, demonstration, evaluation and communication.
 
 Around them are Hevner's three cycles. **▶ CLICK** the relevance cycle: it connects us to real users and the Swiss context. **▶ CLICK** the rigor cycle: CEFR and the literature. **▶ CLICK** the design cycle: our build, test, refine loop.
 

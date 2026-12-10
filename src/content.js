@@ -625,6 +625,30 @@ Danke, merci, grazie. We look forward to your questions. The QR code opens the a
   // The older backup slides are a separate deck: src/backup-slides.js → backup.html.
 
   {
+    type: 'questionnaire',
+    backup: true,
+    kicker: 'Study 2 · tests Hypothesis 2 (H2): usability above average, SUS > 68',
+    title: 'Sample: the System Usability Scale (SUS)',
+    intro: 'Filled in right after a learner has used the tool. Record your immediate response to each item; if you cannot respond to an item, mark the centre point (3).',
+    // items and scale exactly as in Brooke (1996); "system" = the tool being rated
+    scale: { points: 5, left: 'Strongly disagree', right: 'Strongly agree' },
+    items: [
+      'I think that I would like to use this system frequently.',
+      'I found the system unnecessarily complex.',
+      'I thought the system was easy to use.',
+      'I think that I would need the support of a technical person to be able to use this system.',
+      'I found the various functions in this system were well integrated.',
+      'I thought there was too much inconsistency in this system.',
+      'I would imagine that most people would learn to use this system very quickly.',
+      'I found the system very cumbersome to use.',
+      'I felt very confident using the system.',
+      'I needed to learn a lot of things before I could get going with this system.',
+    ],
+    note: 'Scoring (Brooke, 1996): items 1, 3, 5, 7, 9 count the answer − 1; items 2, 4, 6, 8, 10 count 5 − the answer; the sum × 2.5 is the SUS score (0–100). H2 is supported if the learners’ mean is above 68, the average SUS across studies (Sauro & Lewis, 2016), in a one-sided one-sample test.',
+    source: 'Items and scale: Brooke, J. (1996). SUS: A “quick and dirty” usability scale. https://doi.org/10.1201/9781498710411-35 · “system” = the tool being rated (Grüezi Deutsch, then ChatGPT).',
+  },
+
+  {
     type: 'references',
     backup: true,
     title: 'References (1/2)',
