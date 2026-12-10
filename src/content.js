@@ -67,6 +67,7 @@ export const slides = [
     kicker: 'DPE project · Grüezi Deutsch',
     title: 'Grüezi Deutsch',
     subtitle: 'Helping newcomers practise the German Switzerland actually speaks',
+    authors: ['Atakan Can', 'Bajpai Harshita', 'Bettschen Ana Estefania', 'Rabemanantsoa Anjarairina Minohasina Harivola'],
     poster: true,       // big left-aligned poster title; letters flip like a departure board
     agenda: partLabels, // the four parts as stations of a route
     qr: deckLink,       // QR code: open these slides

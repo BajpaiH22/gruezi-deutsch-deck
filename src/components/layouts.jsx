@@ -114,7 +114,7 @@ function QrRow({ qr, size, className = '' }) {
   );
 }
 
-function TitleSlide({ kicker, title, subtitle, poster, agenda, qr }) {
+function TitleSlide({ kicker, title, subtitle, poster, agenda, qr, authors = [] }) {
   if (poster) {
     return (
       <Stage className="stage poster" variants={stagger(0.15, 0.1)}>
@@ -125,6 +125,7 @@ function TitleSlide({ kicker, title, subtitle, poster, agenda, qr }) {
         <motion.div className="accent-line poster-line-red" style={{ originX: 0 }}
           variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.8, delay: 0.9 } } }} />
         {subtitle && <motion.p className="subtitle poster-sub" variants={fadeUp}>{subtitle}</motion.p>}
+        {authors.length > 0 && <motion.p className="poster-authors" variants={fadeUp}>{authors.join(' · ')}</motion.p>}
         <div className="poster-foot">
           {agenda && <motion.div className="poster-agenda" variants={fadeUp}><RouteLine labels={agenda} big /></motion.div>}
           {qr && <QrRow qr={qr} size={112} />}

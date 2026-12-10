@@ -726,3 +726,4 @@ body { margin: 0; background: var(--paper); }
 .table-wrap.xsmall .deck-table, .tables-cell.xsmall .deck-table { font-size: 14.5px; }
 .table-wrap.xsmall .deck-table th, .tables-cell.xsmall .deck-table th { font-size: 11px; }
 .table-wrap.xsmall .deck-table td, .tables-cell.xsmall .deck-table td { padding: .42em .55em; }
+.poster-authors { margin: .9em 0 0; font-size: 17px; color: var(--muted); letter-spacing: .01em; }
