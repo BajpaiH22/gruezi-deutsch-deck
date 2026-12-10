@@ -773,7 +773,6 @@ Danke, merci, grazie. We look forward to your questions. The QR code opens the a
     left: {
       heading: 'The slides: made with Claude Code',
       items: [
-        'Thank you to Claude Code (Anthropic) for generating these slides.',
         'Claude Code built the slide layout, the Swiss poster design, the animations and the code.',
       ],
     },
