@@ -71,7 +71,7 @@ export const slides = [
     poster: true,       // big left-aligned poster title; letters flip like a departure board
     agenda: partLabels, // the four parts as stations of a route
     qr: deckLink,       // QR code: open these slides
-    notes: `OPENING (≈ 30 s)
+    notes: `OPENING (≈ 15 s)
 Grüezi and good morning. We are [names], and this is Grüezi Deutsch: an app that helps newcomers practise the High German of Switzerland.
 Our goal is simple: help people integrate in Switzerland better and faster. Leaving your country and your family is brave enough. We want to make the next step a little easier.
 (Optional) The QR code opens these slides on your phone.
@@ -103,7 +103,7 @@ Our goal is simple: help people integrate in Switzerland better and faster. Leav
       },
     ],
     footnote: 'Interviews in the appendix.',
-    notes: `PART 1 · Need (≈ 5 min)
+    notes: `PART 1 · Need (≈  15 sec)
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
 We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes.
 ▶ ASK the room: how many newcomers do you think we talked to? ▶ NEXT: the numbers count up.
@@ -153,7 +153,7 @@ To verify the problem, we did more than 40 informal conversations, more than 10 
         { de: 'Straße', ch: 'Strasse', origin: 'ss, never ß' },
       ],
     },
-    notes: `[≈ 60 s] Do you know why is Switzerland "CH"? It stands for Confoederatio Helvetica, the Latin name of the country. From Helvetica comes the word Helvetism: which is the base of our application.
+    notes: `[≈ 20 s] Do you know why is Switzerland "CH"? It stands for Confoederatio Helvetica, the Latin name of the country. From Helvetica comes the word Helvetism: which is the base of our application.
     Let me show you the difference.
 ▶ NEXT (the diagram appears)
 On the left, you see Hochdeutsch: the standard German which has words like Fahrrad or Bahnsteig.
@@ -189,7 +189,7 @@ On the left, you see Hochdeutsch: the standard German which has words like Fahrr
         { code: 'B1', name: 'Intermediate' },
       ],
     },
-    notes: `[≈ 45 s] We decide within the boundaries the scope of the prototype we devlop , that included only written practise of dialogues  for levels - A1, A2 and B1
+    notes: `[≈ 5 s] We decide within the boundaries the scope of the prototype we devlop , that included only written practise of dialogues  for levels - A1, A2 and B1
 ▶ NEXT`,
   },
 
@@ -224,7 +224,7 @@ On the left, you see Hochdeutsch: the standard German which has words like Fahrr
       ],
     },
     note: 'Emerging: one interview so far. The same design can be reused with children’s word lists and school situations.',
-    notes: `[≈ 50 s] In one of our interviews, while depicting the prototype , we found a user group we had not planned for.
+    notes: `[≈ 15 s] In one of our interviews, while depicting the prototype , we found a user group we had not planned for.
 A mother told us that her family moved from the French-speaking part of Switzerland to the German-speaking part. Her son is in grade 3 and this tool could be useful to him. 
 ▶ NEXT`,
   },
