@@ -106,7 +106,7 @@ Our goal is simple: help people integrate in Switzerland better and faster. Leav
     notes: `PART 1 · Need (≈  15 sec)
 [≈ 60 s] Why did we have this idea? Because we are the users. We came to Switzerland to study and to work, and we started learning German.
 We assumed that Swiss Hochdeutsch was the same as German Hochdeutsch; some of us even took classes at German institutes.
-▶ ASK the room: how many newcomers do you think we talked to? ▶ NEXT: the numbers count up.
+▶ ASK the room: how many newcomers do you think we talked to? ▶ NEXT:
 To verify the problem, we did more than 40 informal conversations, more than 10 group discussions and 6 detailed recorded interviews.
 ▶ NEXT`,
   },
@@ -248,9 +248,9 @@ A mother told us that her family moved from the French-speaking part of Switzerl
     insight: 'The strength is not just multiple agents: it is LLM generation, deterministic checks, targeted repair and Swiss language resources working together.',
     citation: 'Gregor, S., & Hevner, A. R. (2013). Positioning and presenting design science research for maximum impact. MIS Quarterly, 37(2), 337–355.',
     notes: `[≈ 60 s] So why is this innovative? Gregor and Hevner sort design research into four boxes, by whether the problem is known or new, and whether the solution is known or new.
-Our techniques are known: prompt chains, CEFR word lists, spaced repetition. Our problems are new: level-checked practice in Swiss Standard German for newcomers, and for children who move between language regions.
-That box, bottom right, is called exaptation: carrying a known solution into a new problem. Yes, both groups are small. But no tool we found serves either of them, and exaptation is a recognised research contribution.
-And our key insight: it is not the number of agents that makes it work. It is LLM generation, deterministic checks, targeted repair and Swiss language resources working together.
+Our techniques that we used like prompt chains, CEFR word lists, spaced repetition, are ofcourse known. Our problems are new: level-checked practice in Swiss Standard German for newcomers, and for children who move between language regions.
+That box, bottom right, is called exaptation: which is carrying a known solution into a new problem. we found no tool we found that serves excatly this idea, and so this is our contribution.
+When we developed the app and itrerated we realised : it is not the number of agents that makes it work. It is LLM generation, deterministic checks, targeted repair and Swiss language resources working together.
 That brings us to Part 2: what already exists.
 ▶ NEXT`,
   },
@@ -293,7 +293,7 @@ That brings us to Part 2: what already exists.
     ],
    
     notes: `PART 2 · LITERATURE & RESEARCH DESIGN (≈ 3 min)
-[≈ 90 s] On the left, what already exists. ChatGPT is fluent, but it gives German-German words, and research shows that asking it for a CEFR level does not keep the level. Courses teach a clean progression, but rarely the Swiss variety. fide, the Swiss framework for migrants, has the right everyday scenarios from A1 to B1, but it is not a practice tool. EduBot and Lin and Lin's pedagogical agent are designed tools, but for English.
+[≈ 90 s] ChatGPT and other gen ai tools are pretty fluent, but it gives German-German words, and research shows that asking it for a CEFR level does not keep the level. Courses teach a clean progression, but noyt personalised and interactive. fide, the Swiss framework for migrants, has the right everyday scenarios from A1 to B1, but it is not a practice tool. EduBot and Lin and Lin's pedagogical agent are designed tools, but for English.
 ▶ NEXT (the last cell appears): nobody we found generates level-checked practice dialogues in Swiss Standard German. That is the gap we fill.
 On the right, what we did in the tool, and why, with the literature behind each decision. (▶ CLICK a card to turn it over, or "Show all reasons".) At most 5 percent of words above the level, because learners need about 95 percent known words to understand a text. Every target word at least twice, because new words need repeated encounters, plus spaced review. Python checks the level after writing, because asking a model for a level is not enough, and models struggle to fix their own mistakes without outside feedback; so the checker tells the repairer exactly what is wrong. And a Helvetism list, because Swiss Standard German is a standard variety of its own.
 ▶ NEXT`,
@@ -377,12 +377,12 @@ Today we stand between demonstration and evaluation.
       },
     ],
     note: 'Click a hypothesis to see its path. Learning effects, CEFR level and anxiety are further future work (roadmap, Part 4).',
-    notes: `[≈ 70 s] Our research question asks: to what extent does our tool help newcomers more than ChatGPT? This slide puts the questions, the model and the hypotheses together.
+    notes: `[≈ 70 s] Here in the slide you can see the research questions,  model and the hypotheses together.
 On the left, the independent variable: the tool, ours or ChatGPT. Every learner uses both.
 RQ1, acceptance, is what this prototype tests: compared with ChatGPT, do newcomers find our tool more useful, and is it easy to use?
 ▶ CLICK H1: newcomers rate it as more useful than ChatGPT, measured with the usefulness items of the Technology Acceptance Model.
 ▶ CLICK H2: its usability is above the SUS average of 68.
-RQ2, the mechanism, is future work: do people intend to use the tool because they find it useful? ▶ CLICK H3: the faded path from usefulness to intention. It is a mediation and needs about 70 learners, so it comes later, together with learning effects, level and anxiety.
+RQ2, the mechanism, is future work: do people intend to use the tool because they find it useful? ▶ CLICK H3:  It is a mediation and needs more learners, so it comes later, together with learning effects, level and anxiety.
 Now, Part 3: the tool.
 ▶ NEXT`,
   },
@@ -396,11 +396,10 @@ Now, Part 3: the tool.
     placeholder: 'Demo video goes here: public/demo 1.mp4 in the public deck repository.',
     caption: 'Screen recording of the prototype (43 s).',
     notes: `PART 3 · THE TOOL (≈ 5 min)
-[≈ 60 s] Let me show you the prototype. The video plays muted, 43 seconds; talk over it.
+[≈ 60 s] Let me show you the prototype before we ot into architecture detail.
 (0–10 s) The learner chooses the situation, registering at the Gemeinde, level A1, and the target words. Then: generate. Instead of a spinner, the learner sees each step: plan, write, check.
-(10–21 s) The A1 dialogue and its metrics: it passed after two repair loops, in about 14 seconds, with 0 percent words above the level, readability 86 and 72 words.
-(21–24 s) Below the dialogue: the exercises, such as sentence order and comprehension questions.
-(24–27 s) "Wörter wiederholen": the target words come back for spaced review.
+(10–21 s) The A1 dialogue and its metrics: it passed after two repair loops.
+(21–24 s) Below the dialogue: the exercises, such as sentence order and comprehension questions for practise.
 (27–39 s) The same situation at A2, with new target words like Ausweis, Kopie and Familienstand: ready in about 6.5 seconds, a longer dialogue, and its metrics.
 (39–43 s) The benchmark page: every dialogue is logged and checked. Here, two dialogues, both passed within three loops, 9.9 seconds on average.
 ▶ NEXT`,
@@ -442,12 +441,11 @@ Now, Part 3: the tool.
       'Not one big prompt: plan the target words → write → check in Python → repair only the flagged lines.',
       'Repairs at temperature 0.3, so fixes repeat; every call has a token cap (one uncapped call took 9 minutes).',
     ],
-    notes: `[≈ 70 s] Behind what you just saw: this is the architecture. The learner chooses a situation, a level and target words.
+    notes: `[≈ 70 s] This is a conceptual view The learner chooses a situation, a level and target words.
 Why four steps and not one big prompt? Because one prompt has to do everything at once, and then it is hard to control. So the orchestrator, pipeline.py, runs four roles: the planner decides the turns and where each target word goes; the writer writes from that plan; a deterministic checker, in Python, measures the dialogue; and the repairer fixes only the lines the checker flagged, at most three times.
-▶ CLICK "Run one dialogue" (top right of the box) and narrate as it runs: plan, write, the checker turns red, repair, the checker turns green, output. About 13 seconds.
+▶ CLICK "Run one dialogue"
 Then the output controller adds exercises and comprehension questions. Underneath: the language resources, SQLite memory for each learner's progress, and logging for evaluation.
 Two settings matter: repairs run at temperature 0.3, so fixes are repeatable, and every call has a token limit. Without one, a single call once took nine minutes.
-This is a conceptual view: not every box is a separate agent in the code.
 ▶ NEXT`,
   },
 
@@ -486,13 +484,13 @@ This is a conceptual view: not every box is a separate agent in the code.
     ],
     note: "DeepSeek's planner placed all target words in 36/36 dialogues (GPT-4o-mini: 4/36). Our own experiments.",
     facts: [
-      'Reasoning off since 24 Nov: 63.5 → 8.7 s and USD 0.0095 → 0.0010 per dialogue; 114–115 of 120 pass.',
+      'Reasoning off: 63.5 → 8.7 s and USD 0.0095 → 0.0010 per dialogue; 114–115 of 120 pass.',
     ],
-    notes: `[≈ 75 s] Two engineering choices make the dialogues good: how we prompt, and which model writes.
+    notes: `[≈ 75 s] here you see the engineering choices we made for prompting , and the model.
 On the left, our prompting techniques: role prompting; the CEFR level described in the prompt; one checked example dialogue per level; prompt chaining, so planning, writing and repairing are separate calls; structured JSON, so Python can read every output; target-word placement in the plan; and automated feedback, which sends failed checks back to the model. Chaining, placement and feedback mattered most.
 On the right, the model. ▶ ASK: which model passes the most dialogues? Hands up for DeepSeek, Llama, GPT-4o-mini. ▶ NEXT: the bars race. We ran 36 dialogues per model through the same loop. DeepSeek passed all 36, with the fewest words above the level. Llama is the fastest and cheapest but passed 78 percent, and taking the best of three drafts did not help.
 Since then, with reasoning switched off, DeepSeek needs 8.7 seconds and a tenth of a cent per dialogue, and 114 to 115 of 120 dialogues still pass.
-These are our own experiments, not independent benchmarks.
+These benchmark values are our from experiments.
 ▶ NEXT`,
   },
 
@@ -537,10 +535,12 @@ These are our own experiments, not independent benchmarks.
       },
     ],
     note: 'ß becomes ss before checking. Every setting was tested on the same inputs before it was kept.',
-    notes: `[≈ 90 s] On the left: how we know a dialogue is good. (▶ CLICK A1, then B1, top right: the limits get looser as the level rises.) Seven checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. Two checks only give advice, and every run logs pass rate, loops, time and cost.
+    notes: `[≈ 90 s] On the left: you can see how we know if a dialogue is good. (▶ CLICK A1, then B1, top right: the limits get looser as the level rises.) 
+    
+    there are checks can block a dialogue and send it to repair: words above the level, measured with spaCy against the Goethe and Hueber word lists, at most 3 percent at A1 and 5 percent at A2 and B1; sentence length; subordinate clauses; readability; every target word at least twice; grammar and spelling with LanguageTool in its Swiss variant; and the length for the level. 
+    Two checks only give advice, and every run logs pass rate, loops, time and cost.
 On the right: what we can tune. Each setting is one line in config.py and was tested on the same inputs before we kept it. DeepSeek for quality. Reasoning off: from 63.5 to 8.7 seconds and 90 percent cheaper. One provider ignored that setting, so we skip it. Temperature 0.7 for writing, 0.3 for repairs. Token caps, at most three repair loops, length targets per level, and two to three uses per target word.
-The evidence for each change is in the backup slides.
-So the tool works technically. But does it help learners? That is Part 4.
+So the tool works technically. But does it help learners? 
 ▶ NEXT`,
   },
 
@@ -616,8 +616,7 @@ Study 5: interviews with parents and teachers for the children's group, then chi
     qr: appLink, // poster end slide with a big QR code: try the app
     notes: `CLOSING (≈ 20 s)
 To sum up: we built a tool for a gap we lived ourselves. It works technically, and we know exactly how to test whether it helps learners.
-Leaving your country and your family is brave enough; we want to make arriving a little easier.
-Danke, merci, grazie. We look forward to your questions. The QR code opens the app: try it yourself.
+We look forward to your questions. The QR code opens the app: try it yourself.
 (For Q&A: the appendix after this slide has the references, resources, design links, acknowledgement and the six interviews. The older backup slides are a separate deck: backup.html. Option+O opens the overview.)`,
   },
 
